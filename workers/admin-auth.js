@@ -1,24 +1,45 @@
 /**
- * Admin Auth — Cloudflare Worker
+ * My AI Tools Finder — private backend Worker  (Cloudflare)   name: admin-auth
  * ─────────────────────────────────────────────────────────────────────────────
- * Checks the 6-digit code from Google Authenticator (TOTP, RFC 6238) for the
- * admin page. The secret key lives ONLY here as a Worker secret — never in the
- * public website. On a correct code it returns a short-lived signed session
- * token (8 hours).
+ * Two jobs, both private:
  *
- * DEPLOY (same as the Teza chatbot Worker):
- *   1. Cloudflare → Workers & Pages → Create → "Hello World" Worker.
- *      Name it exactly:  admin-auth   → Deploy → Edit code → paste this file → Deploy.
- *   2. Worker → Settings → Variables and Secrets → add TWO secrets (type: Secret):
- *        TOTP_SECRET     the base32 key from your admin-2fa-setup.txt file
- *        SESSION_SECRET  the long hex string from the same file
- *   3. Done. Test:  open the Worker URL in a browser → it shows {"ok":true}.
+ *  1. ADMIN LOGIN — checks the 6-digit Google Authenticator code (TOTP, RFC 6238)
+ *     and returns a short-lived signed session token (8 hours).
  *
- * Endpoints (all JSON):
- *   GET  /          health check
- *   POST /          { "code": "123456" }  → { ok, token, exp }  |  401 wrong  |  429 too many tries
- *   POST /verify    { "token": "..." }    → { ok: true|false }
+ *  2. SUBSCRIBERS — the sign-up forms save emails HERE (Cloudflare KV storage),
+ *     never in the public GitHub repo. The members gate asks this Worker
+ *     "is this hash a subscriber?" and gets only yes/no. The full list can be
+ *     read only with a valid admin session token (after the Authenticator code).
+ *
+ * ONE-TIME SETUP (Cloudflare dashboard):
+ *   1. Storage & Databases → KV → Create namespace → name it:  subscribers
+ *   2. Workers & Pages → admin-auth → Settings → Bindings → Add → KV namespace
+ *        Variable name:  SUBS      Namespace:  subscribers      → Deploy
+ *   3. Workers & Pages → admin-auth → Edit code → paste this whole file → Deploy.
+ *   (TOTP_SECRET and SESSION_SECRET stay as they are.)
+ *
+ * Endpoints (all JSON; browsers must come from myaitoolsfinder.com):
+ *   GET  /               health check
+ *   POST /               { code }            → { ok, token, exp }       admin login
+ *   POST /verify         { token }           → { ok }
+ *   POST /subscribe      form or JSON: EMAIL [, FIRSTNAME]  → { success }  (public)
+ *   POST /check          { hash } or { email } → { member }               (public, rate-limited)
+ *   POST /admin/list     { token }           → { ok, count, subscribers[] }
+ *   POST /admin/add      { token, email, name }
+ *   POST /admin/delete   { token, hash }
  */
+
+// The 8 subscribers that existed before this Worker (already public as hashes only).
+const SEED_HASHES = [
+  "16c00bc41fc2baefd4d95fa5999cb5fa8144060b119655d348cf7011f2f35da8",
+  "30a996a7b74835011b3f1e9bacccf9829937c1922b9929e29450c7dfdc0853d1",
+  "410089ce05727103062d732f4920693d2d47e6cee0c96273c58e3317ecf99059",
+  "4b7bc79417eb2e1396745289761d5e56e3af4b9bf62878cac5bfdd7d587a41b0",
+  "8af9208b826d36829ca9ce2eb30b90c1d810cea7a44cbcb741267deaed23ba2a",
+  "9878fd95470d9bfa9d29d174287b81d4cffeda1e91155aaa0442b7b61669e970",
+  "ac1d4f040277511d972be10b07ac389349e6b0d22ca80ba5ec3df20eed22cf84",
+  "af4f436106a77c765a88f7a4a952ecf5862e56afb90847ce77e616db35c3dc4a"
+];
 
 const ALLOWED_ORIGINS = ['https://myaitoolsfinder.com', 'https://www.myaitoolsfinder.com'];
 const SESSION_HOURS   = 8;
@@ -108,29 +129,145 @@ async function checkToken(secret, token) {
   } catch { return false; }
 }
 
+// ── subscribers ──────────────────────────────────────────────────────────────
+const subHits = new Map();   // ip -> { n, t }  rate limits (per Worker instance)
+function limited(key, max, windowMs) {
+  const now = Date.now();
+  let r = subHits.get(key);
+  if (!r || now - r.t > windowMs) r = { n: 0, t: now };
+  r.n++; subHits.set(key, r);
+  if (subHits.size > 5000) subHits.clear();
+  return r.n > max;
+}
+async function sha256hex(s) {
+  const buf = await crypto.subtle.digest('SHA-256', enc.encode(String(s).trim().toLowerCase()));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+// First use: load the 8 earlier subscribers (hashes) into storage, once.
+async function ensureSeed(env) {
+  if (await env.SUBS.get('meta:seeded')) return;
+  for (const h of SEED_HASHES) {
+    await env.SUBS.put('s:' + h, '1', { metadata: { e: null, n: null, t: null, p: 'imported' } });
+  }
+  await env.SUBS.put('meta:seeded', '1');
+}
+
+async function addSubscriber(env, email, name, src) {
+  const hash = await sha256hex(email);
+  const key = 's:' + hash;
+  if (!(await env.SUBS.get(key))) {
+    await env.SUBS.put(key, '1', { metadata: { e: email, n: name || null, t: Date.now(), p: src || 'site' } });
+  } else {
+    // known hash (e.g. imported earlier): attach the email if we did not have it yet
+    const { metadata } = await env.SUBS.getWithMetadata(key);
+    if (metadata && !metadata.e) {
+      await env.SUBS.put(key, '1', { metadata: { ...metadata, e: email, n: metadata.n || name || null } });
+    }
+  }
+  return hash;
+}
+
+async function readBody(request) {
+  const ct = request.headers.get('Content-Type') || '';
+  try {
+    if (ct.includes('application/json')) return await request.json();
+    if (ct.includes('multipart/form-data') || ct.includes('urlencoded')) {
+      const fd = await request.formData();
+      const o = {}; for (const [k, v] of fd.entries()) o[k] = typeof v === 'string' ? v : '';
+      return o;
+    }
+  } catch { /* fall through */ }
+  return {};
+}
+
 // ── main ─────────────────────────────────────────────────────────────────────
 export default {
   async fetch(request, env) {
     const origin = request.headers.get('Origin') || '';
     const h = cors(origin);
     const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, '') || '/';
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
-    if (request.method === 'GET') return json({ ok: true, service: 'admin-auth' }, 200, h);
+    if (request.method === 'GET') return json({ ok: true, service: 'admin-auth', subscribers: !!env.SUBS }, 200, h);
     if (request.method !== 'POST') return json({ ok: false }, 405, h);
-    if (!env.TOTP_SECRET || !env.SESSION_SECRET) return json({ ok: false, error: 'not configured' }, 500, h);
     if (!ALLOWED_ORIGINS.includes(origin)) return json({ ok: false, error: 'forbidden' }, 403, h);
 
-    let body = {};
-    try { body = await request.json(); } catch { /* empty */ }
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const body = await readBody(request);
+    const nostore = { ...h, 'Cache-Control': 'no-store' };
 
-    // Session check (used by the admin page to confirm a saved session is still valid)
-    if (url.pathname === '/verify') {
+    // ── public: sign up ─────────────────────────────────────────────────────
+    if (path === '/subscribe') {
+      if (!env.SUBS) return json({ success: false, error: 'storage not set up' }, 500, h);
+      if (body.email_address_check) return json({ success: true }, 200, h);        // honeypot: pretend OK
+      const email = String(body.EMAIL || body.email || '').trim().toLowerCase();
+      const name = String(body.FIRSTNAME || body.name || '').trim().slice(0, 60);
+      if (email.length > 254 || !EMAIL_RE.test(email)) return json({ success: false, error: 'invalid email' }, 400, h);
+      if (limited('sub:' + ip, 12, 3600e3)) return json({ success: false, error: 'too many tries' }, 429, h);
+      await ensureSeed(env);
+      await addSubscriber(env, email, name, String(body.src || 'site').slice(0, 30));
+      return json({ success: true }, 200, nostore);
+    }
+
+    // ── public: is this person a subscriber? (answers yes/no only) ──────────
+    if (path === '/check') {
+      if (!env.SUBS) return json({ member: null, error: 'storage not set up' }, 500, h);
+      if (limited('chk:' + ip, 40, 600e3)) return json({ member: null, error: 'too many tries' }, 429, h);
+      let hash = String(body.hash || '').toLowerCase();
+      if (!/^[0-9a-f]{64}$/.test(hash)) {
+        const e = String(body.email || '').trim().toLowerCase();
+        if (!EMAIL_RE.test(e)) return json({ member: false }, 200, nostore);
+        hash = await sha256hex(e);
+      }
+      await ensureSeed(env);
+      return json({ member: !!(await env.SUBS.get('s:' + hash)) }, 200, nostore);
+    }
+
+    // ── session check ───────────────────────────────────────────────────────
+    if (path === '/verify') {
+      if (!env.SESSION_SECRET) return json({ ok: false, error: 'not configured' }, 500, h);
       return json({ ok: await checkToken(env.SESSION_SECRET, body.token) }, 200, h);
     }
 
-    // Login with a code
-    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    // ── admin-only subscriber tools ─────────────────────────────────────────
+    if (path.startsWith('/admin/')) {
+      if (!env.SESSION_SECRET || !env.SUBS) return json({ ok: false, error: 'not configured' }, 500, h);
+      if (!(await checkToken(env.SESSION_SECRET, body.token))) return json({ ok: false, error: 'login expired' }, 401, h);
+      await ensureSeed(env);
+
+      if (path === '/admin/list') {
+        const out = []; let cursor;
+        do {
+          const page = await env.SUBS.list({ prefix: 's:', cursor });
+          for (const k of page.keys) {
+            const m = k.metadata || {};
+            out.push({ hash: k.name.slice(2), email: m.e || null, name: m.n || null, ts: m.t || null, src: m.p || null });
+          }
+          cursor = page.list_complete ? undefined : page.cursor;
+        } while (cursor);
+        out.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        return json({ ok: true, count: out.length, subscribers: out }, 200, nostore);
+      }
+      if (path === '/admin/add') {
+        const email = String(body.email || '').trim().toLowerCase();
+        if (email.length > 254 || !EMAIL_RE.test(email)) return json({ ok: false, error: 'invalid email' }, 400, h);
+        await addSubscriber(env, email, String(body.name || '').trim().slice(0, 60), 'admin');
+        return json({ ok: true }, 200, nostore);
+      }
+      if (path === '/admin/delete') {
+        const hash = String(body.hash || '').toLowerCase();
+        if (!/^[0-9a-f]{64}$/.test(hash)) return json({ ok: false, error: 'bad hash' }, 400, h);
+        await env.SUBS.delete('s:' + hash);
+        return json({ ok: true }, 200, nostore);
+      }
+      return json({ ok: false, error: 'unknown route' }, 404, h);
+    }
+
+    // ── admin login with an Authenticator code ──────────────────────────────
+    if (!env.TOTP_SECRET || !env.SESSION_SECRET) return json({ ok: false, error: 'not configured' }, 500, h);
     const now = Date.now();
     let rec = fails.get(ip);
     if (rec && now - rec.t > FAIL_WINDOW_MS) { fails.delete(ip); rec = null; }

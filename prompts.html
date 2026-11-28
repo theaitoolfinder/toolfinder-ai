@@ -664,10 +664,10 @@ async function verifySubscriber(){
   try{
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email));
     const hash = Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
-    const res = await fetch('/data/subscribers.json');
+    const res = await fetch('https://admin-auth.info-myaitoolbox.workers.dev/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({hash})});
+    if(!res.ok) throw new Error('check failed');
     const data = await res.json();
-    const list = Array.isArray(data) ? data : (data.hashes||data.subscribers||[]);
-    if(list.includes(hash)){
+    if(data.member===true){
       isSubscriber = true;
       localStorage.setItem('pf_sub',String(Date.now()+365*24*60*60*1000));
       localStorage.setItem('pf_email', email);

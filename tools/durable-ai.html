@@ -240,10 +240,10 @@ async function sha256(str){
 async function isSubscriber(email){
   try{
     const hash=await sha256(email);
-    const r=await fetch('/data/subscribers.json?_='+Date.now(),{cache:'no-store'});
+    const r=await fetch('https://admin-auth.info-myaitoolbox.workers.dev/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({hash})});
     if(!r.ok) return null;
     const d=await r.json();
-    return Array.isArray(d.hashes)&&d.hashes.includes(hash);
+    return d.member===true;
   }catch(e){ return null; }
 }
 function grantSubscriberAccess(email){
@@ -267,7 +267,7 @@ async function brevoSubscribe(email){
     fd.append('EMAIL',email);
     fd.append('email_address_check','');
     fd.append('locale','en');
-    const r=await fetch('https://bb0b0867.sibforms.com/v2/serve/MUIFAOGDJeXWoD51BjwMfv68XSaz0v90tEtIP4j7fWleHs6hcXvvW59DvRO_ULI5cVeWpFz--du9WCjUPi-wuhIhngKkkv4OkRXymONeiAKq6NUmSsZaxZEjzXzPwOQPwIAYEnFwUugNyHeTgKFv4i9Kv4nuKKNy3zM4zlwgk6coRZy63tOLzVnlVoVBq5AN2uiZDuQW-rU1Kgz9GQ==',{method:'POST',body:fd,mode:'cors'});
+    const r=await fetch('https://admin-auth.info-myaitoolbox.workers.dev/subscribe',{method:'POST',body:fd,mode:'cors'});
     const d=await r.json().catch(()=>null);
     return !!(d&&d.success);
   }catch(e){ return false; }

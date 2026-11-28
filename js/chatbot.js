@@ -11,8 +11,8 @@
   if (document.getElementById('cb-btn') || document.getElementById('mcb-btn')) return;
 
   // ── Config ──
-  /* Brevo v2 sibforms endpoint — the old /serve/ path silently drops contacts */
-  const BREVO_EP = 'https://bb0b0867.sibforms.com/v2/serve/MUIFAOGDJeXWoD51BjwMfv68XSaz0v90tEtIP4j7fWleHs6hcXvvW59DvRO_ULI5cVeWpFz--du9WCjUPi-wuhIhngKkkv4OkRXymONeiAKq6NUmSsZaxZEjzXzPwOQPwIAYEnFwUugNyHeTgKFv4i9Kv4nuKKNy3zM4zlwgk6coRZy63tOLzVnlVoVBq5AN2uiZDuQW-rU1Kgz9GQ==';
+  /* Private sign-up endpoint (Cloudflare Worker) — stores the email in private storage */
+  const BREVO_EP = 'https://admin-auth.info-myaitoolbox.workers.dev/subscribe';
   const PAGE = window.location.pathname.split('/').pop() || 'index.html';
   // ── Gemini / Teza AI Worker ──
   // After deploying workers/teza-ai.js to Cloudflare, paste your Worker URL below.
@@ -268,11 +268,11 @@
         const local = JSON.parse(localStorage.getItem('myai_sub_hashes') || '[]');
         if (Array.isArray(local) && local.includes(hash)) return true;
       } catch(e) {}
-      // ── Fall back to subscribers.json (synced from Brevo) ──
-      const r = await fetch('/data/subscribers.json?_=' + Date.now(), { cache: 'no-store' });
+      // ── Ask the private subscriber service (yes/no only) ──
+      const r = await fetch('https://admin-auth.info-myaitoolbox.workers.dev/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hash }) });
       if (!r.ok) return null;
       const d = await r.json();
-      return Array.isArray(d.hashes) && d.hashes.includes(hash);
+      return d.member === true;
     } catch (e) { return null; }
   }
 
@@ -287,18 +287,7 @@
         localStorage.setItem('myai_sub_hashes', JSON.stringify(existing));
       }
     } catch(e) {}
-    // 2. Trigger an immediate GitHub Actions sync (uses admin token if available)
-    try {
-      const token = localStorage.getItem('myai_gh_token');
-      const repo  = localStorage.getItem('myai_gh_repo') || 'theaitoolfinder/toolfinder-ai';
-      if (token) {
-        await fetch(`https://api.github.com/repos/${repo}/actions/workflows/sync-subscribers.yml/dispatches`, {
-          method: 'POST',
-          headers: { Authorization: `token ${token}`, 'Content-Type': 'application/json', Accept: 'application/vnd.github.v3+json' },
-          body: JSON.stringify({ ref: 'main' })
-        });
-      }
-    } catch(e) {} // silently ignore — cron is the fallback
+    // (subscriber is already saved privately by the sign-up request — nothing else to sync)
   }
 
   function mcbShowGate() {
