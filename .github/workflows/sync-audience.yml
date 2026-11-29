@@ -25,6 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -47,11 +48,21 @@ jobs:
       - name: Build growth & business insights
         run: python .github/scripts/build_insights.py
 
+      - name: Build health, security & popularity report
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Optional: add a repo secret HEALTH_TOKEN (fine-grained token, read-only on this repo:
+          # Administration, Metadata, Dependabot alerts, Secret scanning alerts) to unlock the
+          # collaborator / webhook / deploy-key / alert checks and visitor traffic numbers.
+          HEALTH_TOKEN: ${{ secrets.HEALTH_TOKEN }}
+        run: python .github/scripts/build_health.py
+
       - name: Commit if changed
         run: |
           git config user.email "bot@myaitoolsfinder.com"
           git config user.name "My AI Tools Finder Bot"
-          git add data/audience.json data/insights.json
+          git add data/audience.json data/insights.json data/health.json
           if git diff --staged --quiet; then
             echo "No audience changes."
           else
