@@ -1,6 +1,14 @@
 {
  "articles": [
   {
+   "href": "articles/podcasters-and-youtubers-stop-losing-200-per-episode-elevenlabs.html",
+   "img": "https://images.unsplash.com/photo-1676380362680-85260af12dca?w=800&q=85&auto=format&fit=crop",
+   "cat": "Problem → Solution",
+   "title": "Podcasters and YouTubers: Stop Losing $200+ per episode — ElevenLabs Solves This in Minutes",
+   "excerpt": "A professional voiceover artist charges $200–$400 per episode. With ElevenLabs, you get broadcast-quality voice in any accent or tone for $1 per episode and 8 m…",
+   "date": "Nov 30, 2026"
+  },
+  {
    "href": "articles/letting-your-calendar-get-hijacked-by-back-to-back-calls-with-2026-11-29.html",
    "img": "https://images.unsplash.com/photo-1649433391719-2e784576d044?w=800&q=85&auto=format&fit=crop",
    "cat": "Problem → Solution",
@@ -87,14 +95,6 @@
    "title": "Needing a professional voiceover but not having the budget for studio time or a hired narrator? ElevenLabs Is the Fastest Fix in 2026",
    "excerpt": "Six months ago, recording a professional voiceover for a YouTube video or podcast episode meant blocking out half a day, booking studio time, and either hiring …",
    "date": "Nov 09, 2026"
-  },
-  {
-   "href": "articles/content-creators-are-quietly-switching-to-writesonic-to-stop.html",
-   "img": "https://images.unsplash.com/photo-1673767297209-35b4a5dc3ec9?w=800&q=85&auto=format&fit=crop",
-   "cat": "Problem → Solution",
-   "title": "Content Creators Are Quietly Switching to Writesonic to Stop spending hours every week turning one idea into blog posts, captions, and emails that still sound robotic",
-   "excerpt": "You're losing 6+ hours every week—and here's exactly where they go: an hour brainstorming variations of the same idea, two hours writing a blog post that never …",
-   "date": "Nov 08, 2026"
   }
  ]
 }
