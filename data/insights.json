@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T02:21:08.842201+00:00",
+ "generated_at": "2026-12-01T19:09:26.342301+00:00",
  "subscribers": [
   {
    "date": "2026-08-27",
@@ -327,7 +327,7 @@
  },
  "spend": {
   "total_usd": 5.8858,
-  "last_30d_usd": 1.7295,
+  "last_30d_usd": 1.5534,
   "per_article_usd": 0.0656,
   "per_week": [
    {
