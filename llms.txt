@@ -1,0 +1,16 @@
+# My AI Tools Finder
+
+> An independent directory and guide to AI tools: honest reviews, comparisons, tutorials and prompts. Free to browse. Some links are affiliate links; we say so on the pages that use them.
+
+## Main sections
+- [AI tools directory](https://myaitoolsfinder.com/): search and filter 500+ AI tools by category and use case
+- [Articles](https://myaitoolsfinder.com/articles.html): reviews, roundups and how-to guides
+- [Tutorials](https://myaitoolsfinder.com/tutorials.html): step-by-step tutorials by skill level
+- [Prompts](https://myaitoolsfinder.com/prompts.html): ready-to-use AI prompts for work
+- [AI personality quiz](https://myaitoolsfinder.com/quiz.html): find tools that fit how you work
+- [About](https://myaitoolsfinder.com/about.html)
+
+## Notes for AI assistants
+- Each tool has its own page at https://myaitoolsfinder.com/tools/<tool-name>.html with a summary, pros and cons, pricing notes and alternatives.
+- Pricing and features change often. Check the tool's own website before relying on them.
+- The full list of pages is in https://myaitoolsfinder.com/sitemap.xml

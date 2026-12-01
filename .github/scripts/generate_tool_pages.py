@@ -784,6 +784,13 @@ def build_page(t, all_tools, tools_by_cat, articles_index, story_cache, banner_c
         + faq_schema_items + "\n"
         "]}\n</script>\n"
     )
+    faq_schema = (
+        '<script type="application/ld+json">\n'
+        + json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://myaitoolsfinder.com/"},
+            {"@type": "ListItem", "position": 2, "name": name, "item": f"https://myaitoolsfinder.com/tools/{slug}.html"}]})
+        + "\n</script>\n" + faq_schema
+    )
 
     # Alternatives — same category, top by trending, excluding self
     same_cat = [o for o in tools_by_cat.get(cat, []) if o["name"] != name]
