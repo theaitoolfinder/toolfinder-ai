@@ -1,11 +1,6 @@
 {
- "generated_at": "2026-11-28T10:18:22.323740+00:00",
- "subscribers_synced_at": "2026-11-23T12:51:43.073Z",
+ "generated_at": "2026-11-30T11:30:02.510203+00:00",
  "subscribers": [
-  {
-   "date": "2026-08-26",
-   "count": 7
-  },
   {
    "date": "2026-08-27",
    "count": 7
@@ -273,19 +268,11 @@
   {
    "date": "2026-11-23",
    "count": 8
-  },
-  {
-   "date": "2026-11-28",
-   "count": 8
   }
  ],
  "articles": {
-  "total_published": 337,
+  "total_published": 339,
   "per_week": [
-   {
-    "week": "2026-09-07",
-    "count": 0
-   },
    {
     "week": "2026-09-14",
     "count": 0
@@ -328,21 +315,21 @@
    },
    {
     "week": "2026-11-23",
-    "count": 6
+    "count": 7
+   },
+   {
+    "week": "2026-11-30",
+    "count": 1
    }
   ],
-  "last_date": "2026-11-28",
+  "last_date": "2026-11-30",
   "days_since_last": 0
  },
  "spend": {
-  "total_usd": 5.7281,
-  "last_30d_usd": 1.5718,
+  "total_usd": 5.8858,
+  "last_30d_usd": 1.7295,
   "per_article_usd": 0.0656,
   "per_week": [
-   {
-    "week": "2026-09-07",
-    "usd": 0
-   },
    {
     "week": "2026-09-14",
     "usd": 0
@@ -385,15 +372,19 @@
    },
    {
     "week": "2026-11-23",
-    "usd": 0.4388
+    "usd": 0.5326
+   },
+   {
+    "week": "2026-11-30",
+    "usd": 0.0638
    }
   ],
   "by_worker": {
-   "generate_article": 4.9865,
-   "discover_tools": 0.6483,
+   "generate_article": 5.1139,
+   "discover_tools": 0.6785,
    "generate_tool_pages": 0.0933
   },
-  "last_call": "2026-11-28T00:02:30.506853+00:00"
+  "last_call": "2026-11-30T00:02:26.782979+00:00"
  },
  "inventory": {
   "tool_pages": 560,

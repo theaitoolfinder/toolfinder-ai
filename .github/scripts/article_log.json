@@ -1,24 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-07-29",
-      "slot": "morning",
-      "slug": "still-spending-hours-manually-adding-captions-and-effects-to",
-      "title": "Still spending hours manually adding captions and effects to every short-form video before you can post it? Submagic AI Just Solved Your Biggest Time-Waster",
-      "type": "problem_solution",
-      "source": "techcrunch",
-      "hero": "https://images.unsplash.com/photo-1592495981488-073153776d9a?w=800&q=85&auto=format&fit=crop",
-      "topic": "still spending hours manually",
-      "pair": "",
-      "tool": "Submagic AI",
-      "words": 2323,
-      "partners": [
-        "OpusClip",
-        "Predis.ai",
-        "Submagic AI"
-      ]
-    },
-    {
       "date": "2026-07-30",
       "slot": "morning",
       "slug": "the-real-reason-agencies-and-ops-teams-waste-hours-of-repetitive",
@@ -1078,10 +1060,26 @@
       "partners": [
         "Reclaim AI"
       ]
+    },
+    {
+      "date": "2026-11-30",
+      "slot": "morning",
+      "slug": "podcasters-and-youtubers-stop-losing-200-per-episode-elevenlabs",
+      "title": "Podcasters and YouTubers: Stop Losing $200+ per episode — ElevenLabs Solves This in Minutes",
+      "type": "problem_solution",
+      "source": "techcrunch",
+      "hero": "https://images.unsplash.com/photo-1676380362680-85260af12dca?w=800&q=85&auto=format&fit=crop",
+      "topic": "podcasters youtubers stop losing",
+      "pair": "",
+      "tool": "ElevenLabs",
+      "words": 2247,
+      "partners": [
+        "ElevenLabs",
+        "OpusClip"
+      ]
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1677442135732-00cab8f454e1?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1716436329836-208bea5a55e6?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1751448582395-27fc57293f1a?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1682795735660-a789079d5623?w=800&q=85&auto=format&fit=crop",
@@ -1280,6 +1278,7 @@
     "https://images.unsplash.com/photo-1620924333549-6ca69f51e5c2?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1591144670842-ac7c69216bec?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1649433391719-2e784576d044?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1649433391719-2e784576d044?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1676380362680-85260af12dca?w=800&q=85&auto=format&fit=crop"
   ]
 }
