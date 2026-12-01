@@ -170,8 +170,12 @@ def workflows():
     names = {}
     daily = {d: {"ok": 0, "fail": 0} for d in last_days(14)}
     for run in runs:
+        path = run.get("path", "")
+        if path.startswith(".github/workflows/") and not (ROOT / path).exists():
+            continue  # workflow was deleted on purpose; its old runs are history
         n = run.get("name", "?")
-        w = names.setdefault(n, {"name": n, "last": None, "last_at": None, "runs_7d": 0, "fail_7d": 0})
+        w = names.setdefault(n, {"name": n, "last": None, "last_at": None, "runs_7d": 0, "fail_7d": 0,
+                                 "no_start": n == path})
         created = run.get("created_at", "")
         if w["last"] is None and run.get("status") == "completed":
             w["last"], w["last_at"] = run.get("conclusion"), created
@@ -297,7 +301,11 @@ def findings(h):
     bad = [w for w in wf["list"] if w["last"] == "failure"]
     flaky = [w for w in wf["list"] if w["fail_7d"] >= 2 and w["last"] != "failure"]
     for w in bad:
-        add("bad", "Bugs", f"Automation failing: {w['name']}", f"Latest run failed; {w['fail_7d']} of {w['runs_7d']} runs failed this week.")
+        if w.get("no_start"):
+            add("bad", "Bugs", f"Automation cannot start: {w['name'].split('/')[-1]}",
+                "GitHub could not even begin this job, which usually means a typo in the workflow file.")
+        else:
+            add("bad", "Bugs", f"Automation failing: {w['name']}", f"Latest run failed; {w['fail_7d']} of {w['runs_7d']} runs failed this week.")
     for w in flaky:
         add("warn", "Bugs", f"Automation unreliable: {w['name']}", f"{w['fail_7d']} of {w['runs_7d']} runs failed this week.")
     if wf["ok"] and not bad and not flaky:

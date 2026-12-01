@@ -46,11 +46,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "tools-data.js already up to date — nothing to commit."
           else
-            COUNT=$(python3 -c "
-import json
-d = json.load(open('data/affiliate_tools.json'))
-print(len([t for t in d.get('tools',[]) if t.get('affiliate_url')]))
-")
+            COUNT=$(grep -c '"affiliate_url": *"http' data/affiliate_tools.json || true)
             git commit -m "Sync affiliate links: ${COUNT} partner(s) ($(TZ='Asia/Manila' date +'%b %d %Y %I:%M %p PHT'))"
             git pull --rebase origin main || true
             git push
