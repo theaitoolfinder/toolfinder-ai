@@ -1,0 +1,349 @@
+{
+ "generated_at": "2026-12-01T02:21:09.784347+00:00",
+ "repo": "theaitoolfinder/toolfinder-ai",
+ "popularity": {
+  "ok": true,
+  "stars": 0,
+  "forks": 1,
+  "watchers": 0,
+  "open_issues": 0,
+  "size_kb": 26335,
+  "created": "2026-05-10T12:20:23Z",
+  "pushed": "2026-12-01T02:18:15Z",
+  "private": false,
+  "traffic_available": false
+ },
+ "commits": {
+  "ok": true,
+  "total_30d": 100,
+  "per_day": [
+   {
+    "d": "2026-11-18",
+    "n": 3
+   },
+   {
+    "d": "2026-11-19",
+    "n": 2
+   },
+   {
+    "d": "2026-11-20",
+    "n": 2
+   },
+   {
+    "d": "2026-11-21",
+    "n": 5
+   },
+   {
+    "d": "2026-11-22",
+    "n": 3
+   },
+   {
+    "d": "2026-11-23",
+    "n": 15
+   },
+   {
+    "d": "2026-11-24",
+    "n": 3
+   },
+   {
+    "d": "2026-11-25",
+    "n": 5
+   },
+   {
+    "d": "2026-11-26",
+    "n": 3
+   },
+   {
+    "d": "2026-11-27",
+    "n": 3
+   },
+   {
+    "d": "2026-11-28",
+    "n": 6
+   },
+   {
+    "d": "2026-11-29",
+    "n": 6
+   },
+   {
+    "d": "2026-11-30",
+    "n": 3
+   },
+   {
+    "d": "2026-12-01",
+    "n": 1
+   }
+  ],
+  "unknown": []
+ },
+ "access": {
+  "collaborators": {
+   "available": true,
+   "names": [
+    "theaitoolfinder"
+   ],
+   "unknown": []
+  },
+  "deploy_keys": {
+   "available": false,
+   "count": 0,
+   "titles": []
+  },
+  "webhooks": {
+   "available": false,
+   "count": 0,
+   "urls": []
+  },
+  "dependabot": {
+   "available": false,
+   "count": 0
+  },
+  "secret_alerts": {
+   "available": false,
+   "count": 0
+  }
+ },
+ "workflows": {
+  "ok": true,
+  "list": [
+   {
+    "name": ".github/workflows/sync-affiliate-links.yml",
+    "last": "failure",
+    "last_at": "2026-12-01T02:18:17Z",
+    "runs_7d": 2,
+    "fail_7d": 2
+   },
+   {
+    "name": ".github/workflows/update-feed.yml",
+    "last": "failure",
+    "last_at": "2026-12-01T02:18:18Z",
+    "runs_7d": 2,
+    "fail_7d": 2
+   },
+   {
+    "name": "Sync Subscriber List",
+    "last": "failure",
+    "last_at": "2026-11-29T02:09:52Z",
+    "runs_7d": 3,
+    "fail_7d": 3
+   },
+   {
+    "name": "Article Generator",
+    "last": "success",
+    "last_at": "2026-12-01T02:00:21Z",
+    "runs_7d": 70,
+    "fail_7d": 0
+   },
+   {
+    "name": "Generate Tool Pages",
+    "last": "success",
+    "last_at": "2026-11-30T10:10:27Z",
+    "runs_7d": 5,
+    "fail_7d": 0
+   },
+   {
+    "name": "Sync Audience Analytics",
+    "last": "success",
+    "last_at": "2026-11-30T11:29:49Z",
+    "runs_7d": 3,
+    "fail_7d": 0
+   },
+   {
+    "name": "Tool Discovery",
+    "last": "success",
+    "last_at": "2026-11-28T14:48:22Z",
+    "runs_7d": 1,
+    "fail_7d": 0
+   },
+   {
+    "name": "pages build and deployment",
+    "last": "success",
+    "last_at": "2026-12-01T02:18:17Z",
+    "runs_7d": 13,
+    "fail_7d": 0
+   }
+  ],
+  "daily": [
+   {
+    "d": "2026-11-18",
+    "ok": 0,
+    "fail": 0
+   },
+   {
+    "d": "2026-11-19",
+    "ok": 0,
+    "fail": 0
+   },
+   {
+    "d": "2026-11-20",
+    "ok": 0,
+    "fail": 0
+   },
+   {
+    "d": "2026-11-21",
+    "ok": 0,
+    "fail": 0
+   },
+   {
+    "d": "2026-11-22",
+    "ok": 0,
+    "fail": 0
+   },
+   {
+    "d": "2026-11-23",
+    "ok": 0,
+    "fail": 0
+   },
+   {
+    "d": "2026-11-24",
+    "ok": 0,
+    "fail": 0
+   },
+   {
+    "d": "2026-11-25",
+    "ok": 0,
+    "fail": 0
+   },
+   {
+    "d": "2026-11-26",
+    "ok": 0,
+    "fail": 0
+   },
+   {
+    "d": "2026-11-27",
+    "ok": 0,
+    "fail": 0
+   },
+   {
+    "d": "2026-11-28",
+    "ok": 23,
+    "fail": 2
+   },
+   {
+    "d": "2026-11-29",
+    "ok": 33,
+    "fail": 3
+   },
+   {
+    "d": "2026-11-30",
+    "ok": 30,
+    "fail": 0
+   },
+   {
+    "d": "2026-12-01",
+    "ok": 5,
+    "fail": 2
+   }
+  ]
+ },
+ "scan": {
+  "pages": 988,
+  "secrets": [],
+  "obfuscated": [],
+  "conflicts": [],
+  "bad_json": [],
+  "unknown_scripts": []
+ },
+ "live": [
+  {
+   "name": "Home page",
+   "url": "https://myaitoolsfinder.com/",
+   "code": 200,
+   "ms": 209,
+   "ok": true
+  },
+  {
+   "name": "Articles",
+   "url": "https://myaitoolsfinder.com/articles.html",
+   "code": 200,
+   "ms": 310,
+   "ok": true
+  },
+  {
+   "name": "Prompts",
+   "url": "https://myaitoolsfinder.com/prompts.html",
+   "code": 200,
+   "ms": 167,
+   "ok": true
+  },
+  {
+   "name": "Sitemap",
+   "url": "https://myaitoolsfinder.com/sitemap.xml",
+   "code": 200,
+   "ms": 176,
+   "ok": true
+  },
+  {
+   "name": "Admin page",
+   "url": "https://myaitoolsfinder.com/admin.html",
+   "code": 200,
+   "ms": 189,
+   "ok": true
+  },
+  {
+   "name": "Private subscriber service",
+   "url": "https://admin-auth.info-myaitoolbox.workers.dev/",
+   "code": 200,
+   "ms": 165,
+   "ok": true
+  }
+ ],
+ "findings": [
+  {
+   "level": "ok",
+   "area": "Intruders",
+   "title": "All commits in the last 30 days are from you or your own bots",
+   "detail": ""
+  },
+  {
+   "level": "ok",
+   "area": "Intruders",
+   "title": "Only you have write access to the repository",
+   "detail": ""
+  },
+  {
+   "level": "ok",
+   "area": "Compromised",
+   "title": "No passwords or API keys found in the public files",
+   "detail": ""
+  },
+  {
+   "level": "ok",
+   "area": "Compromised",
+   "title": "No hidden or obfuscated code found",
+   "detail": ""
+  },
+  {
+   "level": "ok",
+   "area": "Compromised",
+   "title": "Pages only load scripts from known services",
+   "detail": ""
+  },
+  {
+   "level": "bad",
+   "area": "Bugs",
+   "title": "Automation failing: .github/workflows/sync-affiliate-links.yml",
+   "detail": "Latest run failed; 2 of 2 runs failed this week."
+  },
+  {
+   "level": "bad",
+   "area": "Bugs",
+   "title": "Automation failing: .github/workflows/update-feed.yml",
+   "detail": "Latest run failed; 2 of 2 runs failed this week."
+  },
+  {
+   "level": "bad",
+   "area": "Bugs",
+   "title": "Automation failing: Sync Subscriber List",
+   "detail": "Latest run failed; 3 of 3 runs failed this week."
+  },
+  {
+   "level": "ok",
+   "area": "Bugs",
+   "title": "Live site and private service are answering",
+   "detail": ""
+  }
+ ],
+ "score": 25,
+ "status": "bad"
+}
