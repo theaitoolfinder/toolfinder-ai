@@ -779,5 +779,6 @@ window.MYAI_AFF_MAP = {
   "elevenreader": "https://elevenreader.io",
   "pomerado": "https://pomerado.dev",
   "versine": "https://versine.com",
-  "kradlebench": "https://kradlebench.dev"
+  "kradlebench": "https://kradlebench.dev",
+  "mcp app store": "https://mcpappstore.com"
 };
