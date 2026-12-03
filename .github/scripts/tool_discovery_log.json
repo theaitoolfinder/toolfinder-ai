@@ -250,6 +250,13 @@
         "KradleBench"
       ],
       "count": 2
+    },
+    {
+      "date": "2026-12-03",
+      "tools": [
+        "MCP App Store"
+      ],
+      "count": 1
     }
   ]
 }
