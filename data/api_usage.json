@@ -971,6 +971,15 @@
    "output_tokens": 408,
    "requests": 1,
    "cost_usd": 0.002655
+  },
+  {
+   "worker": "discover_tools",
+   "model": "claude-opus-4-5",
+   "date": "2026-12-05T14:57:38.322429+00:00",
+   "input_tokens": 1265,
+   "output_tokens": 962,
+   "requests": 1,
+   "cost_usd": 0.030375
   }
  ],
  "totals": {
@@ -985,10 +994,10 @@
   "discover_tools::claude-opus-4-5": {
    "worker": "discover_tools",
    "model": "claude-opus-4-5",
-   "input_tokens": 31383,
-   "output_tokens": 22109,
-   "requests": 23,
-   "cost_usd": 0.70964
+   "input_tokens": 32648,
+   "output_tokens": 23071,
+   "requests": 24,
+   "cost_usd": 0.740015
   },
   "generate_tool_pages::claude-haiku-4-5": {
    "worker": "generate_tool_pages",
@@ -999,5 +1008,5 @@
    "cost_usd": 0.095953
   }
  },
- "updated_at": "2026-12-03T06:04:43.553233+00:00"
+ "updated_at": "2026-12-05T14:57:38.322463+00:00"
 }
