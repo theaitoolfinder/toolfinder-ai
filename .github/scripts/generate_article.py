@@ -77,7 +77,19 @@ YEAR              = NOW.strftime("%Y")
 # day it's a regular "morning" article. The old REGULAR_SLOTS/EXCL_HOURS
 # hour-of-day gating is gone — the workflow now fires the cron once a day,
 # so today's slot only depends on the weekday, not the hour.
+def published_today():
+    """Hard daily limit: True once ANY article has been published today (UTC = 8AM-8AM PHT)."""
+    try:
+        log = json.loads(LOG_PATH.read_text())
+        return any(e.get("date") == DATE_SLUG for e in log.get("generated", []))
+    except Exception:
+        return False
+
 def determine_slot():
+    # One article per day, no matter how often or how the workflow is started.
+    if published_today():
+        return None
+
     # Accept override (manual dispatch or forced slot)
     _valid = {"morning", "exclusive"}
     if SLOT_OVERRIDE in _valid:

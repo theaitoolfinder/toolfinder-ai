@@ -47,6 +47,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          ref: main          # a queued run must see an article the previous run just published
           fetch-depth: 0
 
       - name: Set up Python 3.11
