@@ -1,6 +1,14 @@
 {
  "articles": [
   {
+   "href": "articles/tired-of-publishing-content-that-never-ranks-because-it-s-2026-12-05.html",
+   "img": "https://images.unsplash.com/photo-1622964981066-a10fd0192462?w=800&q=85&auto=format&fit=crop",
+   "cat": "Problem → Solution",
+   "title": "Tired of publishing content that never ranks because it's missing the exact structure and terms Google actually rewards? Here's the RankMath AI Fix Bloggers and Site Owners Are Using in 2026",
+   "excerpt": "An agency charges $3,000 for this. With the right AI tools it costs $15 and 40 minutes. The \"this\" is a proper on-page SEO audit and content optimization pass: …",
+   "date": "Dec 05, 2026"
+  },
+  {
    "href": "articles/podcasters-and-youtubers-stop-losing-200-per-episode-elevenlabs.html",
    "img": "https://images.unsplash.com/photo-1676380362680-85260af12dca?w=800&q=85&auto=format&fit=crop",
    "cat": "Problem → Solution",
@@ -87,14 +95,6 @@
    "title": "The Real Reason Content Creators Waste 6+ hours a week (And the Writesonic Fix for It)",
    "excerpt": "The thing that surprised me most when I tested Writesonic against my usual content workflow wasn't the speed—I expected that. It was opening my Google Doc the n…",
    "date": "Nov 10, 2026"
-  },
-  {
-   "href": "articles/needing-a-professional-voiceover-but-not-having-the-budget-for.html",
-   "img": "https://images.unsplash.com/photo-1485579149621-3123dd979885?w=800&q=85&auto=format&fit=crop",
-   "cat": "Problem → Solution",
-   "title": "Needing a professional voiceover but not having the budget for studio time or a hired narrator? ElevenLabs Is the Fastest Fix in 2026",
-   "excerpt": "Six months ago, recording a professional voiceover for a YouTube video or podcast episode meant blocking out half a day, booking studio time, and either hiring …",
-   "date": "Nov 09, 2026"
   }
  ]
 }

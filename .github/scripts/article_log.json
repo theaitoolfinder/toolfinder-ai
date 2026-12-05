@@ -1,22 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-07-30",
-      "slot": "morning",
-      "slug": "the-real-reason-agencies-and-ops-teams-waste-hours-of-repetitive",
-      "title": "The Real Reason Agencies and Ops Teams Waste hours of repetitive busywork every week (And the Make.com Fix for It)",
-      "type": "problem_solution",
-      "source": "hackernews",
-      "hero": "https://images.unsplash.com/photo-1746059876599-b914dbde0417?w=800&q=85&auto=format&fit=crop",
-      "topic": "reason agencies teams waste",
-      "pair": "",
-      "tool": "Make.com",
-      "words": 2412,
-      "partners": [
-        "Make.com"
-      ]
-    },
-    {
       "date": "2026-07-31",
       "slot": "exclusive",
       "slug": "the-15-minute-morning-routine-that-automates-your-whole-content",
@@ -1077,10 +1061,27 @@
         "ElevenLabs",
         "OpusClip"
       ]
+    },
+    {
+      "date": "2026-12-05",
+      "slot": "morning",
+      "slug": "tired-of-publishing-content-that-never-ranks-because-it-s-2026-12-05",
+      "title": "Tired of publishing content that never ranks because it's missing the exact structure and terms Google actually rewards? Here's the RankMath AI Fix Bloggers and Site Owners Are Using in 2026",
+      "type": "problem_solution",
+      "source": "hackernews",
+      "hero": "https://images.unsplash.com/photo-1622964981066-a10fd0192462?w=800&q=85&auto=format&fit=crop",
+      "topic": "tired publishing content never",
+      "pair": "",
+      "tool": "RankMath AI",
+      "words": 1877,
+      "partners": [
+        "Keyword Insights",
+        "NeuronWriter",
+        "RankMath AI"
+      ]
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1716436329836-208bea5a55e6?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1751448582395-27fc57293f1a?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1682795735660-a789079d5623?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1623252218176-34a5ec287783?w=800&q=85&auto=format&fit=crop",
@@ -1279,6 +1280,7 @@
     "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1591144670842-ac7c69216bec?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1649433391719-2e784576d044?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1676380362680-85260af12dca?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1676380362680-85260af12dca?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1622964981066-a10fd0192462?w=800&q=85&auto=format&fit=crop"
   ]
 }
