@@ -27,6 +27,9 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from xml.etree import ElementTree as ET
 import usage_tracker
+import claude_call
+
+LAST_ERROR = []  # shown in the GitHub error annotation
 
 # ── Paths ──────────────────────────────────────────────────────────────────────
 ROOT               = Path(__file__).resolve().parent.parent.parent
@@ -1238,28 +1241,24 @@ def generate_with_claude(stories, article_type, title, log, research: str = ""):
         Start directly with the first <p> tag of the article body.
     """).strip()
 
-    # Model preference order — first available model wins
-    # Start with the most cost-effective reliable models.
-    # Sonnet gives excellent article quality at ~$0.04/article.
-    # Opus is 5-10x more expensive with minimal quality gain for long-form writing.
+    # Model preference order — first model that answers wins.
+    # claude-sonnet-4-5 was retired 2026-11-30, which silently stopped publishing.
     MODELS = [
-        "claude-sonnet-4-5",            # ✅ Confirmed working — good balance of cost/quality
-        "claude-3-5-haiku-20241022",    # Cheaper fallback — still good for articles
-        "claude-sonnet-4-0",
-        "claude-opus-4-0",              # Expensive — last resort only
+        "claude-sonnet-5-5",   # primary
+        "claude-sonnet-5",     # backups
+        "claude-sonnet-4-6",
     ]
-    max_tok = 5000 if is_excl else 4000
+    max_tok = 8000 if is_excl else 6500
 
     for model in MODELS:
         try:
             client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
-            msg = client.messages.create(
-                model=model,
+            msg, text = claude_call.create(
+                client, model,
                 max_tokens=max_tok,
-                messages=[{"role": "user", "content": prompt}]
+                messages=[{"role": "user", "content": prompt}],
             )
             usage_tracker.record_usage("generate_article", model, msg.usage.input_tokens, msg.usage.output_tokens)
-            text = msg.content[0].text.strip()
             word_count = len(re.sub(r"<[^>]+>", " ", text).split())
             print(f"[OK] {model} generated ~{word_count} words ({len(text)} chars)", file=sys.stderr)
             if word_count < 800:
@@ -1267,8 +1266,9 @@ def generate_with_claude(stories, article_type, title, log, research: str = ""):
             return text
         except Exception as e:
             err_str = str(e)
+            LAST_ERROR[:] = [f"{model}: {err_str[:200]}"]
             if "not_found_error" in err_str or "model" in err_str.lower():
-                print(f"[WARN] Model {model} not found, trying next...", file=sys.stderr)
+                print(f"[WARN] Model {model} unavailable ({err_str[:200]}), trying next...", file=sys.stderr)
                 continue
             print(f"[WARN] Claude API error with {model}: {e}", file=sys.stderr)
             return None
@@ -1717,7 +1717,8 @@ def main():
         # would flood the owner's inbox. The Admin → API Usage tab shows a staleness warning
         # when no Claude call has succeeded for several days instead.
         print("::error title=Article generation failed::Claude call failed - no article published. "
-              "Check ANTHROPIC_API_KEY, Anthropic billing/credits and model availability.", file=sys.stderr)
+              "Check ANTHROPIC_API_KEY, Anthropic billing/credits and model availability. "
+              + " ".join(LAST_ERROR).replace("\n", " "), file=sys.stderr)
         return
 
     # ── Save article file ──────────────────────────────────────────────────────

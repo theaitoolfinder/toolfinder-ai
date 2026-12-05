@@ -40,6 +40,7 @@ from urllib.parse import quote
 from pathlib import Path
 from datetime import datetime, timezone
 import usage_tracker
+import claude_call
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 INDEX_HTML = ROOT / "index.html"
@@ -631,17 +632,16 @@ def generate_story_with_claude(t, is_free: bool):
         f"not swappable with any other tool's page."
     )
 
-    MODELS = ["claude-haiku-4-5", "claude-sonnet-4-5"]
+    MODELS = ["claude-haiku-4-5", "claude-sonnet-5-5"]
     for model in MODELS:
         try:
             client = anthropic.Anthropic()
-            msg = client.messages.create(
-                model=model,
+            msg, text = claude_call.create(
+                client, model,
                 max_tokens=700,
                 messages=[{"role": "user", "content": prompt}],
             )
             _track_usage(model, msg.usage)
-            text = msg.content[0].text.strip()
             text = re.sub(r"^```(?:html)?\s*|\s*```$", "", text.strip())
             text = re.sub(r"</?div[^>]*>", "", text)
             text = text.strip()

@@ -21,6 +21,9 @@ MAX_LOG_ENTRIES = 500
 # $ per million tokens (input, output) — published Anthropic pricing.
 # Unknown/future model names just cost $0 in the estimate rather than erroring.
 PRICING = {
+    "claude-opus-5-5": (4.00, 20.00),
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-sonnet-5": (2.00, 10.00),
     "claude-haiku-4-5": (1.00, 5.00),
     "claude-sonnet-4-5": (3.00, 15.00),
     "claude-sonnet-4-6": (3.00, 15.00),

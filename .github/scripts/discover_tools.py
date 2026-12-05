@@ -23,6 +23,7 @@ import os, re, sys, json, random, textwrap, requests, time
 from datetime import datetime, timezone
 from pathlib import Path
 import usage_tracker
+import claude_call
 
 # ── Paths ──────────────────────────────────────────────────────────────────────
 ROOT          = Path(__file__).resolve().parent.parent.parent
@@ -339,11 +340,11 @@ def research_tools_with_claude(existing_names, existing_domains, mentions):
     try:
         client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
         # Try preferred model first, fall back to a stable model if unavailable
-        for model_name in ["claude-opus-4-5", "claude-sonnet-4-5", "claude-3-5-sonnet-20241022"]:
+        for model_name in ["claude-opus-5-5", "claude-sonnet-5-5", "claude-sonnet-4-6"]:
             try:
-                msg = client.messages.create(
-                    model=model_name,
-                    max_tokens=3000,
+                msg, raw = claude_call.create(
+                    client, model_name,
+                    max_tokens=8000,
                     messages=[{"role": "user", "content": prompt}]
                 )
                 print(f"[OK] Using model: {model_name}", file=sys.stderr)
@@ -353,7 +354,6 @@ def research_tools_with_claude(existing_names, existing_domains, mentions):
         else:
             raise RuntimeError("All models failed")
         usage_tracker.record_usage("discover_tools", model_name, msg.usage.input_tokens, msg.usage.output_tokens)
-        raw = msg.content[0].text.strip()
         # Extract JSON array from response (in case of any preamble)
         m = re.search(r'\[.*\]', raw, re.DOTALL)
         if not m:

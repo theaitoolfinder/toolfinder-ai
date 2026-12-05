@@ -16,6 +16,7 @@ Required env var: ANTHROPIC_API_KEY
 import os, re, json, sys
 from pathlib import Path
 import usage_tracker
+import claude_call
 
 try:
     import anthropic
@@ -161,22 +162,21 @@ Rules:
 
     # Model fallback list — mirrors article generator preference order
     MODELS = [
-        "claude-sonnet-4-5",
-        "claude-3-5-sonnet-20241022",
-        "claude-3-5-haiku-20241022",
+        "claude-sonnet-5-5",
+        "claude-sonnet-5",
+        "claude-sonnet-4-6",
     ]
 
     last_err = None
     for model in MODELS:
         try:
-            resp = client.messages.create(
-                model=model,
-                max_tokens=8000,
+            resp, raw = claude_call.create(
+                client, model,
+                max_tokens=12000,
                 system=SYSTEM_PROMPT,
                 messages=[{"role": "user", "content": prompt}],
             )
             _track_usage(model, resp.usage)
-            raw = resp.content[0].text.strip()
             # Strip markdown fences aggressively
             raw = re.sub(r"^```(?:json)?\s*\n?", "", raw)
             raw = re.sub(r"\n?```\s*$", "", raw)
