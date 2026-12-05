@@ -121,6 +121,20 @@
   .hl-top{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
   .hl-svg{width:100%;height:90px;display:block}
   .hl-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+  .of-stage{position:relative;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#dfe8f7;margin-bottom:14px}
+  #of-3d{height:clamp(340px,68vh,640px)}
+  #of-3d canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:pointer}
+  .of-loading{display:flex;align-items:center;justify-content:center;height:100%;padding:20px;text-align:center;color:#44506b;font-size:14px}
+  .of-ctrl{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+  .of-ctrl .btn{background:#fff;color:#1a2235;min-width:40px;min-height:40px}
+  .of-roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+  .of-person{display:flex;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-soft);color:var(--text);font:inherit;font-size:13px;cursor:pointer}
+  .of-person[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .of-person small{display:block;color:var(--text-dim);font-size:11.5px}
+  .of-dot{flex:none;width:11px;height:11px;border-radius:50%}
+  .of-grey{background:#e5e7eb;color:#374151}
+  #of-log .hl-row>div:last-child{min-width:0;overflow-wrap:anywhere}
+  @media (max-width:640px){#of-3d{height:340px}.of-ctrl{position:static;flex-wrap:wrap;justify-content:center;padding:8px;background:var(--card)}}
   .aud-dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:middle;margin-right:4px}
   .aud-table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border);margin-bottom:22px;background:var(--card)}
   .aud-table-wrap table{width:100%;border-collapse:collapse;font-size:12.5px}
@@ -201,6 +215,7 @@
     <button class="tab" data-tab="analytics">Analytics</button>
     <button class="tab" data-tab="audience">Audience</button>
     <button class="tab" data-tab="apiusage">API Usage</button>
+    <button class="tab" data-tab="office">AI Office</button>
     <button class="tab" data-tab="health">Health &amp; Security</button>
     <button class="tab" data-tab="site">Site settings</button>
     <button class="tab" data-tab="github">GitHub Sync</button>
@@ -235,6 +250,11 @@
   </div>
 
   <!-- SITE TAB -->
+  <div id="tab-office" style="display:none">
+    <div class="info-banner">Your AI office. Staff who run an automation show its <b>real</b> status around the clock. Staff marked <b>On call</b> have nothing running; they work only when you ask for it in a chat. Tap a person to see their report.</div>
+    <div id="office-box"></div>
+  </div>
+
   <div id="tab-health" style="display:none">
     <div class="info-banner">Daily check of the site and the GitHub repo for bugs, intruders, anything compromised, and how popular the project is. Refreshed automatically every morning (about 10:15 PHT).</div>
     <div id="health-box"><div style="color:var(--text-dim);font-size:13px">Loading…</div></div>
@@ -1779,7 +1799,7 @@ function escapeAttr(s){return String(s||'').replace(/"/g,'&quot;').replace(/</g,
 /* ===== Tab + search wiring ===== */
 function switchToTab(name){
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active', x.dataset.tab===name));
-  ['tools','subscribers','reviews','analytics','audience','apiusage','health','site','github'].forEach(n=>{
+  ['tools','subscribers','reviews','analytics','audience','apiusage','office','health','site','github'].forEach(n=>{
     document.getElementById('tab-'+n).style.display = (n===name)?'block':'none';
   });
   if(name==='subscribers') loadSubs();
@@ -1788,6 +1808,7 @@ function switchToTab(name){
   if(name==='audience') loadAudience();
   if(name==='apiusage') loadApiUsage();
   if(name==='health') loadHealth();
+  if(name==='office') openOffice();
 }
 
 
@@ -2233,6 +2254,16 @@ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
   switchToTab(b.dataset.tab);
 }));
 
+
+/* ===== AI Office (loaded only when the tab is opened) ===== */
+function openOffice(){
+  if(window.loadOffice){ window.loadOffice(); return; }
+  if(document.getElementById('office-js')) return;
+  const s=document.createElement('script'); s.id='office-js'; s.src='js/admin-office.js?v=1c130b56';
+  s.onload=()=>window.loadOffice();
+  s.onerror=()=>{ s.remove(); document.getElementById('office-box').textContent='The office could not load. Check your connection and open the tab again.'; };
+  document.body.appendChild(s);
+}
 
 /* ===== Health & Security report ===== */
 async function loadHealth(){
