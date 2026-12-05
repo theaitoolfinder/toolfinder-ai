@@ -137,8 +137,9 @@
     box.innerHTML = `
       <div id="of-summary" class="hl-grid"></div>
       <div class="of-stage"><div id="of-3d"><div class="of-loading">Opening the office…</div></div>
-        <div class="of-ctrl"><button class="btn" type="button" data-of="left" aria-label="Turn left">&#8630;</button><button class="btn" type="button" data-of="right" aria-label="Turn right">&#8631;</button><button class="btn" type="button" data-of="in" aria-label="Zoom in">+</button><button class="btn" type="button" data-of="out" aria-label="Zoom out">&minus;</button><button class="btn" type="button" data-of="all">Whole office</button><button class="btn" type="button" data-of="refresh">Refresh</button></div>
+        <div class="of-ctrl"><button class="btn" type="button" data-of="left" aria-label="Turn left">&#8630;</button><button class="btn" type="button" data-of="right" aria-label="Turn right">&#8631;</button><button class="btn" type="button" data-of="in" aria-label="Zoom in">+</button><button class="btn" type="button" data-of="out" aria-label="Zoom out">&minus;</button><button class="btn" type="button" data-of="refresh">Refresh</button></div>
       </div>
+      <div class="of-rooms" role="group" aria-label="Jump to a room">${[['all', 'Whole office'], ['desks', 'Desks'], ['cafe', 'Cafe'], ['lounge', 'Lounge'], ['games', 'Game room'], ['gym', 'Gym'], ['library', 'Library'], ['garden', 'Garden']].map(r => `<button class="btn" type="button" data-of="${r[0]}">${r[1]}</button>`).join('')}</div>
       <div id="of-card" class="hl-card" aria-live="polite"></div>
       <div class="hl-card"><h3>Staff directory</h3><div id="of-roster" class="of-roster"></div></div>
       <div class="hl-card"><h3>Latest work in the repository</h3><div id="of-log"></div></div>`;
@@ -160,6 +161,7 @@
     document.getElementById('of-card').innerHTML = `<div class="hl-top" style="margin:0 0 6px"><h3 style="margin:0">${esc(s.name)}</h3><span class="hl-badge ${st.cls}">${st.label}</span></div>
       <div style="font-size:13.5px">${esc(s.does)}. <span style="color:var(--text-dim)">${esc(s.dept)} department.</span></div>
       <div style="font-size:13.5px;margin-top:8px">${esc(s.note)}</div>
+      <div id="of-where" style="font-size:13.5px;margin-top:6px;color:var(--accent);font-weight:600">${esc(scene3d ? scene3d.where(s.id) : '')}</div>
       <div style="font-size:12.5px;color:var(--text-dim);margin-top:6px">${esc(nextShift(s))}${s.url ? ` &middot; <a href="${esc(s.url)}" target="_blank" rel="noopener">See the run on GitHub</a>` : ''}</div>`;
   }
   function paint(d) {
@@ -187,8 +189,8 @@
       await refresh(false);
       try {
         const THREE = await import(THREE_URL);
-        scene3d = build(THREE, document.getElementById('of-3d'), id => select(id, false));
-        scene3d.update(view); scene3d.select(selected);
+        scene3d = build(THREE, document.getElementById('of-3d'), id => select(id, false), id => { const w = document.getElementById('of-where'); if (w && scene3d && id === selected) w.textContent = scene3d.where(id); });
+        scene3d.update(view); scene3d.select(selected); paintCard();
       } catch (e) {
         document.getElementById('of-3d').innerHTML = '<div class="of-loading">The 3D view could not start on this device. The staff directory below shows the same information.</div>';
         console.warn('office 3d', e);
@@ -197,19 +199,19 @@
   };
 
   /* ---------- 3D office ---------- */
-  function build(THREE, host, onPick) {
+  function build(THREE, host, onPick, onMove) {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     host.innerHTML = ''; host.appendChild(renderer.domElement);
     renderer.domElement.setAttribute('role', 'img');
-    renderer.domElement.setAttribute('aria-label', '3D office of AI staff. The staff directory below lists the same information as text.');
+    renderer.domElement.setAttribute('aria-label', '3D office of AI staff with desks, cafe, lounge, game room, gym, library and garden. The staff directory below lists the same information as text.');
     const scene = new THREE.Scene(); scene.background = new THREE.Color('#dfe8f7');
-    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 200);
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 400);
     scene.add(new THREE.HemisphereLight('#ffffff', '#8d99b5', 1.5));
-    const sun = new THREE.DirectionalLight('#fff4e0', 1.6); sun.position.set(8, 16, 10); sun.castShadow = true;
-    sun.shadow.mapSize.set(1536, 1536); Object.assign(sun.shadow.camera, { left: -18, right: 18, top: 16, bottom: -16 }); scene.add(sun);
+    const sun = new THREE.DirectionalLight('#fff4e0', 1.6); sun.position.set(18, 30, 24); sun.target.position.set(7, 0, 3); scene.add(sun.target); sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 26, bottom: -26, far: 90 }); scene.add(sun);
 
     const mats = {};
     const mat = c => mats[c] || (mats[c] = new THREE.MeshStandardMaterial({ color: c, roughness: 0.75 }));
@@ -217,42 +219,112 @@
     const box = (w, h, d, c, x, y, z, p) => mesh(new THREE.BoxGeometry(w, h, d), c, x, y, z, p);
     const cyl = (a, b, h, c, x, y, z, p) => mesh(new THREE.CylinderGeometry(a, b, h, 20), c, x, y, z, p);
     const ball = (r, c, x, y, z, p) => mesh(new THREE.SphereGeometry(r, 24, 18), c, x, y, z, p);
+    const capsule = (r, l, c, x, y, z, p) => mesh(new THREE.CapsuleGeometry(r, l, 4, 12), c, x, y, z, p);
 
     function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
     function textPlane(lines, w, h, bg, fg, size) {
       const tex = canvasTex(w * 128, h * 128, g => { g.fillStyle = bg; g.fillRect(0, 0, w * 128, h * 128); g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `700 ${size}px Poppins, system-ui, sans-serif`; lines.forEach((l, i) => g.fillText(l, w * 64, h * 128 * (i + 1) / (lines.length + 1))); });
       return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex }));
     }
+    function area(label, c, x, z, w, d, lift) {
+      const r = box(w, 0.04, d, c, x, 0.02 + lift * 0.001, z); r.castShadow = false;
+      const t = textPlane([label], 3.4, 0.7, c, '#2b3550', 52); t.rotation.x = -Math.PI / 2; t.position.set(x, 0.07, z + d / 2 - 0.5); scene.add(t);
+    }
 
-    /* room */
-    box(25, 0.3, 19, '#c9b79c', 0, -0.15, 0);
-    box(25, 4.6, 0.3, '#eef2fb', 0, 2.3, -9.6); box(0.3, 4.6, 19, '#e4eaf7', -12.6, 2.3, 0);
-    const sign = textPlane(['My AI Tools Finder', 'AI OFFICE'], 8, 1.8, '#1a56db', '#ffffff', 68); sign.position.set(0, 3.2, -9.43); scene.add(sign);
-    [-8.8, 8.8].forEach(x => { box(4.2, 2, 0.08, '#9fc4f5', x, 2.7, -9.42); box(0.08, 2, 0.1, '#ffffff', x, 2.7, -9.38); box(4.2, 0.08, 0.1, '#ffffff', x, 2.7, -9.38); });
-    function plant(x, z) { cyl(0.35, 0.28, 0.6, '#b9764f', x, 0.3, z); ball(0.55, '#3f8f5f', x, 1.05, z); ball(0.4, '#4fa772', x + 0.25, 1.45, z - 0.1); }
-    plant(-11.6, -8.6); plant(11.6, -8.6); plant(-11.6, 8.4); plant(11.6, 8.4);
-    box(1.6, 1.2, 0.8, '#5b6475', 5.8, 0.6, -8.8); box(0.7, 0.8, 0.6, '#2c3342', 5.6, 1.6, -8.8); cyl(0.12, 0.1, 0.2, '#ffffff', 6.3, 1.3, -8.55);
+    /* building: x -12.6..27, z -9.6..17.5 */
+    box(40, 0.3, 27.4, '#cdbb9f', 7.2, -0.15, 3.95);
+    box(40, 4.6, 0.3, '#eef2fb', 7.2, 2.3, -9.75); box(0.3, 4.6, 27.4, '#e4eaf7', -12.75, 2.3, 3.95);
+    box(0.25, 1, 27.4, '#c4d4ee', 27.2, 0.5, 3.95);
+    const sign = textPlane(['My AI Tools Finder', 'AI OFFICE'], 8, 1.8, '#1a56db', '#ffffff', 68); sign.position.set(0, 3.2, -9.57); scene.add(sign);
+    const win = (x, w) => { box(w, 2, 0.08, '#9fc4f5', x, 2.7, -9.57); box(0.08, 2, 0.1, '#ffffff', x, 2.7, -9.53); box(w, 0.08, 0.1, '#ffffff', x, 2.7, -9.53); };
+    win(-8.8, 4.2); win(8.8, 4.2); win(24.2, 3.6);
+    function plant(x, z, s) { const k = s || 1; cyl(0.35 * k, 0.28 * k, 0.6 * k, '#b9764f', x, 0.3 * k, z); ball(0.55 * k, '#3f8f5f', x, 1.05 * k, z); ball(0.4 * k, '#4fa772', x + 0.25 * k, 1.45 * k, z - 0.1); }
+    [[-12, -9], [11.8, -8.8], [-12, 8.6], [26.4, -9], [26.4, 4], [13.9, 16.6], [-12, 16.6]].forEach(p => plant(p[0], p[1]));
 
-    /* department rugs and floor signs */
-    const ZONES = { Content: { c: '#b7c9f2', x: -6.2, z: -4.4 }, Growth: { c: '#d6c8f4', x: 4.2, z: -4.4 }, Tech: { c: '#bfe0e6', x: -6.2, z: 3.4 }, Security: { c: '#f1d3c4', x: 5.6, z: 3.4 } };
-    const SEATS = {
-      Content: [[-9, -5.8], [-5, -5.8], [-9, -2.2], [-5, -2.2]],
-      Growth: [[0.8, -5.8], [4.8, -5.8], [8.8, -5.8], [2.8, -2.2], [6.8, -2.2]],
-      Tech: [[-9.6, 2.2], [-6, 2.2], [-2.4, 2.2], [-7.8, 5.8], [-4.2, 5.8]],
-      Security: [[3, 3.8], [6.4, 3.8], [9.8, 3.8]]
-    };
-    const RUG = { Content: [-7, -4, 8.2, 7], Growth: [4.8, -4, 12.4, 7], Tech: [-6, 4, 11, 7.2], Security: [6.4, 4, 10.6, 7.2] };
-    Object.keys(RUG).forEach((k, i) => {
-      const [x, z, w, d] = RUG[k]; const r = box(w, 0.04, d, ZONES[k].c, x, 0.02 + i * 0.001, z); r.castShadow = false;
-      const t = textPlane([k.toUpperCase()], 3, 0.6, ZONES[k].c, '#2b3550', 46); t.rotation.x = -Math.PI / 2; t.position.set(x, 0.06, z + d / 2 - 0.45); scene.add(t);
-    });
+    /* department rugs */
+    area('CONTENT', '#b7c9f2', -7, -4, 8.2, 7, 0); area('GROWTH', '#d6c8f4', 4.8, -4, 12.4, 7, 1);
+    area('TECH', '#bfe0e6', -6, 4, 11, 7.2, 2); area('SECURITY', '#f1d3c4', 6.4, 4, 10.6, 7.2, 3);
+
+    /* cafe */
+    area('CAFE', '#ead9bd', 20.4, -5.6, 12.6, 7.4, 4);
+    box(5.2, 1.15, 0.9, '#8a5a3b', 18, 0.58, -8.7); box(5.4, 0.1, 1.05, '#f3ece0', 18, 1.2, -8.7);
+    box(1, 0.8, 0.6, '#2c3342', 16.6, 1.65, -8.8); box(0.4, 0.3, 0.2, '#c9453b', 16.6, 1.75, -8.45);
+    [17.8, 18.3, 18.8].forEach(x => cyl(0.12, 0.1, 0.22, '#ffffff', x, 1.36, -8.5));
+    ['#e8b04b', '#d9784f', '#e8c98b'].forEach((c, i) => ball(0.14, c, 19.4 + i * 0.32, 1.35, -8.55));
+    const menu = textPlane(['COFFEE  TEA', 'SNACKS'], 3.2, 1.2, '#2f3b34', '#f4efe2', 46); menu.position.set(18, 3, -9.57); scene.add(menu);
+    box(1.3, 2.5, 0.9, '#dfe4ec', 22.4, 1.25, -9); box(0.05, 1.8, 0.05, '#8b93a6', 22, 1.4, -8.52);
+    function table(x, z) { cyl(0.85, 0.85, 0.1, '#f7f3ea', x, 0.98, z); cyl(0.1, 0.3, 0.95, '#8b93a6', x, 0.48, z); cyl(0.1, 0.08, 0.18, '#c9453b', x + 0.2, 1.12, z + 0.1); }
+    const stool = (x, z) => { cyl(0.34, 0.34, 0.14, '#8a5a3b', x, 0.66, z); cyl(0.08, 0.22, 0.62, '#4a5163', x, 0.31, z); };
+    table(17, -5); table(22.6, -5);
+    [[15.7, -5], [18.3, -5], [21.3, -5], [23.9, -5]].forEach(p => stool(p[0], p[1]));
+
+    /* lounge */
+    area('LOUNGE', '#cfe3d2', 20.4, 2, 12.6, 6.6, 5);
+    function sofa(x, z, w, c) { box(w, 0.5, 1.1, c, x, 0.36, z); box(w, 0.9, 0.3, c, x, 0.9, z - 0.55); [-1, 1].forEach(s => box(0.3, 0.75, 1.1, c, x + s * (w / 2 + 0.1), 0.55, z)); }
+    sofa(19, 0.4, 4.6, '#4a7bd0'); sofa(24.4, 2.6, 1.8, '#c2643f');
+    box(2.4, 0.1, 1, '#f3ece0', 19, 0.55, 2.4); [[-1, -0.35], [1, -0.35], [-1, 0.35], [1, 0.35]].forEach(p => box(0.1, 0.5, 0.1, '#8b93a6', 19 + p[0], 0.28, 2.4 + p[1]));
+    const tvMat = new THREE.MeshBasicMaterial({ color: '#4a8fe0' });
+    const tv = new THREE.Group(); tv.position.set(15.1, 0, 3.2); tv.rotation.y = 1.15; scene.add(tv);
+    box(2.5, 0.5, 0.65, '#4a5163', 0, 0.25, 0, tv); box(2.4, 1.2, 0.14, '#1c2130', 0, 1.1, 0, tv); box(2.2, 1.02, 0.02, tvMat, 0, 1.1, 0.08, tv);
+
+    /* game room */
+    area('GAME ROOM', '#ddd0f0', 20.4, 11.4, 12.6, 11.2, 6);
+    box(4.4, 0.12, 2.3, '#1f6f8f', 19.4, 1, 9.2); box(0.06, 0.28, 2.4, '#ffffff', 19.4, 1.2, 9.2); box(4.4, 0.02, 0.05, '#ffffff', 19.4, 1.07, 9.2);
+    [[-1.9, -0.9], [1.9, -0.9], [-1.9, 0.9], [1.9, 0.9]].forEach(p => box(0.12, 0.95, 0.12, '#39435a', 19.4 + p[0], 0.48, 9.2 + p[1]));
+    const ping = ball(0.11, '#ffffff', 19.4, 1.4, 9.2);
+    const arcadeScreens = [];
+    [[15.7, '#7c5cd6'], [18.9, '#c2643f']].forEach(([x, c]) => { const cab = new THREE.Group(); cab.position.set(x, 0, 14.5); cab.rotation.y = 0.95; scene.add(cab); const m = new THREE.MeshBasicMaterial({ color: '#35d0e8' }); box(1.3, 2.3, 0.9, c, 0, 1.15, 0, cab); box(1, 0.75, 0.04, m, 0, 1.65, 0.47, cab); box(1.1, 0.12, 0.45, '#222838', 0, 1.08, 0.6, cab); arcadeScreens.push(m); });
+    box(2.6, 0.5, 1.4, '#8a5a3b', 23.4, 0.9, 13.6); box(2.3, 0.04, 1.15, '#3f8f5f', 23.4, 1.17, 13.6);
+    [[-1.1, -0.55], [1.1, -0.55], [-1.1, 0.55], [1.1, 0.55]].forEach(p => box(0.14, 0.65, 0.14, '#5a3825', 23.4 + p[0], 0.33, 13.6 + p[1]));
+    [-0.7, 0, 0.7].forEach(dx => cyl(0.035, 0.035, 1.8, '#c7ccd8', 23.4 + dx, 1.32, 13.6).rotation.x = Math.PI / 2);
+
+    /* gym */
+    area('GYM', '#f3d2d2', -7.6, 13, 9.4, 8, 7);
+    const belts = [];
+    [-10.4, -7.8].forEach(x => { box(1.2, 0.25, 2.4, '#39435a', x, 0.13, 12.2); belts.push(box(0.9, 0.03, 2.2, '#151924', x, 0.27, 12.2)); [-0.55, 0.55].forEach(dx => box(0.08, 1.3, 0.08, '#8b93a6', x + dx, 0.9, 13.2)); box(1.18, 0.3, 0.12, '#222838', x, 1.55, 13.25); });
+    box(1.1, 0.05, 2.2, '#7c5cd6', -5, 0.09, 13.4); box(1.1, 0.05, 2.2, '#0f8b9d', -3.8 - 0.1, 0.09, 15.2);
+    [0, 1, 2].forEach(i => { const x = -11.4 + i * 0.9; cyl(0.05, 0.05, 0.7, '#8b93a6', x, 0.3, 15.8).rotation.z = Math.PI / 2; [-0.35, 0.35].forEach(d => ball(0.2, '#222838', x + d, 0.3, 15.8)); });
+
+    /* library */
+    area('LIBRARY', '#e6dcc8', 0.2, 13, 5.8, 8, 8);
+    box(2.2, 2.4, 0.5, '#8a5a3b', 0.25, 1.2, 10.1); ['#1a56db', '#c2643f', '#0f8b9d', '#7c5cd6', '#e8b04b'].forEach((c, i) => { [0.55, 1.25, 1.95].forEach((y, j) => box(0.26, 0.5, 0.2, c, -0.55 + ((i + j) % 5) * 0.4, y, 10.34)); });
+    const bean = (x, z, c) => { const b = ball(0.75, c, x, 0.3, z); b.scale.y = 0.55; };
+    bean(-1.7, 12.4, '#e8b04b'); bean(2.2, 12.4, '#4a7bd0');
+    cyl(0.55, 0.55, 0.1, '#f7f3ea', 0.25, 0.55, 13.6); cyl(0.08, 0.2, 0.5, '#8b93a6', 0.25, 0.27, 13.6); ['#c9453b', '#1a56db', '#0f8b9d'].forEach((c, i) => box(0.46, 0.09, 0.34, c, 0.25, 0.65 + i * 0.09, 13.6).rotation.y = i * 0.4);
+
+    /* garden */
+    area('GARDEN', '#a9d3a0', 8.2, 13, 9.2, 8, 9);
+    const water = new THREE.MeshStandardMaterial({ color: '#5fb4d8', roughness: 0.2 });
+    cyl(1.6, 1.6, 0.14, '#c9ced8', 8.4, 0.12, 14.6); cyl(1.35, 1.35, 0.16, water, 8.4, 0.14, 14.6);
+    const fish = ball(0.14, '#d9784f', 8.4, 0.24, 14.6); fish.scale.z = 2;
+    const tree = (x, z) => { cyl(0.18, 0.24, 1.5, '#7a5233', x, 0.75, z); ball(0.95, '#3f8f5f', x, 2.05, z); ball(0.65, '#57ad78', x + 0.5, 2.5, z + 0.2); };
+    tree(4.6, 16.2); tree(12.2, 16.2);
+    [[10.6, 10.8]].forEach(([x, z]) => { box(2.8, 0.14, 0.8, '#8a5a3b', x, 0.62, z); box(2.8, 0.6, 0.12, '#8a5a3b', x, 1.05, z - 0.42); [-1.2, 1.2].forEach(d => box(0.14, 0.6, 0.7, '#4a5163', x + d, 0.3, z)); });
+    ['#c9453b', '#e8b04b', '#b67ad0', '#ffffff'].forEach((c, i) => { for (let k = 0; k < 4; k++) ball(0.11, c, 4.3 + k * 0.45 + i * 0.1, 0.2, 10 + i * 0.35); });
+
+    /* break spots: where, which way to face, what they do there */
+    const spot = (x, z, rot, pose, text, y) => ({ x, z, rot, pose, text, y: y || 0, by: null });
+    const SPOTS = [
+      spot(15.7, -5, Math.PI / 2, 'sip', 'having coffee in the cafe', -0.05), spot(18.3, -5, -Math.PI / 2, 'sip', 'having coffee in the cafe', -0.05),
+      spot(21.3, -5, Math.PI / 2, 'sip', 'enjoying a snack in the cafe', -0.05), spot(23.9, -5, -Math.PI / 2, 'sip', 'chatting over tea', -0.05),
+      spot(17.6, 0.55, -0.5, 'sit', 'watching TV on the sofa', -0.12), spot(19, 0.55, -0.35, 'sip', 'relaxing on the sofa', -0.12), spot(20.4, 0.55, -0.25, 'sit', 'laughing at a show', -0.12),
+      spot(16.5, 9.2, Math.PI / 2, 'paddle', 'playing ping pong'), spot(22.3, 9.2, -Math.PI / 2, 'paddle', 'playing ping pong'),
+      spot(16, 13.6, 0.01, 'arcade', 'playing an arcade game'), spot(23.4, 12.4, 0, 'foos', 'playing table football'),
+      spot(-10.4, 12.2, 0, 'run', 'running on the treadmill', 0.28), spot(-7.8, 12.2, 0, 'run', 'jogging on the treadmill', 0.28), spot(-5, 13.4, 0, 'yoga', 'stretching on a yoga mat', 0.08),
+      spot(-1.7, 12.4, 0, 'read', 'reading in the library', -0.2), spot(2.2, 12.4, 0, 'read', 'reading in a bean bag', -0.2),
+      spot(9.9, 10.9, 0, 'sit', 'getting fresh air on the garden bench', -0.04), spot(11.3, 10.9, 0, 'sip', 'having a drink in the garden', -0.04),
+      spot(6.2, 14, 0.6, 'stand', 'watching the fish pond')
+    ];
+    /* the arcade player stands in front of the angled cabinet, facing it */
+    Object.assign(SPOTS[9], { x: 16.75, z: 15.25, rot: 0.95 - Math.PI });
+    SPOTS[10].z = 12.5;
 
     /* faces: drawn on canvas, swapped for blinking */
     function face(skin, mood, shut, glasses) {
       return canvasTex(256, 256, g => {
         g.clearRect(0, 0, 256, 256); g.strokeStyle = g.fillStyle = '#242a38'; g.lineCap = 'round';
         [88, 168].forEach(x => {
-          if (shut) { g.lineWidth = 8; g.beginPath(); g.moveTo(x - 17, 112); g.quadraticCurveTo(x, 122, x + 17, 112); g.stroke(); }
+          if (shut) { g.lineWidth = 8; g.beginPath(); g.moveTo(x - 17, 112); g.quadraticCurveTo(x, mood === 'happy' ? 98 : 122, x + 17, 112); g.stroke(); }
           else { g.fillStyle = '#fff'; g.beginPath(); g.ellipse(x, 112, 21, 25, 0, 0, 7); g.fill(); g.fillStyle = '#242a38'; g.beginPath(); g.arc(x, mood === 'working' ? 119 : 113, 12, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x + 4, mood === 'working' ? 115 : 108, 4, 0, 7); g.fill(); }
         });
         g.strokeStyle = '#3a2b25'; g.lineWidth = 9;
@@ -260,7 +332,8 @@
         g.beginPath(); g.moveTo(66, 72 + tilt); g.lineTo(108, 72 - tilt / 2); g.moveTo(148, 72 - tilt / 2); g.lineTo(190, 72 + tilt); g.stroke();
         g.fillStyle = 'rgba(232,110,110,.35)'; [62, 194].forEach(x => { g.beginPath(); g.arc(x, 156, 15, 0, 7); g.fill(); });
         g.strokeStyle = '#8a3b3b'; g.lineWidth = 9; g.beginPath();
-        if (mood === 'problem') { g.moveTo(100, 196); g.quadraticCurveTo(128, 168, 156, 196); }
+        if (mood === 'happy') { g.moveTo(88, 166); g.quadraticCurveTo(128, 224, 168, 166); g.closePath(); g.fillStyle = '#8a3b3b'; g.fill(); }
+        else if (mood === 'problem') { g.moveTo(100, 196); g.quadraticCurveTo(128, 168, 156, 196); }
         else if (mood === 'working') { g.moveTo(108, 180); g.lineTo(148, 180); }
         else if (mood === 'done') { g.moveTo(94, 168); g.quadraticCurveTo(128, 210, 162, 168); }
         else { g.moveTo(104, 176); g.quadraticCurveTo(128, 192, 152, 176); }
@@ -271,6 +344,12 @@
     const SKIN = ['#f2c9a5', '#d99f74', '#a86b47', '#f6d7bb', '#c58660', '#8a5436'];
     const HAIR = ['#2b1d16', '#5a3825', '#111318', '#b9803f', '#6b6f7b', '#7a2e22'];
     const SHIRT = { Content: '#1a56db', Growth: '#7c5cd6', Tech: '#0f8b9d', Security: '#c2643f' };
+    const SEATS = {
+      Content: [[-9, -5.8], [-5, -5.8], [-9, -2.2], [-5, -2.2]],
+      Growth: [[0.8, -5.8], [4.8, -5.8], [8.8, -5.8], [2.8, -2.2], [6.8, -2.2]],
+      Tech: [[-9.6, 2.2], [-6, 2.2], [-2.4, 2.2], [-7.8, 5.8], [-4.2, 5.8]],
+      Security: [[3, 3.8], [6.4, 3.8], [9.8, 3.8]]
+    };
 
     const people = {}; const pickables = [];
     const used = {};
@@ -278,66 +357,144 @@
       const [x, z] = SEATS[s.dept][used[s.dept] = (used[s.dept] ?? -1) + 1];
       const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
       const skin = SKIN[i % SKIN.length], hair = HAIR[(i * 5 + 2) % HAIR.length], shirt = SHIRT[s.dept];
-      box(0.9, 0.12, 0.8, '#353d50', 0, 0.7, -0.55, g); box(0.9, 1.1, 0.14, '#353d50', 0, 1.3, -0.95, g); cyl(0.08, 0.08, 0.65, '#222838', 0, 0.35, -0.55, g);
-      const man = new THREE.Group(); man.position.set(0, 0, -0.45); g.add(man);
-      mesh(new THREE.CapsuleGeometry(0.34, 0.5, 6, 16), shirt, 0, 1.22, 0, man);
-      const head = new THREE.Group(); head.position.set(0, 2.08, 0); man.add(head);
+      box(0.9, 0.12, 0.8, '#353d50', 0, 0.62, -0.55, g); box(0.9, 1.1, 0.14, '#353d50', 0, 1.24, -0.95, g); cyl(0.08, 0.08, 0.57, '#222838', 0, 0.31, -0.55, g);
+      const man = new THREE.Group(); man.position.set(x, 0, z - 0.45); scene.add(man);
+      const body = new THREE.Group(); man.add(body);
+      capsule(0.34, 0.5, shirt, 0, 1.22, 0, body);
+      const head = new THREE.Group(); head.position.set(0, 2.08, 0); body.add(head);
       ball(0.45, skin, 0, 0, 0, head);
       const cap = mesh(new THREE.SphereGeometry(0.48, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.36), hair, 0, 0.02, -0.02, head); cap.rotation.x = -0.28;
-      if (i % 3 === 1) { ball(0.2, hair, 0, 0.3, -0.38, head); }
-      if (i % 4 === 2) { [-0.4, 0.4].forEach(dx => mesh(new THREE.CapsuleGeometry(0.11, 0.45, 4, 10), hair, dx, -0.15, -0.14, head)); }
+      if (i % 3 === 1) ball(0.2, hair, 0, 0.3, -0.38, head);
+      if (i % 4 === 2) [-0.4, 0.4].forEach(dx => capsule(0.11, 0.45, hair, dx, -0.15, -0.14, head));
       [-0.45, 0.45].forEach(dx => ball(0.09, skin, dx, -0.02, 0, head));
       ball(0.055, skin, 0, -0.06, 0.45, head);
       const faceMat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false });
-      const shell = new THREE.Mesh(new THREE.SphereGeometry(0.456, 32, 24, Math.PI / 2 - 0.85, 1.7, Math.PI / 2 - 0.8, 1.6), faceMat); head.add(shell);
+      head.add(new THREE.Mesh(new THREE.SphereGeometry(0.456, 32, 24, Math.PI / 2 - 0.85, 1.7, Math.PI / 2 - 0.8, 1.6), faceMat));
       const arms = [-1, 1].map(side => {
-        const a = new THREE.Group(); a.position.set(side * 0.4, 1.5, 0); man.add(a);
-        mesh(new THREE.CapsuleGeometry(0.1, 0.34, 4, 10), shirt, 0, -0.24, 0.04, a);
-        const fore = mesh(new THREE.CapsuleGeometry(0.085, 0.32, 4, 10), shirt, 0, -0.44, 0.28, a); fore.rotation.x = Math.PI / 2;
+        const a = new THREE.Group(); a.position.set(side * 0.4, 1.5, 0); body.add(a);
+        capsule(0.1, 0.34, shirt, 0, -0.24, 0.04, a);
+        capsule(0.085, 0.32, shirt, 0, -0.44, 0.28, a).rotation.x = Math.PI / 2;
         ball(0.1, skin, 0, -0.44, 0.52, a); return a;
       });
+      const legs = [-1, 1].map(side => {
+        const hip = new THREE.Group(); hip.position.set(side * 0.17, 0.78, 0); man.add(hip);
+        capsule(0.13, 0.22, '#2f3a55', 0, -0.2, 0, hip);
+        const knee = new THREE.Group(); knee.position.set(0, -0.39, 0); hip.add(knee);
+        capsule(0.11, 0.22, '#2f3a55', 0, -0.17, 0, knee); box(0.24, 0.12, 0.38, '#1c2130', 0, -0.35, 0.07, knee);
+        return { hip, knee };
+      });
+      const cup = cyl(0.1, 0.085, 0.2, '#ffffff', 0, -0.36, 0.58, arms[1]);
+      const paddle = cyl(0.22, 0.22, 0.05, '#c9453b', 0, -0.34, 0.68, arms[1]); paddle.rotation.x = Math.PI / 2;
+      const book = new THREE.Group(); book.position.set(0, 1.28, 0.62); book.rotation.x = -0.6; body.add(book); box(0.62, 0.05, 0.42, '#c2643f', 0, 0, 0, book); box(0.56, 0.03, 0.38, '#fbf7ee', 0, 0.04, 0, book);
       box(2.1, 0.12, 1, '#f7f3ea', 0, 0.98, 0.45, g);
       [[-0.95, 0.05], [0.95, 0.05], [-0.95, 0.85], [0.95, 0.85]].forEach(p => box(0.1, 0.95, 0.1, '#8b93a6', p[0], 0.48, p[1], g));
       box(0.7, 0.04, 0.3, '#c7ccd8', 0, 1.06, 0.12, g);
       const screenMat = new THREE.MeshStandardMaterial({ color: '#222838', emissive: '#000000' });
       const mon = new THREE.Group(); mon.position.set(0.72, 1.05, 0.45); mon.rotation.y = -0.65; g.add(mon);
       box(0.62, 0.42, 0.05, '#222838', 0, 0.34, 0, mon); box(0.54, 0.34, 0.02, screenMat, 0, 0.34, -0.04, mon); box(0.54, 0.34, 0.02, screenMat, 0, 0.34, 0.032, mon); box(0.08, 0.14, 0.06, '#222838', 0, 0.07, 0, mon);
-      const mug = cyl(0.09, 0.08, 0.19, shirt, -0.72, 1.14, 0.5, g);
+      cyl(0.09, 0.08, 0.19, shirt, -0.72, 1.14, 0.5, g);
       const lampMat = new THREE.MeshBasicMaterial({ color: '#8b95a7' });
-      const lamp = mesh(new THREE.OctahedronGeometry(0.16), lampMat, 0, 3.05, -0.45, g); lamp.castShadow = false;
-      const ring = mesh(new THREE.TorusGeometry(1.35, 0.055, 8, 48), new THREE.MeshBasicMaterial({ color: '#1a56db' }), 0, 0.09, 0, g); ring.rotation.x = Math.PI / 2; ring.visible = false; ring.castShadow = false;
+      const lamp = mesh(new THREE.OctahedronGeometry(0.16), lampMat, 0, 3.0, 0, man); lamp.castShadow = false;
+      const ring = mesh(new THREE.TorusGeometry(0.85, 0.055, 8, 48), new THREE.MeshBasicMaterial({ color: '#1a56db' }), 0, 0.11, 0, man); ring.rotation.x = Math.PI / 2; ring.visible = false; ring.castShadow = false;
       const words = s.name.split(' ');
       const tag = textPlane(words.length > 2 ? [words.slice(0, -1).join(' '), words[words.length - 1]] : words, 2.1, 0.74, '#ffffff', '#1a2235', 33); tag.position.set(0, 0.55, 1.12); tag.rotation.x = -0.45; g.add(tag);
-      const hit = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.9, 1.9), new THREE.MeshBasicMaterial({ visible: false })); hit.position.set(0, 1.45, 0); hit.userData.id = s.id; g.add(hit); pickables.push(hit);
-      people[s.id] = { group: g, spot: { x, z }, skin, glasses: i % 5 === 3, head, man, arms, faceMat, screenMat, lamp, lampMat, ring, mug, state: null, faces: null, phase: i * 1.7 };
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.9, 1.2), new THREE.MeshBasicMaterial({ visible: false })); hit.position.set(0, 1.45, 0); hit.userData.id = s.id; man.add(hit); pickables.push(hit);
+      const deskHit = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.2, 1.4), hit.material); deskHit.position.set(0, 0.7, 0.55); deskHit.userData.id = s.id; g.add(deskHit); pickables.push(deskHit);
+      people[s.id] = { id: s.id, group: g, home: { x, z: z - 0.45, deskZ: z }, skin, glasses: i % 5 === 3, man, body, head, arms, legs, cup, paddle, book, faceMat, screenMat, lamp, lampMat, ring,
+        state: null, faces: null, mood: null, phase: i * 1.7, mode: 'desk', spot: null, path: [], trail: [], until: 0, order: i };
     });
 
-    function setState(p, state) {
-      if (p.state === state) return;
-      p.state = state;
+    function setFace(p, mood) {
+      if (p.mood === mood) return;
+      p.mood = mood;
       if (p.faces) p.faces.forEach(t => t.dispose());
-      p.faces = [face(p.skin, state, false, p.glasses), face(p.skin, state, true, p.glasses)];
+      p.faces = [face(p.skin, mood, false, p.glasses), face(p.skin, mood, true, p.glasses)];
       p.faceMat.map = p.faces[0]; p.faceMat.needsUpdate = true;
-      p.lampMat.color.set(STATE[state].col);
-      const glow = { working: '#3d7bff', done: '#1f6f4a', problem: '#a32222', oncall: '#000000', unknown: '#4b3d80' }[state];
-      p.screenMat.emissive.set(glow);
     }
 
-    /* camera: overview, or close-up on one person */
-    let az = 0, zoom = 1, dirty = true, close = null;
-    const look = new THREE.Vector3(0, 0.4, 0), want = new THREE.Vector3(), eye = new THREE.Vector3();
+    /* breaks: only staff with nothing running and nothing broken may leave the desk */
+    const mayRest = p => p.state === 'done' || p.state === 'oncall';
+    const restFor = p => (p.state === 'oncall' ? 70 : 35) + Math.random() * 30;
+    const deskFor = p => (p.state === 'oncall' ? 12 : 30) + Math.random() * 30;
+    function freeSpot() { const f = SPOTS.filter(s => !s.by); return f[Math.floor(Math.random() * f.length)]; }
+    /* walk along the aisles: behind the chair, out to the corridor at x 12.6, then to the spot */
+    function route(p, s) {
+      const back = p.home.deskZ - 1.7, pts = [[p.home.x, back], [12.6, back]];
+      if (s.z > 8) pts.push([12.6, 8], [s.x, 8]);
+      else if (s.x > 13) pts.push([12.6, s.z > -2 ? s.z + 1.4 : s.z + 2], [s.x, s.z > -2 ? s.z + 1.4 : s.z + 2]);
+      pts.push([s.x, s.z]); return pts;
+    }
+    function leave(p, instant) {
+      const s = freeSpot(); if (!s) return;
+      s.by = p.id; p.spot = s; p.trail = [[p.home.x, p.home.z], ...route(p, s)];
+      if (instant || still) arrive(p); else { p.path = p.trail.slice(1); p.mode = 'go'; }
+      onMove(p.id);
+    }
+    function arrive(p) { const s = p.spot; p.mode = 'break'; p.path = []; p.man.position.set(s.x, s.y, s.z); p.man.rotation.y = s.rot; p.until = now + restFor(p); setFace(p, s.pose === 'read' ? 'done' : 'happy'); }
+    function goHome(p, instant) {
+      if (p.mode === 'desk' || p.mode === 'back') return;
+      const walked = p.trail.slice(0, p.trail.length - p.path.length);
+      if (p.spot) { p.spot.by = null; p.spot = null; }
+      if (instant || still) return sit(p);
+      p.path = walked.reverse(); p.mode = 'back'; setFace(p, p.state); onMove(p.id);
+    }
+    function sit(p) { p.mode = 'desk'; p.path = []; p.man.position.set(p.home.x, 0, p.home.z); p.man.rotation.y = 0; p.until = now + deskFor(p); setFace(p, p.state); onMove(p.id); }
+
+    let now = 0, placed = false;
+    function setState(p, state) {
+      p.state = state;
+      p.lampMat.color.set(STATE[state].col);
+      p.screenMat.emissive.set({ working: '#3d7bff', done: '#1f6f4a', problem: '#a32222', oncall: '#000000', unknown: '#4b3d80' }[state]);
+      if (!mayRest(p)) goHome(p, !placed);
+      if (p.mode === 'desk') setFace(p, state);
+    }
+
+    function pose(p, name, k) {
+      const [l, r] = p.legs, [a, b] = p.arms;
+      p.legs.forEach(g => { g.hip.rotation.set(0, 0, 0); g.knee.rotation.set(0, 0, 0); });
+      a.rotation.set(0, 0, 0); b.rotation.set(0, 0, 0); p.body.position.set(0, Math.sin(k * 1.8) * 0.018, 0); p.body.rotation.set(0, 0, 0);
+      p.head.rotation.set(0, Math.sin(k * 0.55) * 0.22, 0);
+      p.cup.visible = name === 'sip'; p.paddle.visible = name === 'paddle'; p.book.visible = name === 'read';
+      const seated = () => p.legs.forEach(g => { g.hip.rotation.x = -1.45; g.knee.rotation.x = 1.45; });
+      const swing = (speed, amount) => { const v = Math.sin(k * speed) * amount; l.hip.rotation.x = v; r.hip.rotation.x = -v; l.knee.rotation.x = Math.max(0, -v); r.knee.rotation.x = Math.max(0, v); a.rotation.x = -v * 0.8; b.rotation.x = v * 0.8; p.body.position.y = Math.abs(Math.cos(k * speed)) * 0.07; };
+      if (name === 'walk') swing(8, 0.6);
+      else if (name === 'run') { swing(11, 0.85); p.body.rotation.x = 0.1; }
+      else if (name === 'sit') { seated(); p.head.rotation.x = Math.sin(k * 2.4) > 0.9 ? -0.22 : 0; }
+      else if (name === 'sip') { seated(); const sip = Math.max(0, Math.sin(k * 0.9) - 0.55) * 2.2; b.rotation.x = -sip * 0.95; b.rotation.z = -sip * 0.38; p.head.rotation.x = -sip * 0.12; }
+      else if (name === 'read') { seated(); a.rotation.x = b.rotation.x = -0.25; p.head.rotation.set(0.3, Math.sin(k * 1.3) * 0.1, 0); }
+      else if (name === 'paddle') { const h = Math.sin(k * 3.6); b.rotation.x = -0.35 - h * 0.55; b.rotation.y = h * 0.5; p.body.position.x = Math.sin(k * 1.8) * 0.2; p.head.rotation.y = 0; }
+      else if (name === 'arcade' || name === 'foos') { a.rotation.x = -0.15 + Math.sin(k * 15) * 0.1; b.rotation.x = -0.15 + Math.cos(k * 13) * 0.1; p.body.position.x = Math.sin(k * 2.7) * 0.07; if (Math.sin(k * 0.7) > 0.93) { a.rotation.x = b.rotation.x = -2.5; } }
+      else if (name === 'yoga') { const u = (Math.sin(k * 0.9) + 1) / 2; a.rotation.z = -u * 2.3; b.rotation.z = u * 2.3; a.rotation.x = b.rotation.x = -0.2; l.hip.rotation.z = -0.16; r.hip.rotation.z = 0.16; p.head.rotation.y = 0; }
+      else if (name === 'stand') { p.head.rotation.x = 0.18; }
+      else { /* at the desk */
+        seated();
+        if (p.state === 'working') { a.rotation.x = Math.sin(k * 13) * 0.12; b.rotation.x = -a.rotation.x; p.head.rotation.x = 0.12 + Math.sin(k * 3) * 0.03; }
+        if (p.state === 'problem') { p.head.rotation.y = Math.sin(k * 5) * 0.2; a.rotation.x = -1.5 + Math.sin(k * 6) * 0.25; }
+      }
+    }
+
+    /* camera: whole office, a room, or following one person */
+    const VIEWS = { all: [7.2, 3.6, 1], desks: [0, 0, 0.6], cafe: [20, -5.4, 0.34], lounge: [20, 2.4, 0.34], games: [19.8, 11.4, 0.38], gym: [-7.6, 13.4, 0.34], library: [0.2, 13.4, 0.3], garden: [8.4, 13, 0.34] };
+    let az = 0, zoom = 1, dirty = true, view = 'all', follow = null;
+    const look = new THREE.Vector3(7, 0, 3.6), want = new THREE.Vector3(), eye = new THREE.Vector3();
     function aim(snap) {
-      const a = camera.aspect, wide = Math.max(26, 39 / Math.max(a, 0.55));
-      const r = (close ? (a < 1 ? 9.5 : 7.5) : wide) * zoom;
-      const lift = close ? 0.36 : 0.7, back = close ? 0.93 : 0.74;
-      want.set(close ? close.x : 0, close ? 1.35 : 0.2, close ? close.z : 0.1);
-      eye.set(want.x + Math.sin(az) * r * back, want.y + r * lift, want.z + Math.cos(az) * r * back);
+      const a = camera.aspect, wide = Math.max(44, 66 / Math.max(a, 0.55));
+      let r, ang = az, lift = 0.72, back = 0.72;
+      if (follow) {
+        const m = follow.man; want.set(m.position.x, 1.35, m.position.z);
+        r = (a < 1 ? 9.5 : 7.5); lift = 0.38; back = 0.92; ang = az + (follow.mode === 'break' ? Math.max(-1.1, Math.min(1.1, follow.spot.rot * 0.65)) : 0);
+      } else { const v = VIEWS[view]; want.set(v[0], 0.2, v[1]); r = view === 'all' ? wide : wide * v[2]; if (view !== 'all') { lift = 0.62; back = 0.8; } }
+      r *= zoom;
+      eye.set(want.x + Math.sin(ang) * r * back, want.y + r * lift, want.z + Math.cos(ang) * r * back);
       if (snap || still) { camera.position.copy(eye); look.copy(want); camera.lookAt(look); }
       dirty = true;
     }
-    function glide() { camera.position.lerp(eye, 0.09); look.lerp(want, 0.09); camera.lookAt(look); }
-    /* during a close-up, move colleagues sitting between the camera and that desk out of sight */
-    function clearView() { Object.values(people).forEach(p => { p.group.visible = !close || !(p.spot.z > close.z + 0.5 && Math.abs(p.spot.x - close.x) < 5); }); }
+    function glide() { camera.position.lerp(eye, 0.08); look.lerp(want, 0.08); camera.lookAt(look); }
+    /* keep desk close-ups clear of colleagues sitting in front */
+    function clearView() {
+      const s = follow && follow.mode === 'desk' ? follow.home : null;
+      Object.values(people).forEach(p => { const hide = s && p !== follow && p.mode === 'desk' && p.home.z > s.z + 0.5 && Math.abs(p.home.x - s.x) < 5; p.man.visible = !hide; p.group.visible = !(s && p.home.z > s.z + 0.5 && Math.abs(p.home.x - s.x) < 5); });
+    }
     function resize() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); aim(true); }
     new ResizeObserver(resize).observe(host); resize();
 
@@ -354,37 +511,61 @@
       down = null;
     });
 
+    let prev = null;
     function frame(ms) {
       requestAnimationFrame(frame);
-      if (!visible()) return;
-      if (still) { if (dirty) { renderer.render(scene, camera); dirty = false; } return; }
+      if (!visible()) { prev = null; return; }
+      const dt = prev === null ? 0 : Math.min(0.1, (ms - prev) / 1000); prev = ms; now += dt;
+      if (still) { if (dirty) { Object.values(people).forEach(p => { if (p.faces) pose(p, p.mode === 'break' ? p.spot.pose : 'desk', 1.2 + p.phase); }); renderer.render(scene, camera); dirty = false; } return; }
       const t = ms / 1000;
-      glide();
       Object.values(people).forEach(p => {
         if (!p.faces) return;
-        const k = t + p.phase, blink = (k % 4.3) < 0.14 ? 1 : 0;
+        const k = t + p.phase;
+        if (p.mode === 'desk' && mayRest(p) && now > p.until && follow !== p) leave(p);
+        else if (p.mode === 'break' && now > p.until && follow !== p) goHome(p);
+        if (p.mode === 'go' || p.mode === 'back') {
+          let step = 3.2 * dt;
+          while (p.path.length && step > 0) {
+            const [tx, tz] = p.path[0], dx = tx - p.man.position.x, dz = tz - p.man.position.z, d = Math.hypot(dx, dz);
+            if (d <= step) { p.man.position.x = tx; p.man.position.z = tz; step -= d; p.path.shift(); }
+            else { p.man.position.x += dx / d * step; p.man.position.z += dz / d * step; p.man.rotation.y = Math.atan2(dx, dz); step = 0; }
+          }
+          p.man.position.y = 0;
+          if (!p.path.length) { if (p.mode === 'go') arrive(p); else sit(p); if (follow === p) aim(); onMove(p.id); }
+        }
+        pose(p, p.mode === 'break' ? p.spot.pose : p.mode === 'desk' ? 'desk' : 'walk', k);
+        const blink = (k % 4.3) < 0.14 ? 1 : 0;
         if (p.faceMat.map !== p.faces[blink]) p.faceMat.map = p.faces[blink];
-        p.man.position.y = Math.sin(k * 1.8) * 0.018;
-        p.head.rotation.set(0, Math.sin(k * 0.55) * 0.22, 0);
-        p.arms.forEach((a, i) => { a.rotation.x = 0; });
-        p.mug.position.set(-0.72, 1.14, 0.5);
-        if (p.state === 'working') { p.arms.forEach((a, i) => { a.rotation.x = Math.sin(k * 13 + i * Math.PI) * 0.12; }); p.head.rotation.x = 0.12 + Math.sin(k * 3) * 0.03; p.screenMat.emissiveIntensity = 0.8 + Math.sin(k * 8) * 0.25; }
-        else p.screenMat.emissiveIntensity = 0.7;
-        if (p.state === 'problem') { p.head.rotation.y = Math.sin(k * 5) * 0.2; p.arms[0].rotation.x = -1.5 + Math.sin(k * 6) * 0.25; }
-        if (p.state === 'oncall') { const sip = Math.max(0, Math.sin(k * 0.45) - 0.8) * 5; p.arms[0].rotation.x = -sip * 0.85; p.mug.position.set(-0.72 + sip * 0.32, 1.14 + sip * 0.62, 0.5 - sip * 0.4); }
-        p.lamp.rotation.y = k * 1.5; p.lamp.position.y = 3.05 + Math.sin(k * 2.2) * 0.07;
+        p.screenMat.emissiveIntensity = p.mode !== 'desk' ? 0.2 : p.state === 'working' ? 0.8 + Math.sin(k * 8) * 0.25 : 0.7;
+        p.lamp.rotation.y = k * 1.5; p.lamp.position.y = 3.0 + Math.sin(k * 2.2) * 0.07;
         p.lamp.scale.setScalar(p.state === 'problem' ? 1.2 + Math.sin(k * 7) * 0.25 : 1);
       });
+      /* living details */
+      const rally = Math.sin(t * 1.8);
+      ping.position.set(19.4 + rally * 2.1, 1.16 + Math.abs(Math.cos(t * 3.6)) * 0.55, 9.2 + Math.sin(t * 1.1) * 0.5);
+      tvMat.color.setHSL((t * 0.04) % 1, 0.55, 0.55);
+      arcadeScreens.forEach((m, i) => m.color.setHSL((t * 0.25 + i * 0.4) % 1, 0.7, 0.55));
+      belts.forEach((b, i) => { b.position.y = 0.27 + Math.sin(t * 30 + i) * 0.004; });
+      fish.position.set(8.4 + Math.cos(t * 0.6) * 0.85, 0.24, 14.6 + Math.sin(t * 0.6) * 0.85); fish.rotation.y = -t * 0.6;
+      if (follow) aim(); glide();
       renderer.render(scene, camera);
     }
     requestAnimationFrame(frame);
 
     return {
       resize,
-      update(list) { list.forEach(v => setState(people[v.id], v.state)); dirty = true; },
-      focus(id) { const p = people[id]; if (p) { close = p.spot; zoom = 1; az = 0; clearView(); aim(); } },
+      update(list) {
+        list.forEach(v => setState(people[v.id], v.state));
+        if (!placed) { /* open the doors mid-day: some are already on break */
+          placed = true;
+          Object.values(people).forEach(p => { if (mayRest(p) && (p.state === 'oncall' || p.order % 2 === 0)) { leave(p, true); p.until = now + 10 + Math.random() * 60; } else p.until = now + 4 + Math.random() * 25; });
+        }
+        dirty = true;
+      },
+      focus(id) { const p = people[id]; if (p) { follow = p; zoom = 1; az = 0; if (p.mode === 'break') p.until = Math.max(p.until, now + 20); clearView(); aim(); } },
       select(id) { Object.entries(people).forEach(([k, p]) => { p.ring.visible = k === id; }); dirty = true; },
-      control(c) { if (c === 'all') { close = null; zoom = 1; az = 0; clearView(); } if (c === 'left') az = Math.max(-0.75, az - 0.25); if (c === 'right') az = Math.min(0.75, az + 0.25); if (c === 'in') zoom = Math.max(0.5, zoom - 0.12); if (c === 'out') zoom = Math.min(1.3, zoom + 0.12); aim(); }
+      where(id) { const p = people[id]; if (!p) return ''; return p.mode === 'break' ? 'Right now: ' + p.spot.text + '.' : p.mode === 'go' ? 'Right now: walking off for a break.' : p.mode === 'back' ? 'Right now: heading back to the desk.' : 'Right now: at the desk.'; },
+      control(c) { if (VIEWS[c]) { view = c; follow = null; zoom = 1; az = 0; clearView(); } if (c === 'left') az = Math.max(-0.75, az - 0.25); if (c === 'right') az = Math.min(0.75, az + 0.25); if (c === 'in') zoom = Math.max(0.5, zoom - 0.12); if (c === 'out') zoom = Math.min(1.3, zoom + 0.12); aim(); }
     };
   }
 })();

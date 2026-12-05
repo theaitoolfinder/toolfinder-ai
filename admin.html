@@ -133,6 +133,7 @@
   .of-person small{display:block;color:var(--text-dim);font-size:11.5px}
   .of-dot{flex:none;width:11px;height:11px;border-radius:50%}
   .of-grey{background:#e5e7eb;color:#374151}
+  .of-rooms{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}.of-rooms .btn{min-height:38px}
   #of-log .hl-row>div:last-child{min-width:0;overflow-wrap:anywhere}
   @media (max-width:640px){#of-3d{height:340px}.of-ctrl{position:static;flex-wrap:wrap;justify-content:center;padding:8px;background:var(--card)}}
   .aud-dot{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:middle;margin-right:4px}
@@ -251,7 +252,7 @@
 
   <!-- SITE TAB -->
   <div id="tab-office" style="display:none">
-    <div class="info-banner">Your AI office. Staff who run an automation show its <b>real</b> status around the clock. Staff marked <b>On call</b> have nothing running; they work only when you ask for it in a chat. Tap a person to see their report.</div>
+    <div class="info-banner">Your AI office. Staff who run an automation show its <b>real</b> status around the clock. Staff marked <b>On call</b> have nothing running; they work only when you ask for it in a chat. Tap a person to see their report. Between shifts, staff take breaks around the office (that part is just for fun); anyone working or needing help stays at their desk.</div>
     <div id="office-box"></div>
   </div>
 
@@ -2259,7 +2260,7 @@ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
 function openOffice(){
   if(window.loadOffice){ window.loadOffice(); return; }
   if(document.getElementById('office-js')) return;
-  const s=document.createElement('script'); s.id='office-js'; s.src='js/admin-office.js?v=1c130b56';
+  const s=document.createElement('script'); s.id='office-js'; s.src='js/admin-office.js?v=8937337d';
   s.onload=()=>window.loadOffice();
   s.onerror=()=>{ s.remove(); document.getElementById('office-box').textContent='The office could not load. Check your connection and open the tab again.'; };
   document.body.appendChild(s);
