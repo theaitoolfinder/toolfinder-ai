@@ -17,6 +17,9 @@
  *        Variable name:  SUBS      Namespace:  subscribers      → Deploy
  *   3. Workers & Pages → admin-auth → Edit code → paste this whole file → Deploy.
  *   (TOTP_SECRET and SESSION_SECRET stay as they are.)
+ *   4. For the weekly backup: Settings → Variables and Secrets → Add → type Secret,
+ *        name BACKUP_KEY, value = the long random key kept on the owner's Mac.
+ *        Without this secret the /backup route is switched off.
  *
  * Endpoints (all JSON; browsers must come from myaitoolsfinder.com):
  *   GET  /               health check
@@ -27,6 +30,7 @@
  *   POST /admin/list     { token }           → { ok, count, subscribers[] }
  *   POST /admin/add      { token, email, name }
  *   POST /admin/delete   { token, hash }
+ *   POST /backup         header "Authorization: Bearer <BACKUP_KEY>" → full list, read only
  */
 
 // The 8 subscribers that existed before this Worker (already public as hashes only).
@@ -169,6 +173,28 @@ async function addSubscriber(env, email, name, src) {
   return hash;
 }
 
+async function listSubscribers(env) {
+  const out = []; let cursor;
+  do {
+    const page = await env.SUBS.list({ prefix: 's:', cursor });
+    for (const k of page.keys) {
+      const m = k.metadata || {};
+      out.push({ hash: k.name.slice(2), email: m.e || null, name: m.n || null, ts: m.t || null, src: m.p || null });
+    }
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+  return out.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+}
+
+// The backup key can only read the list. It cannot log in, add or delete.
+async function backupKeyOk(env, request) {
+  const given = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
+  const [a, b] = await Promise.all([sha256hex(env.BACKUP_KEY), sha256hex(given)]);   // equal length, constant-time compare
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
 async function readBody(request) {
   const ct = request.headers.get('Content-Type') || '';
   try {
@@ -193,6 +219,19 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
     if (request.method === 'GET') return json({ ok: true, service: 'admin-auth', subscribers: !!env.SUBS }, 200, h);
     if (request.method !== 'POST') return json({ ok: false }, 405, h);
+
+    // ── read-only backup (called by the owner's Mac, not by a browser) ──────
+    if (path === '/backup') {
+      const secret = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
+      if (!env.SUBS || String(env.BACKUP_KEY || '').length < 32) return json({ ok: false, error: 'backup not set up' }, 404, secret);
+      const who = 'bak:' + (request.headers.get('CF-Connecting-IP') || 'unknown');
+      if (!(await backupKeyOk(env, request))) {
+        return limited(who, 10, 600e3) ? json({ ok: false, error: 'too many tries' }, 429, secret) : json({ ok: false, error: 'wrong key' }, 401, secret);
+      }
+      const subscribers = await listSubscribers(env);
+      return json({ ok: true, count: subscribers.length, subscribers }, 200, secret);
+    }
+
     if (!ALLOWED_ORIGINS.includes(origin)) return json({ ok: false, error: 'forbidden' }, 403, h);
 
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
@@ -239,16 +278,7 @@ export default {
       await ensureSeed(env);
 
       if (path === '/admin/list') {
-        const out = []; let cursor;
-        do {
-          const page = await env.SUBS.list({ prefix: 's:', cursor });
-          for (const k of page.keys) {
-            const m = k.metadata || {};
-            out.push({ hash: k.name.slice(2), email: m.e || null, name: m.n || null, ts: m.t || null, src: m.p || null });
-          }
-          cursor = page.list_complete ? undefined : page.cursor;
-        } while (cursor);
-        out.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        const out = await listSubscribers(env);
         return json({ ok: true, count: out.length, subscribers: out }, 200, nostore);
       }
       if (path === '/admin/add') {
