@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T03:06:25.715527+00:00",
+ "generated_at": "2026-12-05T10:36:52.767945+00:00",
  "repo": "theaitoolfinder/toolfinder-ai",
  "popularity": {
   "ok": true,
@@ -7,9 +7,9 @@
   "forks": 0,
   "watchers": 0,
   "open_issues": 0,
-  "size_kb": 28075,
+  "size_kb": 27924,
   "created": "2026-05-10T12:20:23Z",
-  "pushed": "2026-12-04T02:15:45Z",
+  "pushed": "2026-12-05T09:27:56Z",
   "private": false,
   "traffic_available": false
  },
@@ -17,10 +17,6 @@
   "ok": true,
   "total_30d": 100,
   "per_day": [
-   {
-    "d": "2026-11-21",
-    "n": 5
-   },
    {
     "d": "2026-11-22",
     "n": 3
@@ -71,6 +67,10 @@
    },
    {
     "d": "2026-12-04",
+    "n": 2
+   },
+   {
+    "d": "2026-12-05",
     "n": 1
    }
   ],
@@ -107,33 +107,33 @@
   "ok": true,
   "list": [
    {
+    "name": "Weekly Trending Prompts Auto-Update",
+    "last": "failure",
+    "last_at": "2026-12-04T17:33:00Z",
+    "runs_7d": 1,
+    "fail_7d": 1,
+    "no_start": false
+   },
+   {
     "name": "Article Generator",
     "last": "success",
-    "last_at": "2026-12-04T03:00:22Z",
-    "runs_7d": 79,
+    "last_at": "2026-12-05T10:00:21Z",
+    "runs_7d": 77,
     "fail_7d": 0,
     "no_start": false
    },
    {
     "name": "Generate Tool Pages",
     "last": "success",
-    "last_at": "2026-12-04T02:15:31Z",
+    "last_at": "2026-12-05T09:27:41Z",
     "runs_7d": 5,
-    "fail_7d": 0,
-    "no_start": false
-   },
-   {
-    "name": "Sync Affiliate Links",
-    "last": "success",
-    "last_at": "2026-12-01T02:31:44Z",
-    "runs_7d": 1,
     "fail_7d": 0,
     "no_start": false
    },
    {
     "name": "Sync Audience Analytics",
     "last": "success",
-    "last_at": "2026-12-03T00:20:41Z",
+    "last_at": "2026-12-04T03:06:11Z",
     "runs_7d": 2,
     "fail_7d": 0,
     "no_start": false
@@ -149,26 +149,21 @@
    {
     "name": "Update RSS Feed",
     "last": "success",
-    "last_at": "2026-12-03T23:31:50Z",
-    "runs_7d": 2,
+    "last_at": "2026-12-05T05:50:42Z",
+    "runs_7d": 4,
     "fail_7d": 0,
     "no_start": false
    },
    {
     "name": "pages build and deployment",
     "last": "success",
-    "last_at": "2026-12-04T02:15:46Z",
+    "last_at": "2026-12-05T09:27:58Z",
     "runs_7d": 9,
     "fail_7d": 0,
     "no_start": false
    }
   ],
   "daily": [
-   {
-    "d": "2026-11-21",
-    "ok": 0,
-    "fail": 0
-   },
    {
     "d": "2026-11-22",
     "ok": 0,
@@ -216,12 +211,12 @@
    },
    {
     "d": "2026-12-01",
-    "ok": 27,
+    "ok": 0,
     "fail": 0
    },
    {
     "d": "2026-12-02",
-    "ok": 29,
+    "ok": 15,
     "fail": 0
    },
    {
@@ -231,7 +226,12 @@
    },
    {
     "d": "2026-12-04",
-    "ok": 6,
+    "ok": 31,
+    "fail": 1
+   },
+   {
+    "d": "2026-12-05",
+    "ok": 15,
     "fail": 0
    }
   ]
@@ -249,42 +249,42 @@
    "name": "Home page",
    "url": "https://myaitoolsfinder.com/",
    "code": 200,
-   "ms": 107,
+   "ms": 131,
    "ok": true
   },
   {
    "name": "Articles",
    "url": "https://myaitoolsfinder.com/articles.html",
    "code": 200,
-   "ms": 107,
+   "ms": 153,
    "ok": true
   },
   {
    "name": "Prompts",
    "url": "https://myaitoolsfinder.com/prompts.html",
    "code": 200,
-   "ms": 75,
+   "ms": 102,
    "ok": true
   },
   {
    "name": "Sitemap",
    "url": "https://myaitoolsfinder.com/sitemap.xml",
    "code": 200,
-   "ms": 97,
+   "ms": 126,
    "ok": true
   },
   {
    "name": "Admin page",
    "url": "https://myaitoolsfinder.com/admin.html",
    "code": 200,
-   "ms": 76,
+   "ms": 140,
    "ok": true
   },
   {
    "name": "Private subscriber service",
    "url": "https://admin-auth.info-myaitoolbox.workers.dev/",
    "code": 200,
-   "ms": 115,
+   "ms": 144,
    "ok": true
   }
  ],
@@ -320,10 +320,10 @@
    "detail": ""
   },
   {
-   "level": "ok",
+   "level": "bad",
    "area": "Bugs",
-   "title": "All automatic jobs ran fine",
-   "detail": ""
+   "title": "Automation failing: Weekly Trending Prompts Auto-Update",
+   "detail": "Latest run failed; 1 of 1 runs failed this week."
   },
   {
    "level": "ok",
@@ -332,6 +332,6 @@
    "detail": ""
   }
  ],
- "score": 100,
- "status": "ok"
+ "score": 75,
+ "status": "bad"
 }
