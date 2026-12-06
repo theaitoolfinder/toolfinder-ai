@@ -1565,12 +1565,12 @@ def build_exclusive_card(slug, title, excerpt, hero_url, article_type, date_str)
           <span class="art-card-read-time">{cfg['read_time']} read</span>
         </div>
         <div class="art-card-body">
-          <div class="exclusive-lock">{lock_svg} Subscribers Only</div>
+          <div class="exclusive-lock">{lock_svg} Free with sign-up</div>
           <div class="art-card-title" style="filter:blur(4px);user-select:none">{title}</div>
           <div class="art-card-excerpt" style="filter:blur(3px);user-select:none">{excerpt}</div>
           <div class="art-card-footer">
             <span class="art-card-date">{date_str}</span>
-            <span class="art-card-arrow">Subscribe to read →</span>
+            <span class="art-card-arrow">Sign up free to read →</span>
           </div>
         </div>
       </div>"""
