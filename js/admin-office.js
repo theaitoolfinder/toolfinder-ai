@@ -18,7 +18,7 @@
     { id: 'eval', dept: 'Content', name: 'Tool Evaluator', does: 'Builds and refreshes tool pages', wf: 'generate-tool-pages.yml', next: { h: [1], m: 30 } },
     { id: 'scout', dept: 'Content', name: 'Trend Researcher', does: 'Finds new AI tools to list', wf: 'discover-tools.yml', next: { h: [6], m: 0, days: [3, 6] } },
     { id: 'seo', dept: 'Growth', name: 'SEO Specialist', does: 'Keeps the RSS feed fresh', wf: 'update-feed.yml', next: { h: [0], m: 0 } },
-    { id: 'growth', dept: 'Growth', name: 'Growth Hacker', does: 'Applies affiliate links', wf: 'sync-affiliate-links.yml', trigger: 'Starts when the affiliate list changes' },
+    { id: 'growth', dept: 'Growth', name: 'Growth Hacker', does: 'Guards the sign-up funnel every day and applies affiliate links', wf: 'funnel-check.yml', wf2: 'sync-affiliate-links.yml', next: { h: [2], m: 45 } },
     { id: 'data', dept: 'Growth', name: 'Analytics Reporter', does: 'Builds the daily audience and growth report', wf: 'sync-audience.yml', next: { h: [2], m: 15 } },
     { id: 'mail', dept: 'Growth', name: 'Email Strategist', does: 'Newsletter plan. No email sender yet' },
     { id: 'reddit', dept: 'Growth', name: 'Community Builder', does: 'Honest community posts, drafted for your approval' },
@@ -74,13 +74,14 @@
     }
     const out = { at: Date.now(), wf: {}, pages: null, commits: [], article: null, health: null, worker: null, limited: false };
     const safe = p => p.catch(e => { if (/403|429/.test(e.message)) out.limited = true; return null; });
-    const files = STAFF.filter(s => s.wf).map(s => s.wf);
+    const files = STAFF.flatMap(s => [s.wf, s.wf2]).filter(Boolean);
     await Promise.all([
       ...files.map(async f => { const j = await safe(gh(`/actions/workflows/${f}/runs?per_page=5`)); if (j) out.wf[f] = j.workflow_runs.map(slim); }),
       (async () => { const j = await safe(gh('/actions/runs?per_page=40')); if (j) out.pages = j.workflow_runs.filter(r => /pages-build/.test(r.path)).map(slim); })(),
       (async () => { const j = await safe(gh('/commits?per_page=12')); if (j) out.commits = j.map(c => ({ at: c.commit.author.date, msg: c.commit.message.split('\n')[0], who: c.commit.author.name })); })(),
       (async () => { const j = await safe(gh('/commits?path=articles&per_page=20')); if (j) { const a = j.find(c => /^Auto-article/.test(c.commit.message)); out.article = a ? a.commit.author.date : (j.length ? '' : null); } })(),
       (async () => { out.health = await safe(raw('data/health.json')); })(),
+      (async () => { out.funnel = await safe(raw('data/funnel.json')); })(),
       (async () => { try { const j = await (await fetch(WORKER)).json(); out.worker = !!(j.ok && j.subscribers); } catch (e) { out.worker = null; } })()
     ]);
     if (!out.limited) { try { sessionStorage.setItem(CACHE, JSON.stringify(out)); } catch (e) {} }
@@ -100,7 +101,16 @@
         : { state: 'done', note: 'Last shift finished fine, ' + ago(last.at) + '.', url: last.url };
     };
     if (s.wf) {
-      const v = from(d.wf[s.wf]);
+      let v = from(d.wf[s.wf]);
+      if (s.wf2) { /* a second duty: the worse of the two states wins */
+        const w = from(d.wf[s.wf2]), rank = { problem: 3, unknown: 2, working: 1, done: 0 };
+        if ((rank[w.state] ?? 0) > (rank[v.state] ?? 0)) v = Object.assign({}, w, { note: 'Affiliate links: ' + w.note });
+      }
+      if (s.id === 'growth' && d.funnel) {
+        const bad = (d.funnel.checks || []).filter(c => !c.ok);
+        if (bad.length) { v = { state: 'problem', note: 'Sign-up check failed: ' + bad[0].name + (bad.length > 1 ? ' (and ' + (bad.length - 1) + ' more)' : '') + '. Checked ' + ago(d.funnel.generated_at) + '.', url: v.url }; }
+        else if (v.state === 'done') v.note += ' All ' + (d.funnel.checks || []).length + ' sign-up checks passed.';
+      }
       /* a green run is not proof: the article job once "succeeded" for days while publishing nothing */
       if (s.id === 'writer' && d.article) {
         const stale = Date.now() - new Date(d.article) > 36 * 36e5;

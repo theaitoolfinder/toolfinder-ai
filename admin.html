@@ -2261,7 +2261,7 @@ document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
 function openOffice(){
   if(window.loadOffice){ window.loadOffice(); return; }
   if(document.getElementById('office-js')) return;
-  const s=document.createElement('script'); s.id='office-js'; s.src='js/admin-office.js?v=757d950f';
+  const s=document.createElement('script'); s.id='office-js'; s.src='js/admin-office.js?v=8884c091';
   s.onload=()=>window.loadOffice();
   s.onerror=()=>{ s.remove(); document.getElementById('office-box').textContent='The office could not load. Check your connection and open the tab again.'; };
   document.body.appendChild(s);

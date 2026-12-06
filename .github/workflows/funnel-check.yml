@@ -1,0 +1,56 @@
+name: Sign-up Funnel Check
+
+# ─────────────────────────────────────────────────────────────────────────────
+# The Growth Hacker's daily shift. Checks from the outside that a visitor can really
+# subscribe (private sign-up service, home form, article / category / quiz sign-up
+# boxes, reading-time events) and writes data/funnel.json for the Admin AI Office.
+# Nothing is stored or sent: the test sign-up uses the form's honeypot field.
+# A broken step turns the run red, which the AI Office shows as "Needs help".
+# ─────────────────────────────────────────────────────────────────────────────
+
+on:
+  schedule:
+    - cron: '45 2 * * *'     # daily, 10:45 PHT
+  workflow_dispatch:
+
+concurrency:
+  group: funnel-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Check the sign-up funnel
+        id: check
+        continue-on-error: true
+        run: python .github/scripts/funnel_check.py
+
+      - name: Save the report
+        run: |
+          git config user.email "bot@myaitoolsfinder.com"
+          git config user.name "My AI Tools Finder Bot"
+          git add data/funnel.json
+          if git diff --staged --quiet; then
+            echo "No change."
+          else
+            git commit -m "Funnel check ($(TZ='Asia/Manila' date +'%b %d %Y'))"
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && git push && break
+              sleep 8
+            done
+          fi
+
+      - name: Fail the run if the funnel is broken
+        if: steps.check.outcome == 'failure'
+        run: exit 1
