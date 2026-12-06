@@ -1296,7 +1296,7 @@ def generate_with_claude(stories, article_type, title, log, research: str = ""):
 def build_article_html(slug, title, body_html, stories, hero_url, article_type):
     type_cfg   = ARTICLE_TYPES[article_type]
     is_excl    = SLOT == "exclusive"
-    eyebrow    = "Exclusive · Subscribers Only" if is_excl else f"{type_cfg['label']} · AI Tools"
+    eyebrow    = "Exclusive Guide" if is_excl else f"{type_cfg['label']} · AI Tools"
     eyebrow_bg = "#fef3c7" if is_excl else "#dbeafe"
     eyebrow_fg = "#d97706" if is_excl else "#1a56db"
     read_time  = type_cfg["read_time"]
