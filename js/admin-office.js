@@ -110,6 +110,12 @@
         const bad = (d.funnel.checks || []).filter(c => !c.ok);
         if (bad.length) { v = { state: 'problem', note: 'Sign-up check failed: ' + bad[0].name + (bad.length > 1 ? ' (and ' + (bad.length - 1) + ' more)' : '') + '. Checked ' + ago(d.funnel.generated_at) + '.', url: v.url }; }
         else if (v.state === 'done') v.note += ' All ' + (d.funnel.checks || []).length + ' sign-up checks passed.';
+        const sv = d.funnel.survey;
+        if (v.state !== 'problem' && sv) {
+          if (!sv.on) v.note += ' The reader survey is waiting for the Cloudflare update.';
+          else if (sv.total) { const top = Object.entries(sv.themes).sort((a, b) => b[1] - a[1])[0]; v.note += ' Readers asked most for: ' + top[0] + ' (' + Math.round(top[1] / sv.total * 100) + '% of ' + sv.total + ' votes).'; }
+          else v.note += ' The reader survey is on; no votes yet.';
+        }
       }
       /* a green run is not proof: the article job once "succeeded" for days while publishing nothing */
       if (s.id === 'writer' && d.article) {

@@ -30,6 +30,8 @@
  *   POST /admin/list     { token }           → { ok, count, subscribers[] }
  *   POST /admin/add      { token, email, name }
  *   POST /admin/delete   { token, hash }
+ *   POST /survey         form: theme=<one of SURVEY_THEMES>  → { ok }   (public, rate-limited; counts only)
+ *   GET  /survey/top     → { ok, total, themes:{theme:count} }            (public; counts only, no personal data)
  *   POST /backup         header "Authorization: Bearer <BACKUP_KEY>" → full list, read only
  */
 
@@ -44,6 +46,10 @@ const SEED_HASHES = [
   "ac1d4f040277511d972be10b07ac389349e6b0d22ca80ba5ec3df20eed22cf84",
   "af4f436106a77c765a88f7a4a952ecf5862e56afb90847ce77e616db35c3dc4a"
 ];
+
+// "What should we write next?" The reader survey stores ONLY a count per fixed theme.
+// No email, no IP, no free text: nothing a visitor types is ever kept or fed to anything.
+const SURVEY_THEMES = ['writing', 'video', 'seo', 'automation', 'design', 'money', 'study', 'business'];
 
 const ALLOWED_ORIGINS = ['https://myaitoolsfinder.com', 'https://www.myaitoolsfinder.com'];
 const SESSION_HOURS   = 8;
@@ -217,6 +223,12 @@ export default {
     const path = url.pathname.replace(/\/+$/, '') || '/';
 
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
+    if (request.method === 'GET' && path === '/survey/top') {
+      if (!env.SUBS) return json({ ok: false, error: 'storage not set up' }, 500, h);
+      const counts = await Promise.all(SURVEY_THEMES.map(async t => parseInt(await env.SUBS.get('v:' + t)) || 0));
+      const themes = Object.fromEntries(SURVEY_THEMES.map((t, i) => [t, counts[i]]));
+      return json({ ok: true, total: counts.reduce((a, b) => a + b, 0), themes }, 200, { ...h, 'Cache-Control': 'public, max-age=300' });
+    }
     if (request.method === 'GET') return json({ ok: true, service: 'admin-auth', subscribers: !!env.SUBS }, 200, h);
     if (request.method !== 'POST') return json({ ok: false }, 405, h);
 
@@ -249,6 +261,17 @@ export default {
       await ensureSeed(env);
       await addSubscriber(env, email, name, String(body.src || 'site').slice(0, 30));
       return json({ success: true }, 200, nostore);
+    }
+
+    // ── public: reader survey vote (a count goes up by one, nothing else is kept) ──
+    if (path === '/survey') {
+      if (!env.SUBS) return json({ ok: false, error: 'storage not set up' }, 500, h);
+      const theme = String(body.theme || '');
+      if (!SURVEY_THEMES.includes(theme)) return json({ ok: false, error: 'unknown theme' }, 400, h);
+      if (limited('vote:' + ip, 20, 3600e3)) return json({ ok: false, error: 'too many tries' }, 429, h);
+      const n = parseInt(await env.SUBS.get('v:' + theme)) || 0;
+      await env.SUBS.put('v:' + theme, String(n + 1));
+      return json({ ok: true }, 200, nostore);
     }
 
     // ── public: is this person a subscriber? (answers yes/no only) ──────────

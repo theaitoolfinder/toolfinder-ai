@@ -645,6 +645,56 @@ def _norm(name: str) -> str:
     return re.sub(r"[^\w\s]", "", name.lower()).strip()
 
 
+# ── Reader survey: "What should we write next?" ───────────────────────────────
+# Readers tap one fixed topic under each article; the private Worker keeps only a COUNT per
+# topic. We read those counts (numbers only, never free text or anything a visitor typed) and
+# use them to TILT the choice of what to write. It only nudges: unvoted topics still get written.
+SURVEY_URL = os.environ.get("SURVEY_URL", "https://admin-auth.info-myaitoolbox.workers.dev/survey/top")
+THEME_WORDS = {
+    "writing":    ["writ", "content", "blog", "newsletter", "email", "copy", "author", "caption", "journal"],
+    "video":      ["video", "podcast", "youtube", "audio", "voice", "music", "clip", "film", "channel"],
+    "seo":        ["seo", "keyword", "rank", "marketing", "marketer", "google", "affiliate", "social"],
+    "automation": ["automat", "workflow", "productiv", "zapier", "make.com", "calendar", "notes", "project", "meeting", "ops", "assistant"],
+    "design":     ["design", "image", "graphic", "canva", "visual", "logo", "photo", "brand", "etsy"],
+    "money":      ["money", "income", "earn", "revenue", "sell", "rates", "side hustle", "profit", "$"],
+    "study":      ["research", "study", "student", "paper", "academic", "teach", "educator", "course", "coach"],
+    "business":   ["small business", "business", "owner", "agency", "consult", "founder", "freelanc", "solopreneur", "startup", "real estate", "manager"],
+}
+_SURVEY = None
+
+def survey_shares():
+    """{theme: share of votes}, or {} when there are fewer than 10 votes or the service is unreachable."""
+    global _SURVEY
+    if _SURVEY is not None:
+        return _SURVEY
+    _SURVEY = {}
+    try:
+        import urllib.request
+        with urllib.request.urlopen(SURVEY_URL, timeout=10) as r:
+            d = json.loads(r.read().decode("utf-8"))
+        total = sum(int(v) for v in d["themes"].values() if isinstance(v, int))
+        if d.get("ok") and total >= 10:
+            _SURVEY = {t: int(d["themes"].get(t, 0)) / total for t in THEME_WORDS}
+            print("📊 Reader survey (" + str(total) + " votes): " + ", ".join(f"{t} {round(v * 100)}%" for t, v in _SURVEY.items()))
+        else:
+            print("📊 Reader survey: not enough votes yet, choosing as usual")
+    except Exception as e:
+        print("📊 Reader survey unavailable, choosing as usual:", type(e).__name__)
+    return _SURVEY
+
+
+def pick_weighted(items, text_of):
+    """random.choice, tilted toward topics readers asked for (weight = 1 + 4 x matching share)."""
+    shares = survey_shares()
+    if not shares or len(items) < 2:
+        return random.choice(items)
+    weights = []
+    for it in items:
+        txt = str(text_of(it)).lower()
+        weights.append(1 + 4 * sum(sh for t, sh in shares.items() if any(w in txt for w in THEME_WORDS[t])))
+    return random.choices(items, weights=weights, k=1)[0]
+
+
 def build_title(article_type, log):
     """Build a unique title not used in the last 45 articles."""
     recent = log.get("generated", [])[-45:]
@@ -661,7 +711,7 @@ def build_title(article_type, log):
         unused = [e for e in PROBLEM_SOLUTION_BANK if not _tool_seen(e["tool"])]
         if not unused:
             unused = PROBLEM_SOLUTION_BANK
-        entry = random.choice(unused)
+        entry = pick_weighted(unused, lambda e: e["audience"] + " " + e["problem"] + " " + e["tool"])
         fmt = random.choice(PROBLEM_SOLUTION_TITLE_FORMATS)
         problem_cap = entry["problem"][0].upper() + entry["problem"][1:]
         return fmt.format(
@@ -677,7 +727,7 @@ def build_title(article_type, log):
         ]
         if not unused:
             unused = TITLE_BANK["roadmap"]
-        profession, focus = random.choice(unused)
+        profession, focus = pick_weighted(unused, lambda p: p[0] + " " + p[1])
         ROADMAP_FORMATS = [
             f"The {profession}'s AI Tools Roadmap for {YEAR}: Start Here",
             f"AI Tools for {profession}s: The Exact Stack to Build, Phase by Phase",
@@ -694,7 +744,7 @@ def build_title(article_type, log):
                   if t.lower() not in recent_titles]
         if not unused:
             unused = TITLE_BANK["playbook"]
-        title = random.choice(unused)
+        title = pick_weighted(unused, lambda t: t)
         # Fill in YEAR placeholder if present
         return title.format(YEAR=YEAR) if "{YEAR}" in title else title
 
@@ -702,7 +752,7 @@ def build_title(article_type, log):
     unused = [t for t in bank if t.lower() not in recent_titles]
     if not unused:
         unused = bank if bank else [f"The AI Advantage You're Not Using Yet — {DATE_STR}"]
-    return random.choice(unused)
+    return pick_weighted(unused, lambda t: t)
 
 
 def extract_topic(title, article_type):

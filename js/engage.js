@@ -2,6 +2,8 @@
    - sign-up cards inside the page (middle and end of an article, quiz result)
    - a small, dismissible slide-in that never covers the page and never blocks leaving
    - "Keep reading" suggestions and the 60-second quiz, so there is always a next step
+   - a one-tap "What should we write next?" survey (a count per fixed topic, nothing personal)
+     followed by a polite "share this" ask. Sharing is never required to vote or to read.
    - a reading-progress line
    - GA4 events: newsletter_view/submit/success/error per placement, and engaged_30s/60s/120s
      (time the page was really in use). The daily Funnel Check reads this file's markers.
@@ -13,6 +15,7 @@
   var isArticle = /\/articles\/[^\/]+\.html$/.test(path);
   var isCategory = /\/categories\/[^\/]+\.html$/.test(path);
   var isQuiz = /\/quiz\.html$/.test(path);
+  var API = EP.replace(/\/subscribe$/, '');
   var up = (isArticle || isCategory) ? '../' : '';
   var kind = isArticle ? 'article' : isCategory ? 'category' : 'quiz';
 
@@ -43,7 +46,14 @@
     '.eg-slide.on{transform:none}.eg-slide h3{font-size:16px;padding-right:26px}.eg-slide p{font-size:13px;margin-bottom:10px}' +
     '.eg-slide .eg-form{grid-template-columns:1fr auto}.eg-slide .eg-form input[name=FIRSTNAME]{display:none}' +
     '.eg-x{position:absolute;right:8px;top:8px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;font-size:20px;line-height:1;color:#5c7799;cursor:pointer}.eg-x:hover{background:#eef3fc}' +
-    '@media (max-width:640px){.eg-form{grid-template-columns:1fr}.eg-slide{right:8px;left:8px;bottom:68px;width:auto}.eg-slide .eg-form{grid-template-columns:1fr auto}.eg-card{margin:26px 12px;padding:22px 18px}.eg-next{margin:26px 12px}}' +
+    '.eg-ask{max-width:640px;margin:34px auto;padding:24px 26px;border-radius:18px;background:#fff;border:1px solid #c9d9f5;font-family:inherit;color:#0d1f3c;box-shadow:0 14px 34px -26px rgba(26,86,219,.6)}' +
+    '.eg-ask h3{margin:0 0 4px;font-size:19px;line-height:1.3;font-weight:700;text-wrap:balance}.eg-ask p{margin:0 0 14px;font-size:13.5px;color:#33466b;line-height:1.55}' +
+    '.eg-chips{display:flex;flex-wrap:wrap;gap:8px}.eg-chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #b9c9ea;background:#f4f8ff;color:#0d1f3c;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}' +
+    '.eg-chip:hover{background:#dbeafe;border-color:#1a56db}.eg-chip:focus-visible,.eg-share a:focus-visible,.eg-share button:focus-visible{outline:2px solid #1a56db;outline-offset:2px}.eg-chip[disabled]{opacity:.6;cursor:wait}' +
+    '.eg-thanks{font-size:14px;font-weight:600;color:#14532d;margin:0 0 14px}' +
+    '.eg-share{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.eg-share a,.eg-share button{min-height:42px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1px solid #b9c9ea;background:#fff;color:#0d1f3c;font:inherit;font-size:13.5px;font-weight:600;text-decoration:none;cursor:pointer}' +
+    '.eg-share a:hover,.eg-share button:hover{background:#eaf1ff;border-color:#1a56db}.eg-share .eg-primary{background:#1a56db;border-color:#1a56db;color:#fff}.eg-share .eg-primary:hover{background:#1646b8}' +
+    '@media (max-width:640px){.eg-ask{margin:26px 12px;padding:20px 18px}.eg-form{grid-template-columns:1fr}.eg-slide{right:8px;left:8px;bottom:68px;width:auto}.eg-slide .eg-form{grid-template-columns:1fr auto}.eg-card{margin:26px 12px;padding:22px 18px}.eg-next{margin:26px 12px}}' +
     '@media (prefers-reduced-motion:reduce){.eg-slide,.eg-tile,.eg-bar{transition:none}}';
 
   function style() { document.head.appendChild(el('style', { 'data-engage': '1' }, css)); }
@@ -100,6 +110,68 @@
     return box;
   }
 
+  /* ---------- "what next?" survey and share ask ---------- */
+  var THEMES = [['writing', 'Writing & content'], ['video', 'Video, audio & podcasts'], ['seo', 'SEO & marketing'], ['automation', 'Automation & productivity'],
+    ['design', 'Design & images'], ['money', 'Making money with AI'], ['study', 'Research & study'], ['business', 'Small business & freelancing']];
+
+  function shareRow(placement) {
+    var url = location.origin + path, title = (document.querySelector('.post-title') || {}).textContent || document.title;
+    var link = function (src) { return url + '?utm_source=' + src + '&utm_medium=share&utm_campaign=reader_share'; };
+    var wrap = el('div', { class: 'eg-share' });
+    var add = function (node, method) { node.addEventListener('click', function () { trk('share_click', { method: method, placement: placement }); }); wrap.appendChild(node); };
+    if (navigator.share) {
+      var n = el('button', { type: 'button', class: 'eg-primary' }, 'Share');
+      n.addEventListener('click', function () { navigator.share({ title: title, url: link('native') }).catch(function () {}); }); add(n, 'native');
+    }
+    [['whatsapp', 'WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(title + ' ' + link('whatsapp'))],
+     ['x', 'X', 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(title) + '&url=' + encodeURIComponent(link('x'))],
+     ['linkedin', 'LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(link('linkedin'))],
+     ['facebook', 'Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link('facebook'))]
+    ].forEach(function (x) { add(el('a', { href: x[2], target: '_blank', rel: 'noopener noreferrer' }, x[1]), x[0]); });
+    var cp = el('button', { type: 'button' }, 'Copy link');
+    cp.addEventListener('click', function () {
+      var done = function () { cp.textContent = 'Copied'; setTimeout(function () { cp.textContent = 'Copy link'; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(link('copy_link')).then(done, function () {}); else { var t = el('textarea', {}); t.value = link('copy_link'); document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) {} t.remove(); }
+    }); add(cp, 'copy_link');
+    return wrap;
+  }
+
+  function askBlock(anchor) {
+    var voted = 0; try { voted = parseInt(localStorage.getItem('eg_voted') || '0'); } catch (e) {}
+    var box = el('section', { class: 'eg-ask', 'aria-label': 'Tell us what to write next' });
+    /* sits just above the sign-up card, so the order is: survey, share, sign-up */
+    var place = function () { var t = document.querySelector('.eg-card[data-placement$="_end"]') || anchor; t.parentNode.insertBefore(box, t); };
+    var shareAsk = function (lead) {
+      box.innerHTML = (lead ? '<p class="eg-thanks">' + lead + '</p>' : '') + '<h3>Know someone who would like this?</h3><p>If this article helped, send it to one person. Sharing is how this site grows, with no ads.</p>';
+      box.appendChild(shareRow('reader_ask'));
+    };
+    if (voted > Date.now()) { shareAsk(''); place(); return; }
+    /* only offer the survey if the counting service is switched on, so a vote is never lost */
+    fetch(API + '/survey/top').then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.ok) throw new Error('off');
+      box.innerHTML = '<h3>What should we write next?</h3><p>Tap one topic. It takes one second, and the most-picked topics get written first.</p><div class="eg-chips" role="group" aria-label="Topics"></div><div class="eg-msg" role="status" aria-live="polite"></div>';
+      var chips = box.querySelector('.eg-chips');
+      THEMES.forEach(function (t) {
+        var b = el('button', { type: 'button', class: 'eg-chip', 'data-theme': t[0] }, esc(t[1]));
+        b.addEventListener('click', function () {
+          chips.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+          var fd = new FormData(); fd.append('theme', t[0]);
+          fetch(API + '/survey', { method: 'POST', body: fd, mode: 'cors' }).then(function (r) { return r.json(); }).then(function (res) {
+            if (!res || !res.ok) throw new Error('no');
+            try { localStorage.setItem('eg_voted', String(Date.now() + 30 * 864e5)); } catch (x) {}
+            trk('survey_vote', { theme: t[0], page_type: kind });
+            shareAsk('Thank you! We will write more about ' + esc(t[1].toLowerCase()) + '.');
+          }).catch(function () {
+            chips.querySelectorAll('button').forEach(function (x) { x.disabled = false; });
+            var m = box.querySelector('.eg-msg'); m.className = 'eg-msg bad'; m.textContent = 'That did not go through. Please try again.';
+          });
+        });
+        chips.appendChild(b);
+      });
+      place(); trk('survey_view', { page_type: kind });
+    }).catch(function () { shareAsk(''); place(); });
+  }
+
   /* ---------- keep reading ---------- */
   function keepReading(anchor) {
     var wrap = el('section', { class: 'eg-next', 'aria-label': 'Keep reading' }, '<h3>Keep reading</h3><div class="eg-grid"></div>');
@@ -144,6 +216,7 @@
       var mid = heads.length >= 3 ? heads[Math.floor(heads.length / 2)] : (body.querySelectorAll('p')[3] || null);
       if (mid) mid.parentNode.insertBefore(signup(kind + '_mid', 'Want picks like these in your inbox?', 'Every Friday: 5 hand-picked AI tools, 1 honest comparison and 1 time-saving tip. Free forever.'), mid);
     }
+    if (isArticle && end) askBlock(end);
     if (end && !member) end.parentNode.insertBefore(signup(kind + '_end', 'Get the best new AI tools every Friday', 'Five hand-picked tools, one honest comparison and one tip that saves real time. Free, and easy to leave any time.'), end);
     if (body && end) keepReading(end);
 

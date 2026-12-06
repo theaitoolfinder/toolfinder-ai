@@ -79,12 +79,26 @@ status, trk, _ = fetch(SITE + "/js/track.js")
 add("Analytics events for sign-ups exist", status == 200 and "newsletter_view" in trk, f"HTTP {status}")
 add("Reading-time events (30s / 60s / 120s) exist", "engaged_" in eng, "in the sign-up helper script")
 
+# 5. Reader survey ("What should we write next?"): counts only. Not a failure if switched off,
+#    because the pages hide the survey until the service answers.
+survey = {"on": False, "total": 0, "themes": {}}
+status, body, _ = fetch(WORKER + "/survey/top", headers={"Origin": SITE})
+try:
+    d = json.loads(body)
+    if status == 200 and d.get("ok"):
+        survey = {"on": True, "total": d.get("total", 0), "themes": d.get("themes", {})}
+except Exception:
+    pass
+add("Reader survey service answers", True, f"{survey['total']} votes" if survey["on"] else "not switched on yet (update the Cloudflare Worker)")
+add("Share links are on article pages", "share_click" in eng and "reader_share" in eng, "in the sign-up helper script")
+
 failed = [c for c in checks if not c["ok"]]
 OUT.write_text(json.dumps({
     "generated_at": datetime.now(timezone.utc).isoformat(),
     "ok": not failed,
     "failed": len(failed),
     "checks": checks,
+    "survey": survey,
 }, indent=1))
 for c in checks:
     print(("ok   " if c["ok"] else "FAIL ") + c["name"] + " | " + c["detail"])
