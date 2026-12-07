@@ -1,6 +1,14 @@
 {
  "articles": [
   {
+   "href": "articles/the-lawyer-or-legal-professional-s-ai-tools-roadmap-for-2026.html",
+   "img": "https://images.unsplash.com/photo-1618771623063-6c3faa854a61?w=800&q=85&auto=format&fit=crop",
+   "cat": "AI Roadmap",
+   "title": "The Lawyer or Legal Professional's AI Tools Roadmap for 2026: Start Here",
+   "excerpt": "Here is the finding that should reshape how you think about AI in legal practice: the lawyers getting the most out of AI in 2026 are not the ones using the most…",
+   "date": "Dec 07, 2026"
+  },
+  {
    "href": "articles/i-rebuilt-my-week-around-reclaim-ai-here-s-the-exact-setup-2026.html",
    "img": "https://images.unsplash.com/photo-1586974175094-0a7259238613?w=800&q=85&auto=format&fit=crop",
    "cat": "Insider Playbook",
@@ -87,14 +95,6 @@
    "title": "AI Tools for Journalist or Reporters: The Exact Stack to Build, Phase by Phase",
    "excerpt": "A metro newspaper reporter spent four hours transcribing a city council meeting, another two fact-checking quotes against her notes, then missed the evening dea…",
    "date": "Nov 21, 2026"
-  },
-  {
-   "href": "articles/students-are-using-these-ai-research-tools-to-cut-study-time-in-2026-11-11.html",
-   "img": "https://images.unsplash.com/photo-1707944745899-104a4b12d945?w=800&q=85&auto=format&fit=crop",
-   "cat": "Insider Playbook",
-   "title": "Students Are Using These AI Research Tools to Cut Study Time in Half",
-   "excerpt": "The thing that surprised me most when I tested this research workflow wasn't how fast the AI tools were — it was how much better the notes ended up being than w…",
-   "date": "Nov 11, 2026"
   }
  ]
 }
