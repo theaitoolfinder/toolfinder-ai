@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T14:35:15.716583+00:00",
+ "generated_at": "2026-12-08T13:42:04.162933+00:00",
  "ok": true,
  "failed": 0,
  "checks": [
@@ -39,17 +39,17 @@
    "detail": "3 articles"
   },
   {
+   "name": "Sign-up helpers on how-students-and-researchers-are-getting-back-weeks-on-every.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
+   "name": "Sign-up helpers on the-lawyer-or-legal-professional-s-ai-tools-roadmap-for-2026.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
    "name": "Sign-up helpers on i-rebuilt-my-week-around-reclaim-ai-here-s-the-exact-setup-2026.html",
-   "ok": true,
-   "detail": "HTTP 200"
-  },
-  {
-   "name": "Sign-up helpers on tired-of-publishing-content-that-never-ranks-because-it-s-2026-12-05.html",
-   "ok": true,
-   "detail": "HTTP 200"
-  },
-  {
-   "name": "Sign-up helpers on podcasters-and-youtubers-stop-losing-200-per-episode-elevenlabs.html",
    "ok": true,
    "detail": "HTTP 200"
   },
@@ -72,6 +72,30 @@
    "name": "Reading-time events (30s / 60s / 120s) exist",
    "ok": true,
    "detail": "in the sign-up helper script"
+  },
+  {
+   "name": "Reader survey service answers",
+   "ok": true,
+   "detail": "0 votes"
+  },
+  {
+   "name": "Share links are on article pages",
+   "ok": true,
+   "detail": "in the sign-up helper script"
   }
- ]
+ ],
+ "survey": {
+  "on": true,
+  "total": 0,
+  "themes": {
+   "writing": 0,
+   "video": 0,
+   "seo": 0,
+   "automation": 0,
+   "design": 0,
+   "money": 0,
+   "study": 0,
+   "business": 0
+  }
+ }
 }
