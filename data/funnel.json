@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T12:07:55.925824+00:00",
+ "generated_at": "2026-12-08T13:42:04.162933+00:00",
  "ok": true,
  "failed": 0,
  "checks": [
@@ -39,17 +39,17 @@
    "detail": "3 articles"
   },
   {
+   "name": "Sign-up helpers on how-students-and-researchers-are-getting-back-weeks-on-every.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
    "name": "Sign-up helpers on the-lawyer-or-legal-professional-s-ai-tools-roadmap-for-2026.html",
    "ok": true,
    "detail": "HTTP 200"
   },
   {
    "name": "Sign-up helpers on i-rebuilt-my-week-around-reclaim-ai-here-s-the-exact-setup-2026.html",
-   "ok": true,
-   "detail": "HTTP 200"
-  },
-  {
-   "name": "Sign-up helpers on tired-of-publishing-content-that-never-ranks-because-it-s-2026-12-05.html",
    "ok": true,
    "detail": "HTTP 200"
   },
