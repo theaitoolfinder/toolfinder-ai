@@ -1,0 +1,41 @@
+name: Weekly Post Drafts
+
+# The Community Builder's weekly shift: drafts honest community posts from the newest
+# articles into data/social_drafts.json. Nothing is posted anywhere. The owner reads,
+# edits and posts by hand from Admin > AI Office.
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'      # Mondays, 11:00 PHT
+  workflow_dispatch:
+
+concurrency:
+  group: social-drafts
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install anthropic requests
+      - name: Draft posts
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python .github/scripts/social_drafts.py
+      - name: Save drafts
+        run: |
+          git config user.email "bot@myaitoolsfinder.com"
+          git config user.name "My AI Tools Finder Bot"
+          git add data/social_drafts.json data/api_usage.json 2>/dev/null || true
+          if git diff --staged --quiet; then echo "No change."; else
+            git commit -m "Weekly post drafts ($(date +%F))"
+            for a in 1 2 3; do git pull --rebase origin main && git push && break; sleep 8; done
+          fi

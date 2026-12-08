@@ -21,7 +21,7 @@
     { id: 'growth', dept: 'Growth', name: 'Growth Hacker', does: 'Guards the sign-up funnel every day and applies affiliate links', wf: 'funnel-check.yml', wf2: 'sync-affiliate-links.yml', next: { h: [2], m: 45 } },
     { id: 'data', dept: 'Growth', name: 'Analytics Reporter', does: 'Builds the daily audience and growth report', wf: 'sync-audience.yml', next: { h: [2], m: 15 } },
     { id: 'mail', dept: 'Growth', name: 'Email Strategist', does: 'Newsletter plan. No email sender yet' },
-    { id: 'reddit', dept: 'Growth', name: 'Community Builder', does: 'Honest community posts, drafted for your approval' },
+    { id: 'reddit', dept: 'Growth', name: 'Community Builder', does: 'Honest community posts, drafted for your approval', wf: 'social-drafts.yml', next: { h: [3], m: 0, days: [1] } },
     { id: 'dev', dept: 'Tech', name: 'Frontend Developer', does: 'Publishes the live website', pages: true, trigger: 'Starts after every change to the site' },
     { id: 'speed', dept: 'Tech', name: 'Performance Benchmarker', does: 'Checks that live pages answer, and how fast', health: 'live', next: { h: [2], m: 15 } },
     { id: 'access', dept: 'Tech', name: 'Accessibility Auditor', does: 'Screen-reader and keyboard checks' },
@@ -82,6 +82,7 @@
       (async () => { const j = await safe(gh('/commits?path=articles&per_page=20')); if (j) { const a = j.find(c => /^Auto-article/.test(c.commit.message)); out.article = a ? a.commit.author.date : (j.length ? '' : null); } })(),
       (async () => { out.health = await safe(raw('data/health.json')); })(),
       (async () => { out.funnel = await safe(raw('data/funnel.json')); })(),
+      (async () => { out.drafts = await safe(raw('data/social_drafts.json')); })(),
       (async () => { try { const j = await (await fetch(WORKER)).json(); out.worker = !!(j.ok && j.subscribers); } catch (e) { out.worker = null; } })()
     ]);
     if (!out.limited) { try { sessionStorage.setItem(CACHE, JSON.stringify(out)); } catch (e) {} }
@@ -105,6 +106,10 @@
       if (s.wf2) { /* a second duty: the worse of the two states wins */
         const w = from(d.wf[s.wf2]), rank = { problem: 3, unknown: 2, working: 1, done: 0 };
         if ((rank[w.state] ?? 0) > (rank[v.state] ?? 0)) v = Object.assign({}, w, { note: 'Affiliate links: ' + w.note });
+      }
+      if (s.id === 'reddit') {
+        const n = d.drafts && d.drafts.drafts ? d.drafts.drafts.length : 0;
+        if (v.state === 'done' || v.state === 'oncall') v.note += n ? ' ' + n + ' drafts are ready for you below.' : ' No drafts yet.';
       }
       if (s.id === 'growth' && d.funnel) {
         const bad = (d.funnel.checks || []).filter(c => !c.ok);
@@ -173,6 +178,16 @@
     document.querySelectorAll('#of-roster [data-staff]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.staff === id)));
     if (fromList) document.querySelector('.of-stage').scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
+  function draftsHtml(s) {
+    if (s.id !== 'reddit' || !last || !last.drafts || !last.drafts.drafts) return '';
+    return '<div style="margin-top:12px;border-top:1px solid var(--border,#ddd);padding-top:10px"><b style="font-size:13.5px">Drafts for you to review (never posted automatically)</b>' +
+      last.drafts.drafts.map((x, i) => `<div style="margin-top:10px;font-size:13px"><div style="font-weight:600">${esc(x.channel)}: ${esc(x.article_title)}</div><div style="white-space:pre-wrap;margin:4px 0">${esc(x.post)}</div><div style="color:var(--text-dim);font-size:12px">${esc(x.rules_note)}</div><button type="button" class="btn" data-copy-draft="${i}" style="margin-top:6px">Copy post and link</button></div>`).join('') + '</div>';
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-copy-draft]'); if (!b || !last || !last.drafts) return;
+    const x = last.drafts.drafts[+b.dataset.copyDraft];
+    navigator.clipboard.writeText(x.post + '\n\n' + x.url).then(() => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy post and link'; }, 1800); });
+  });
   function paintCard() {
     const s = view.find(v => v.id === selected); if (!s) return;
     const st = STATE[s.state];
@@ -180,7 +195,7 @@
       <div style="font-size:13.5px">${esc(s.does)}. <span style="color:var(--text-dim)">${esc(s.dept)} department.</span></div>
       <div style="font-size:13.5px;margin-top:8px">${esc(s.note)}</div>
       <div id="of-where" style="font-size:13.5px;margin-top:6px;color:var(--accent);font-weight:600">${esc(scene3d ? scene3d.where(s.id) : '')}</div>
-      <div style="font-size:12.5px;color:var(--text-dim);margin-top:6px">${esc(nextShift(s))}${s.url ? ` &middot; <a href="${esc(s.url)}" target="_blank" rel="noopener">See the run on GitHub</a>` : ''}</div>`;
+      <div style="font-size:12.5px;color:var(--text-dim);margin-top:6px">${esc(nextShift(s))}${s.url ? ` &middot; <a href="${esc(s.url)}" target="_blank" rel="noopener">See the run on GitHub</a>` : ''}</div>` + draftsHtml(s);
   }
   function paint(d) {
     view = STAFF.map(s => Object.assign({}, s, judge(s, d)));

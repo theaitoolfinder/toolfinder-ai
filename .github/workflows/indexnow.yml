@@ -1,0 +1,23 @@
+name: Announce New Pages (IndexNow)
+
+# Tells Bing and other IndexNow search engines (they also feed several AI search tools)
+# about new or changed pages. Runs daily after the article generator. Sends only public URLs.
+
+on:
+  schedule:
+    - cron: '30 1 * * *'     # daily, 09:30 PHT, after the 08:00 article run
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 100
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Ping IndexNow
+        run: python .github/scripts/indexnow_ping.py
