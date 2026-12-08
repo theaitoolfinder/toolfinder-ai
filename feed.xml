@@ -5,7 +5,7 @@
     <link>https://myaitoolsfinder.com</link>
     <description>Honest AI tools reviews, comparisons and workflow guides for solopreneurs, freelancers and creators.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:36 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:37 GMT</lastBuildDate>
     <atom:link href="https://myaitoolsfinder.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://myaitoolsfinder.com/og-image.png</url>
@@ -13,6 +13,14 @@
       <link>https://myaitoolsfinder.com</link>
     </image>
 
+  <item>
+    <title>How Students and Researchers Are Getting Back weeks on every literature review With SciSpace</title>
+    <link>https://myaitoolsfinder.com/articles/how-students-and-researchers-are-getting-back-weeks-on-every.html</link>
+    <guid isPermaLink="true">https://myaitoolsfinder.com/articles/how-students-and-researchers-are-getting-back-weeks-on-every.html</guid>
+    <pubDate>Tue, 08 Dec 2026 00:00:37 GMT</pubDate>
+    <description>Six months ago, a literature review for a thesis chapter took one grad student I know about three weeks: 14 browser tabs per day, a spreadsheet of 200 h…</description>
+    <enclosure url="https://images.unsplash.com/photo-1631128869897-68e78bf4fb7e?w=800&amp;q=85&amp;auto=format&amp;fit=crop" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>The Lawyer or Legal Professional's AI Tools Roadmap for 2026: Start Here</title>
     <link>https://myaitoolsfinder.com/articles/the-lawyer-or-legal-professional-s-ai-tools-roadmap-for-2026.html</link>
@@ -404,14 +412,6 @@
     <pubDate>Thu, 13 Aug 2026 00:00:28 GMT</pubDate>
     <description>Marketing managers waste an average of 14 hours per week on tasks AI could handle in minutes: manually writing campaign briefs, resizing assets across p…</description>
     <enclosure url="https://images.unsplash.com/photo-1533750349088-cd871a92f312?w=800&amp;q=85&amp;auto=format&amp;fit=crop" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>The Free-Plan Stack: How Far Can You Get With $0 in AI Tools in 2026?</title>
-    <link>https://myaitoolsfinder.com/articles/the-free-plan-stack-how-far-can-you-get-with-0-in-ai-tools-in.html</link>
-    <guid isPermaLink="true">https://myaitoolsfinder.com/articles/the-free-plan-stack-how-far-can-you-get-with-0-in-ai-tools-in.html</guid>
-    <pubDate>Wed, 12 Aug 2026 00:00:31 GMT</pubDate>
-    <description>Six months ago, putting together a decent content workflow—blog posts, social captions, newsletter, video clips—cost at least $120/month in subscriptions.</description>
-    <enclosure url="https://images.unsplash.com/photo-1516409590654-e8d51fc2d25c?w=800&amp;q=85&amp;auto=format&amp;fit=crop" type="image/jpeg" length="0"/>
   </item>
   </channel>
 </rss>

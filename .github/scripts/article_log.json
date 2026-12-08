@@ -1,23 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-08-02",
-      "slot": "morning",
-      "slug": "letting-your-calendar-get-hijacked-by-back-to-back-calls-with",
-      "title": "Letting your calendar get hijacked by back-to-back calls with zero time left for the work that actually pays? Reclaim AI Is the Fastest Fix in 2026",
-      "type": "problem_solution",
-      "source": "venturebeat",
-      "hero": "https://images.unsplash.com/photo-1633526543814-9718c8922b7a?w=800&q=85&auto=format&fit=crop",
-      "topic": "letting calendar hijacked backtoback",
-      "pair": "",
-      "tool": "Reclaim AI",
-      "words": 2412,
-      "partners": [
-        "Fireflies.ai",
-        "Reclaim AI"
-      ]
-    },
-    {
       "date": "2026-08-03",
       "slot": "morning",
       "slug": "video-creators-and-musicians-are-quietly-switching-to-soundraw",
@@ -1079,10 +1062,26 @@
         "NeuronWriter",
         "OpusClip"
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "slot": "morning",
+      "slug": "how-students-and-researchers-are-getting-back-weeks-on-every",
+      "title": "How Students and Researchers Are Getting Back weeks on every literature review With SciSpace",
+      "type": "problem_solution",
+      "source": "devto",
+      "hero": "https://images.unsplash.com/photo-1631128869897-68e78bf4fb7e?w=800&q=85&auto=format&fit=crop",
+      "topic": "students researchers getting back",
+      "pair": "",
+      "tool": "SciSpace",
+      "words": 1851,
+      "partners": [
+        "Fireflies.ai",
+        "SciSpace"
+      ]
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1623252218176-34a5ec287783?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1613206485381-b028e578e791?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1576141546153-3e04370b5ff7?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1586943759341-be5595944989?w=800&q=85&auto=format&fit=crop",
@@ -1281,6 +1280,7 @@
     "https://images.unsplash.com/photo-1676380362680-85260af12dca?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1622964981066-a10fd0192462?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1586974175094-0a7259238613?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1618771623063-6c3faa854a61?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1618771623063-6c3faa854a61?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1631128869897-68e78bf4fb7e?w=800&q=85&auto=format&fit=crop"
   ]
 }
