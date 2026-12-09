@@ -1034,6 +1034,15 @@
    "output_tokens": 1668,
    "requests": 1,
    "cost_usd": 0.04068
+  },
+  {
+   "worker": "generate_tool_pages",
+   "model": "claude-haiku-4-5",
+   "date": "2026-12-09T19:52:05.153874+00:00",
+   "input_tokens": 1207,
+   "output_tokens": 757,
+   "requests": 2,
+   "cost_usd": 0.004992
   }
  ],
  "totals": {
@@ -1056,10 +1065,10 @@
   "generate_tool_pages::claude-haiku-4-5": {
    "worker": "generate_tool_pages",
    "model": "claude-haiku-4-5",
-   "input_tokens": 23238,
-   "output_tokens": 14543,
-   "requests": 38,
-   "cost_usd": 0.095953
+   "input_tokens": 24445,
+   "output_tokens": 15300,
+   "requests": 40,
+   "cost_usd": 0.100945
   },
   "generate_article::claude-sonnet-5-5": {
    "worker": "generate_article",
@@ -1078,5 +1087,5 @@
    "cost_usd": 0.04068
   }
  },
- "updated_at": "2026-12-09T19:51:32.091076+00:00"
+ "updated_at": "2026-12-09T19:52:05.153900+00:00"
 }
