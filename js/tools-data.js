@@ -780,5 +780,7 @@ window.MYAI_AFF_MAP = {
   "pomerado": "https://pomerado.dev",
   "versine": "https://versine.com",
   "kradlebench": "https://kradlebench.dev",
-  "mcp app store": "https://mcpappstore.com"
+  "mcp app store": "https://mcpappstore.com",
+  "typefully": "https://typefully.com",
+  "supademo": "https://supademo.com"
 };
