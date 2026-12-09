@@ -1,23 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-08-03",
-      "slot": "morning",
-      "slug": "video-creators-and-musicians-are-quietly-switching-to-soundraw",
-      "title": "Video Creators and Musicians Are Quietly Switching to Soundraw to Stop not being able to use the music you want in your videos without risking a copyright strike",
-      "type": "problem_solution",
-      "source": "techcrunch",
-      "hero": "https://images.unsplash.com/photo-1560785218-893cc779709b?w=800&q=85&auto=format&fit=crop",
-      "topic": "video creators musicians quietly",
-      "pair": "",
-      "tool": "Soundraw",
-      "words": 2628,
-      "partners": [
-        "ElevenLabs",
-        "Soundraw"
-      ]
-    },
-    {
       "date": "2026-08-04",
       "slot": "morning",
       "slug": "the-soundraw-trick-that-saves-video-creators-and-musicians-hours",
@@ -1079,10 +1062,23 @@
         "Fireflies.ai",
         "SciSpace"
       ]
+    },
+    {
+      "date": "2026-12-09",
+      "slot": "morning",
+      "slug": "is-monday-com-ai-worth-it-in-2026-who-should-use-it-and-who",
+      "title": "Is Monday.com AI Worth It in 2026? Who Should Use It and Who Should Skip It",
+      "type": "search",
+      "source": "hackernews",
+      "hero": "https://images.unsplash.com/photo-1691097097192-03866b391c97?w=800&q=85&auto=format&fit=crop",
+      "topic": "mondaycom worth 2026 should",
+      "pair": "",
+      "tool": "Monday.com AI",
+      "words": 1135,
+      "partners": []
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1613206485381-b028e578e791?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1576141546153-3e04370b5ff7?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1586943759341-be5595944989?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1675557009875-436f71457475?w=800&q=85&auto=format&fit=crop",
@@ -1281,6 +1277,7 @@
     "https://images.unsplash.com/photo-1622964981066-a10fd0192462?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1586974175094-0a7259238613?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1618771623063-6c3faa854a61?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1631128869897-68e78bf4fb7e?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1631128869897-68e78bf4fb7e?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1691097097192-03866b391c97?w=800&q=85&auto=format&fit=crop"
   ]
 }

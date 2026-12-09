@@ -1,6 +1,14 @@
 {
  "articles": [
   {
+   "href": "articles/is-monday-com-ai-worth-it-in-2026-who-should-use-it-and-who.html",
+   "img": "https://images.unsplash.com/photo-1691097097192-03866b391c97?w=800&q=85&auto=format&fit=crop",
+   "cat": "Buyer's Guide",
+   "title": "Is Monday.com AI Worth It in 2026? Who Should Use It and Who Should Skip It",
+   "excerpt": "Most people believe an AI work platform pays for itself the moment you switch it on. They're wrong, and it's costing them. Monday.com AI is worth it for teams t…",
+   "date": "Dec 09, 2026"
+  },
+  {
    "href": "articles/how-students-and-researchers-are-getting-back-weeks-on-every.html",
    "img": "https://images.unsplash.com/photo-1631128869897-68e78bf4fb7e?w=800&q=85&auto=format&fit=crop",
    "cat": "Problem → Solution",
@@ -87,14 +95,6 @@
    "title": "Still needing a professional voiceover but not having the budget for studio time or a hired narrator? ElevenLabs Just Solved Your Biggest Time-Waster",
    "excerpt": "You just spent $225 hiring a voiceover artist for a single YouTube video. The turnaround took four days. You sent three rounds of revision notes because the pac…",
    "date": "Nov 23, 2026"
-  },
-  {
-   "href": "articles/tired-of-juggling-four-different-apps-just-to-write-the-copy.html",
-   "img": "https://images.unsplash.com/photo-1667589543257-08665277f1ac?w=800&q=85&auto=format&fit=crop",
-   "cat": "Problem → Solution",
-   "title": "Tired of juggling four different apps just to write the copy, design the graphic, and resize it for every platform? Here's the Simplified Fix Freelance Designers and Marketers Are Using in 2026",
-   "excerpt": "Most people believe using multiple specialized tools makes them more efficient. They're wrong — and it's costing them 12+ hours every single week.",
-   "date": "Nov 22, 2026"
   }
  ]
 }
