@@ -1,22 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-08-04",
-      "slot": "morning",
-      "slug": "the-soundraw-trick-that-saves-video-creators-and-musicians-hours",
-      "title": "The Soundraw Trick That Saves Video Creators and Musicians hours hunting for royalty-free music, Starting Today",
-      "type": "problem_solution",
-      "source": "hackernews",
-      "hero": "https://images.unsplash.com/photo-1612045195112-f290c693a63d?w=800&q=85&auto=format&fit=crop",
-      "topic": "soundraw trick saves video",
-      "pair": "",
-      "tool": "Soundraw",
-      "words": 1953,
-      "partners": [
-        "Soundraw"
-      ]
-    },
-    {
       "date": "2026-08-05",
       "slot": "morning",
       "slug": "the-real-reason-content-creators-waste-6-hours-a-week-and-the",
@@ -1076,10 +1060,31 @@
       "tool": "Monday.com AI",
       "words": 1135,
       "partners": []
+    },
+    {
+      "date": "2026-12-10",
+      "slot": "morning",
+      "slug": "7-hidden-features-in-popular-ai-tools-that-power-users-won-t",
+      "title": "7 Hidden Features in Popular AI Tools That Power Users Won't Shut Up About (2026)",
+      "type": "playbook",
+      "source": "techcrunch",
+      "hero": "https://images.unsplash.com/photo-1731694411560-050e5b91e943?w=800&q=85&auto=format&fit=crop",
+      "topic": "hidden features popular tools",
+      "pair": "",
+      "tool": "",
+      "words": 1864,
+      "partners": [
+        "Beehiiv",
+        "ElevenLabs",
+        "Fireflies.ai",
+        "Keyword Insights",
+        "Make.com",
+        "NeuronWriter",
+        "OpusClip"
+      ]
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1576141546153-3e04370b5ff7?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1586943759341-be5595944989?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1675557009875-436f71457475?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1597551468142-93fedfbc5bb5?w=800&q=85&auto=format&fit=crop",
@@ -1278,6 +1283,7 @@
     "https://images.unsplash.com/photo-1586974175094-0a7259238613?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1618771623063-6c3faa854a61?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1631128869897-68e78bf4fb7e?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1691097097192-03866b391c97?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1691097097192-03866b391c97?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1731694411560-050e5b91e943?w=800&q=85&auto=format&fit=crop"
   ]
 }

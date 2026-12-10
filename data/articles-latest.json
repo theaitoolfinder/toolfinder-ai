@@ -1,6 +1,14 @@
 {
  "articles": [
   {
+   "href": "articles/7-hidden-features-in-popular-ai-tools-that-power-users-won-t.html",
+   "img": "https://images.unsplash.com/photo-1731694411560-050e5b91e943?w=800&q=85&auto=format&fit=crop",
+   "cat": "Insider Playbook",
+   "title": "7 Hidden Features in Popular AI Tools That Power Users Won't Shut Up About (2026)",
+   "excerpt": "Before: a freelance newsletter writer spent roughly 11 hours every week transcribing calls, rewriting the same ideas for different channels, and manually copy-p…",
+   "date": "Dec 10, 2026"
+  },
+  {
    "href": "articles/is-monday-com-ai-worth-it-in-2026-who-should-use-it-and-who.html",
    "img": "https://images.unsplash.com/photo-1691097097192-03866b391c97?w=800&q=85&auto=format&fit=crop",
    "cat": "Buyer's Guide",
@@ -87,14 +95,6 @@
    "title": "Tired of spending hours manually clipping one long recording into shareable short-form videos? Here's the OpusClip Fix Podcasters and Video Editors Are Using in 2026",
    "excerpt": "You just wrapped a 90-minute podcast interview, and now you're staring at the timeline knowing you need to carve out 15 clips for Instagram, TikTok, LinkedIn, a…",
    "date": "Nov 24, 2026"
-  },
-  {
-   "href": "articles/still-needing-a-professional-voiceover-but-not-having-the-budget.html",
-   "img": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=85&auto=format&fit=crop",
-   "cat": "Problem → Solution",
-   "title": "Still needing a professional voiceover but not having the budget for studio time or a hired narrator? ElevenLabs Just Solved Your Biggest Time-Waster",
-   "excerpt": "You just spent $225 hiring a voiceover artist for a single YouTube video. The turnaround took four days. You sent three rounds of revision notes because the pac…",
-   "date": "Nov 23, 2026"
   }
  ]
 }
