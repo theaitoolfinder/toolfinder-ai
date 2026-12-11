@@ -1,23 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-08-05",
-      "slot": "morning",
-      "slug": "the-real-reason-content-creators-waste-6-hours-a-week-and-the",
-      "title": "The Real Reason Content Creators Waste 6+ hours a week (And the Writesonic Fix for It)",
-      "type": "problem_solution",
-      "source": "hackernews",
-      "hero": "https://images.unsplash.com/photo-1676287571987-2f98ced3e6c4?w=800&q=85&auto=format&fit=crop",
-      "topic": "reason content creators waste",
-      "pair": "",
-      "tool": "Writesonic",
-      "words": 2085,
-      "partners": [
-        "OpusClip",
-        "Writesonic"
-      ]
-    },
-    {
       "date": "2026-08-06",
       "slot": "morning",
       "slug": "how-freelancers-are-earning-an-extra-2k-month-with-a-3-tool-ai",
@@ -1082,10 +1065,27 @@
         "NeuronWriter",
         "OpusClip"
       ]
+    },
+    {
+      "date": "2026-12-11",
+      "slot": "exclusive",
+      "slug": "the-real-reason-creators-and-writers-waste-weeks-of-momentum-and",
+      "title": "The Real Reason Creators and Writers Waste weeks of momentum (And the Beehiiv Fix for It)",
+      "type": "problem_solution",
+      "source": "devto",
+      "hero": "https://images.unsplash.com/photo-1535136104956-115a2cd67fc4?w=800&q=85&auto=format&fit=crop",
+      "topic": "reason creators writers waste",
+      "pair": "",
+      "tool": "Beehiiv",
+      "words": 2057,
+      "partners": [
+        "Beehiiv",
+        "Make.com",
+        "OpusClip"
+      ]
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1586943759341-be5595944989?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1675557009875-436f71457475?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1597551468142-93fedfbc5bb5?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1607706189992-eae578626c86?w=800&q=85&auto=format&fit=crop",
@@ -1284,6 +1284,7 @@
     "https://images.unsplash.com/photo-1618771623063-6c3faa854a61?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1631128869897-68e78bf4fb7e?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1691097097192-03866b391c97?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1731694411560-050e5b91e943?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1731694411560-050e5b91e943?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1535136104956-115a2cd67fc4?w=800&q=85&auto=format&fit=crop"
   ]
 }
