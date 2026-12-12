@@ -782,5 +782,6 @@ window.MYAI_AFF_MAP = {
   "kradlebench": "https://kradlebench.dev",
   "mcp app store": "https://mcpappstore.com",
   "typefully": "https://typefully.com",
-  "supademo": "https://supademo.com"
+  "supademo": "https://supademo.com",
+  "cline": "https://cline.bot"
 };
