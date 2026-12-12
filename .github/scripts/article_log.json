@@ -1,25 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-08-06",
-      "slot": "morning",
-      "slug": "how-freelancers-are-earning-an-extra-2k-month-with-a-3-tool-ai",
-      "title": "How Freelancers Are Earning an Extra $2K/Month With a 3-Tool AI Stack (2026)",
-      "type": "playbook",
-      "source": "devto",
-      "hero": "https://images.unsplash.com/photo-1629695004811-b74115f875d4?w=800&q=85&auto=format&fit=crop",
-      "topic": "freelancers earning extra 2kmonth",
-      "pair": "",
-      "tool": "",
-      "words": 2365,
-      "partners": [
-        "Beehiiv",
-        "Make.com",
-        "NeuronWriter",
-        "Predis.ai"
-      ]
-    },
-    {
       "date": "2026-08-07",
       "slot": "exclusive",
       "slug": "if-you-re-a-freelance-designer-this-is-the-ai-toolkit-you",
@@ -1083,10 +1064,23 @@
         "Make.com",
         "OpusClip"
       ]
+    },
+    {
+      "date": "2026-12-12",
+      "slot": "morning",
+      "slug": "the-best-fathom-ai-alternatives-in-2026-5-options-worth-trying",
+      "title": "The Best Fathom AI Alternatives in 2026: 5 Options Worth Trying",
+      "type": "search",
+      "source": "venturebeat",
+      "hero": "https://images.unsplash.com/photo-1789724920007-1eed51c760e6?w=800&q=85&auto=format&fit=crop",
+      "topic": "fathom alternatives 2026 options",
+      "pair": "",
+      "tool": "Fathom AI",
+      "words": 1152,
+      "partners": []
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1675557009875-436f71457475?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1597551468142-93fedfbc5bb5?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1607706189992-eae578626c86?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1780686616280-9c6ca8ce6f38?w=800&q=85&auto=format&fit=crop",
@@ -1285,6 +1279,7 @@
     "https://images.unsplash.com/photo-1631128869897-68e78bf4fb7e?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1691097097192-03866b391c97?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1731694411560-050e5b91e943?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1535136104956-115a2cd67fc4?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1535136104956-115a2cd67fc4?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1789724920007-1eed51c760e6?w=800&q=85&auto=format&fit=crop"
   ]
 }
