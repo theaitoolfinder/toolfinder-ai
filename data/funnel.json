@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T18:41:58.733210+00:00",
+ "generated_at": "2026-12-12T17:22:03.364926+00:00",
  "ok": true,
  "failed": 0,
  "checks": [
@@ -39,17 +39,17 @@
    "detail": "3 articles"
   },
   {
+   "name": "Sign-up helpers on the-best-fathom-ai-alternatives-in-2026-5-options-worth-trying.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
    "name": "Sign-up helpers on 7-hidden-features-in-popular-ai-tools-that-power-users-won-t.html",
    "ok": true,
    "detail": "HTTP 200"
   },
   {
    "name": "Sign-up helpers on is-monday-com-ai-worth-it-in-2026-who-should-use-it-and-who.html",
-   "ok": true,
-   "detail": "HTTP 200"
-  },
-  {
-   "name": "Sign-up helpers on how-students-and-researchers-are-getting-back-weeks-on-every.html",
    "ok": true,
    "detail": "HTTP 200"
   },
