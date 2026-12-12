@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T18:03:17.952258+00:00",
+ "generated_at": "2026-12-12T16:50:23.661703+00:00",
  "repo": "theaitoolfinder/toolfinder-ai",
  "popularity": {
   "ok": true,
@@ -7,9 +7,9 @@
   "forks": 0,
   "watchers": 0,
   "open_issues": 0,
-  "size_kb": 31939,
+  "size_kb": 32101,
   "created": "2026-05-10T12:20:23Z",
-  "pushed": "2026-12-11T16:48:54Z",
+  "pushed": "2026-12-12T15:51:02Z",
   "private": false,
   "traffic_available": false
  },
@@ -17,10 +17,6 @@
   "ok": true,
   "total_30d": 100,
   "per_day": [
-   {
-    "d": "2026-11-28",
-    "n": 6
-   },
    {
     "d": "2026-11-29",
     "n": 6
@@ -71,6 +67,10 @@
    },
    {
     "d": "2026-12-11",
+    "n": 4
+   },
+   {
+    "d": "2026-12-12",
     "n": 2
    }
   ],
@@ -107,9 +107,17 @@
   "ok": true,
   "list": [
    {
+    "name": "Weekly Trending Prompts Auto-Update",
+    "last": "failure",
+    "last_at": "2026-12-12T01:59:30Z",
+    "runs_7d": 1,
+    "fail_7d": 1,
+    "no_start": false
+   },
+   {
     "name": "Announce New Pages (IndexNow)",
     "last": "success",
-    "last_at": "2026-12-11T16:46:40Z",
+    "last_at": "2026-12-12T15:47:44Z",
     "runs_7d": 3,
     "fail_7d": 0,
     "no_start": false
@@ -117,23 +125,23 @@
    {
     "name": "Article Generator",
     "last": "success",
-    "last_at": "2026-12-11T18:00:20Z",
-    "runs_7d": 72,
+    "last_at": "2026-12-12T16:00:19Z",
+    "runs_7d": 75,
     "fail_7d": 0,
     "no_start": false
    },
    {
     "name": "Generate Tool Pages",
     "last": "success",
-    "last_at": "2026-12-11T16:48:35Z",
-    "runs_7d": 4,
+    "last_at": "2026-12-12T15:49:04Z",
+    "runs_7d": 3,
     "fail_7d": 0,
     "no_start": false
    },
    {
     "name": "Sign-up Funnel Check",
     "last": "success",
-    "last_at": "2026-12-10T17:19:06Z",
+    "last_at": "2026-12-11T18:41:50Z",
     "runs_7d": 2,
     "fail_7d": 0,
     "no_start": false
@@ -141,23 +149,15 @@
    {
     "name": "Sync Audience Analytics",
     "last": "success",
-    "last_at": "2026-12-10T16:46:19Z",
+    "last_at": "2026-12-11T18:03:04Z",
     "runs_7d": 2,
-    "fail_7d": 0,
-    "no_start": false
-   },
-   {
-    "name": "Tool Discovery",
-    "last": "success",
-    "last_at": "2026-12-09T19:51:06Z",
-    "runs_7d": 1,
     "fail_7d": 0,
     "no_start": false
    },
    {
     "name": "Update RSS Feed",
     "last": "success",
-    "last_at": "2026-12-11T13:29:12Z",
+    "last_at": "2026-12-12T13:32:00Z",
     "runs_7d": 3,
     "fail_7d": 0,
     "no_start": false
@@ -165,18 +165,13 @@
    {
     "name": "pages build and deployment",
     "last": "success",
-    "last_at": "2026-12-11T16:48:56Z",
-    "runs_7d": 12,
+    "last_at": "2026-12-12T15:51:04Z",
+    "runs_7d": 10,
     "fail_7d": 0,
     "no_start": false
    }
   ],
   "daily": [
-   {
-    "d": "2026-11-28",
-    "ok": 0,
-    "fail": 0
-   },
    {
     "d": "2026-11-29",
     "ok": 0,
@@ -229,7 +224,7 @@
    },
    {
     "d": "2026-12-09",
-    "ok": 37,
+    "ok": 4,
     "fail": 0
    },
    {
@@ -239,13 +234,18 @@
    },
    {
     "d": "2026-12-11",
-    "ok": 26,
+    "ok": 35,
     "fail": 0
+   },
+   {
+    "d": "2026-12-12",
+    "ok": 24,
+    "fail": 1
    }
   ]
  },
  "scan": {
-  "pages": 998,
+  "pages": 999,
   "secrets": [],
   "obfuscated": [],
   "conflicts": [],
@@ -257,42 +257,42 @@
    "name": "Home page",
    "url": "https://myaitoolsfinder.com/",
    "code": 200,
-   "ms": 136,
+   "ms": 199,
    "ok": true
   },
   {
    "name": "Articles",
    "url": "https://myaitoolsfinder.com/articles.html",
    "code": 200,
-   "ms": 106,
+   "ms": 205,
    "ok": true
   },
   {
    "name": "Prompts",
    "url": "https://myaitoolsfinder.com/prompts.html",
    "code": 200,
-   "ms": 90,
+   "ms": 177,
    "ok": true
   },
   {
    "name": "Sitemap",
    "url": "https://myaitoolsfinder.com/sitemap.xml",
    "code": 200,
-   "ms": 109,
+   "ms": 183,
    "ok": true
   },
   {
    "name": "Admin page",
    "url": "https://myaitoolsfinder.com/admin.html",
    "code": 200,
-   "ms": 168,
+   "ms": 292,
    "ok": true
   },
   {
    "name": "Private subscriber service",
    "url": "https://admin-auth.info-myaitoolbox.workers.dev/",
    "code": 200,
-   "ms": 201,
+   "ms": 107,
    "ok": true
   }
  ],
@@ -328,10 +328,10 @@
    "detail": ""
   },
   {
-   "level": "ok",
+   "level": "bad",
    "area": "Bugs",
-   "title": "All automatic jobs ran fine",
-   "detail": ""
+   "title": "Automation failing: Weekly Trending Prompts Auto-Update",
+   "detail": "Latest run failed; 1 of 1 runs failed this week."
   },
   {
    "level": "ok",
@@ -340,6 +340,6 @@
    "detail": ""
   }
  ],
- "score": 100,
- "status": "ok"
+ "score": 75,
+ "status": "bad"
 }
