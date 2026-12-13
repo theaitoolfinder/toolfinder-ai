@@ -7099,6 +7099,7 @@ async function brevoSubscribe(email){
   try{
     const fd=new FormData();
     fd.append('EMAIL',email);
+    fd.append('src','articles-gate');
     fd.append('email_address_check','');
     fd.append('locale','en');
     const r=await fetch('https://admin-auth.info-myaitoolbox.workers.dev/subscribe',{method:'POST',body:fd,mode:'cors'});

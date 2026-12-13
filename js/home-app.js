@@ -1285,10 +1285,11 @@ window.addEventListener("hashchange",readHash);window._initFilter=true;readHash(
    ─────────────────────────────────────────────────────────────────────── */
 const _BREVO_EP_GLOBAL='https://admin-auth.info-myaitoolbox.workers.dev/subscribe';
 
-async function brevoSubmit(email, fname){
+async function brevoSubmit(email, fname, src){
   const fd=new FormData();
   fd.append('EMAIL',email);
   if(fname) fd.append('FIRSTNAME',fname);
+  fd.append('src',src||'home');
   fd.append('email_address_check','');   /* honeypot — must stay empty */
   fd.append('locale','en');
   try{
@@ -1306,6 +1307,7 @@ async function brevoSubmit(email, fname){
       form.style.display='none';
       const fields={EMAIL:email,email_address_check:'',locale:'en'};
       if(fname) fields.FIRSTNAME=fname;
+      fields.src=src||'home';
       Object.keys(fields).forEach(function(k){
         const i=document.createElement('input');
         i.type='hidden'; i.name=k; i.value=fields[k];
@@ -1333,7 +1335,7 @@ async function nlSubscribe(e){
   }
   btn.disabled=true; btn.textContent='Subscribing…';
   window.trk&&trk('newsletter_submit',{placement:'home'});
-  const ok=await brevoSubmit(email, fname);
+  const ok=await brevoSubmit(email, fname, 'home-newsletter');
   if(!ok){
     window.trk&&trk('newsletter_error',{placement:'home'});
     msg.style.color='#ef4444';
@@ -1763,7 +1765,7 @@ async function popSubscribe(){
   }
   btn.disabled=true; btn.textContent='Subscribing…';
   window.trk&&trk('newsletter_submit',{placement:'popup'});
-  const ok=await brevoSubmit(email, fname);
+  const ok=await brevoSubmit(email, fname, 'home-popup');
   if(!ok){
     window.trk&&trk('newsletter_error',{placement:'popup'});
     msgEl.style.color='#ef4444';

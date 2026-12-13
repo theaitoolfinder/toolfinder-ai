@@ -392,6 +392,7 @@
     try {
       const fd = new FormData();
       fd.append('EMAIL', email);
+      fd.append('src', 'chatbot');
       if (fname) fd.append('FIRSTNAME', fname);
       fd.append('email_address_check', ''); /* honeypot — must stay empty */
       fd.append('locale', 'en');
