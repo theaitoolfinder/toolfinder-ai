@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T17:17:27.953189+00:00",
+ "generated_at": "2026-12-15T21:35:10.902707+00:00",
  "subscribers": [
   {
    "date": "2026-08-27",
@@ -271,7 +271,7 @@
   }
  ],
  "articles": {
-  "total_published": 349,
+  "total_published": 350,
   "per_week": [
    {
     "week": "2026-09-28",
@@ -319,16 +319,16 @@
    },
    {
     "week": "2026-12-14",
-    "count": 1
+    "count": 2
    }
   ],
-  "last_date": "2026-12-14",
+  "last_date": "2026-12-15",
   "days_since_last": 0
  },
  "spend": {
-  "total_usd": 6.5372,
-  "last_30d_usd": 1.3941,
-  "per_article_usd": 0.0636,
+  "total_usd": 6.6092,
+  "last_30d_usd": 1.4661,
+  "per_article_usd": 0.0635,
   "per_week": [
    {
     "week": "2026-09-28",
@@ -376,16 +376,16 @@
    },
    {
     "week": "2026-12-14",
-    "usd": 0.0421
+    "usd": 0.114
    }
   ],
   "by_worker": {
-   "generate_article": 5.5963,
+   "generate_article": 5.6533,
    "discover_tools": 0.8215,
    "generate_tool_pages": 0.1034,
-   "social_drafts": 0.0161
+   "social_drafts": 0.0311
   },
-  "last_call": "2026-12-14T00:02:08.389689+00:00"
+  "last_call": "2026-12-15T00:01:22.143013+00:00"
  },
  "inventory": {
   "tool_pages": 564,
