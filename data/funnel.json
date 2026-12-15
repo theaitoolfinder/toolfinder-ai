@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T17:59:36.965986+00:00",
+ "generated_at": "2026-12-15T22:10:37.875375+00:00",
  "ok": true,
  "failed": 0,
  "checks": [
@@ -39,17 +39,17 @@
    "detail": "3 articles"
   },
   {
+   "name": "Sign-up helpers on ai-tools-for-solopreneurs-the-exact-stack-to-build-phase-by-phase.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
    "name": "Sign-up helpers on the-best-seamless-ai-alternatives-in-2026-5-options-worth-trying.html",
    "ok": true,
    "detail": "HTTP 200"
   },
   {
    "name": "Sign-up helpers on the-underrated-ai-tools-quietly-outperforming-the-big-names-2026-12-13.html",
-   "ok": true,
-   "detail": "HTTP 200"
-  },
-  {
-   "name": "Sign-up helpers on the-best-fathom-ai-alternatives-in-2026-5-options-worth-trying.html",
    "ok": true,
    "detail": "HTTP 200"
   },
