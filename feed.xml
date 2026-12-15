@@ -5,7 +5,7 @@
     <link>https://myaitoolsfinder.com</link>
     <description>Honest AI tools reviews, comparisons and workflow guides for solopreneurs, freelancers and creators.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 14 Dec 2026 00:00:35 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 00:00:37 GMT</lastBuildDate>
     <atom:link href="https://myaitoolsfinder.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://myaitoolsfinder.com/og-image.png</url>
@@ -13,6 +13,14 @@
       <link>https://myaitoolsfinder.com</link>
     </image>
 
+  <item>
+    <title>AI Tools for Solopreneurs: The Exact Stack to Build, Phase by Phase</title>
+    <link>https://myaitoolsfinder.com/articles/ai-tools-for-solopreneurs-the-exact-stack-to-build-phase-by-phase.html</link>
+    <guid isPermaLink="true">https://myaitoolsfinder.com/articles/ai-tools-for-solopreneurs-the-exact-stack-to-build-phase-by-phase.html</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:37 GMT</pubDate>
+    <description>You're a one-person business, maybe a freelance brand designer, a newsletter operator, or a consultant selling a productized service.</description>
+    <enclosure url="https://images.unsplash.com/photo-1617048530929-0edab8608369?w=800&amp;q=85&amp;auto=format&amp;fit=crop" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>The Best Seamless.ai Alternatives in 2026: 5 Options Worth Trying</title>
     <link>https://myaitoolsfinder.com/articles/the-best-seamless-ai-alternatives-in-2026-5-options-worth-trying.html</link>
@@ -404,14 +412,6 @@
     <pubDate>Thu, 20 Aug 2026 00:00:28 GMT</pubDate>
     <description>You just wrapped a 45-minute strategy call with a high-value client.</description>
     <enclosure url="https://images.unsplash.com/photo-1556761175-b413da4baf72?w=800&amp;q=85&amp;auto=format&amp;fit=crop" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>The Virtual Assistant's AI Tools Roadmap for 2026: Start Here</title>
-    <link>https://myaitoolsfinder.com/articles/the-virtual-assistant-s-ai-tools-roadmap-for-2026-start-here.html</link>
-    <guid isPermaLink="true">https://myaitoolsfinder.com/articles/the-virtual-assistant-s-ai-tools-roadmap-for-2026-start-here.html</guid>
-    <pubDate>Wed, 19 Aug 2026 00:00:29 GMT</pubDate>
-    <description>A virtual assistant in early 2026 says yes to a new retainer client, then spends the next three days switching between twelve different AI tools, losing…</description>
-    <enclosure url="https://images.unsplash.com/photo-1763718432504-7716caff6e99?w=800&amp;q=85&amp;auto=format&amp;fit=crop" type="image/jpeg" length="0"/>
   </item>
   </channel>
 </rss>

@@ -1,23 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-08-09",
-      "slot": "morning",
-      "slug": "the-predis-ai-trick-that-saves-small-business-owners-hours-every",
-      "title": "The Predis.ai Trick That Saves Small Business Owners hours every week on captions and graphics, Starting Today",
-      "type": "problem_solution",
-      "source": "techcrunch",
-      "hero": "https://images.unsplash.com/photo-1758626101945-ed0068aad9f9?w=800&q=85&auto=format&fit=crop",
-      "topic": "predisai trick saves small",
-      "pair": "",
-      "tool": "Predis.ai",
-      "words": 2204,
-      "partners": [
-        "Predis.ai",
-        "Simplified"
-      ]
-    },
-    {
       "date": "2026-08-10",
       "slot": "morning",
       "slug": "guessing-at-keywords-instead-of-knowing-exactly-what-will",
@@ -1075,10 +1058,32 @@
       "tool": "Seamless.ai",
       "words": 1298,
       "partners": []
+    },
+    {
+      "date": "2026-12-15",
+      "slot": "morning",
+      "slug": "ai-tools-for-solopreneurs-the-exact-stack-to-build-phase-by-phase",
+      "title": "AI Tools for Solopreneurs: The Exact Stack to Build, Phase by Phase",
+      "type": "roadmap",
+      "source": "techcrunch",
+      "hero": "https://images.unsplash.com/photo-1617048530929-0edab8608369?w=800&q=85&auto=format&fit=crop",
+      "topic": "tools solopreneurs exact stack",
+      "pair": "",
+      "tool": "",
+      "words": 2218,
+      "partners": [
+        "Beehiiv",
+        "ElevenLabs",
+        "Fireflies.ai",
+        "Keyword Insights",
+        "Make.com",
+        "NeuronWriter",
+        "OpusClip",
+        "Predis.ai"
+      ]
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1780686616280-9c6ca8ce6f38?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1616414945119-48d63a7dfcd2?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1663813251302-e5d2c7199e86?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1769413085127-8381b222ae30?w=800&q=85&auto=format&fit=crop",
@@ -1277,6 +1282,7 @@
     "https://images.unsplash.com/photo-1535136104956-115a2cd67fc4?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1789724920007-1eed51c760e6?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1639754390580-2e7437267698?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1762340916350-ad5a3d620c16?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1762340916350-ad5a3d620c16?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1617048530929-0edab8608369?w=800&q=85&auto=format&fit=crop"
   ]
 }
