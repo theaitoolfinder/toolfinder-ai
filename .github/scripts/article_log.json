@@ -1,23 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-08-10",
-      "slot": "morning",
-      "slug": "guessing-at-keywords-instead-of-knowing-exactly-what-will",
-      "title": "Guessing at keywords instead of knowing exactly what will actually rank before you write a single word? NeuronWriter Is the Fastest Fix in 2026",
-      "type": "problem_solution",
-      "source": "hackernews",
-      "hero": "https://images.unsplash.com/photo-1555431189-0fabf2667795?w=800&q=85&auto=format&fit=crop",
-      "topic": "guessing keywords instead knowing",
-      "pair": "",
-      "tool": "NeuronWriter",
-      "words": 2385,
-      "partners": [
-        "Keyword Insights",
-        "NeuronWriter"
-      ]
-    },
-    {
       "date": "2026-08-11",
       "slot": "morning",
       "slug": "tired-of-letting-your-calendar-get-hijacked-by-back-to-back",
@@ -1081,10 +1064,31 @@
         "OpusClip",
         "Predis.ai"
       ]
+    },
+    {
+      "date": "2026-12-16",
+      "slot": "morning",
+      "slug": "from-zero-to-paid-newsletter-the-beehiiv-ai-playbook-working-in-2026-12-16",
+      "title": "From Zero to Paid Newsletter: The Beehiiv + AI Playbook Working in 2026",
+      "type": "playbook",
+      "source": "devto",
+      "hero": "https://images.unsplash.com/photo-1639916909400-40d53a2edd72?w=800&q=85&auto=format&fit=crop",
+      "topic": "zero paid newsletter beehiiv",
+      "pair": "",
+      "tool": "",
+      "words": 1979,
+      "partners": [
+        "Beehiiv",
+        "ElevenLabs",
+        "Fireflies.ai",
+        "Keyword Insights",
+        "Make.com",
+        "NeuronWriter",
+        "OpusClip"
+      ]
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1616414945119-48d63a7dfcd2?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1663813251302-e5d2c7199e86?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1769413085127-8381b222ae30?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1775440299329-8ccd74053052?w=800&q=85&auto=format&fit=crop",
@@ -1283,6 +1287,7 @@
     "https://images.unsplash.com/photo-1789724920007-1eed51c760e6?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1639754390580-2e7437267698?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1762340916350-ad5a3d620c16?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1617048530929-0edab8608369?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1617048530929-0edab8608369?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1639916909400-40d53a2edd72?w=800&q=85&auto=format&fit=crop"
   ]
 }
