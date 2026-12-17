@@ -1,6 +1,14 @@
 {
  "articles": [
   {
+   "href": "articles/how-freelance-designers-and-marketers-are-getting-back-hours.html",
+   "img": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=85&auto=format&fit=crop",
+   "cat": "Problem → Solution",
+   "title": "How Freelance Designers and Marketers Are Getting Back hours juggling four different apps With Simplified",
+   "excerpt": "If your week involves writing copy in one app, designing in another, resizing in a third, and scheduling in a fourth, you are paying a tax of several hours ever…",
+   "date": "Dec 17, 2026"
+  },
+  {
    "href": "articles/from-zero-to-paid-newsletter-the-beehiiv-ai-playbook-working-in-2026-12-16.html",
    "img": "https://images.unsplash.com/photo-1639916909400-40d53a2edd72?w=800&q=85&auto=format&fit=crop",
    "cat": "Insider Playbook",
@@ -87,14 +95,6 @@
    "title": "Tired of publishing content that never ranks because it's missing the exact structure and terms Google actually rewards? Here's the RankMath AI Fix Bloggers and Site Owners Are Using in 2026",
    "excerpt": "An agency charges $3,000 for this. With the right AI tools it costs $15 and 40 minutes. The \"this\" is a proper on-page SEO audit and content optimization pass: …",
    "date": "Dec 05, 2026"
-  },
-  {
-   "href": "articles/podcasters-and-youtubers-stop-losing-200-per-episode-elevenlabs.html",
-   "img": "https://images.unsplash.com/photo-1676380362680-85260af12dca?w=800&q=85&auto=format&fit=crop",
-   "cat": "Problem → Solution",
-   "title": "Podcasters and YouTubers: Stop Losing $200+ per episode — ElevenLabs Solves This in Minutes",
-   "excerpt": "A professional voiceover artist charges $200–$400 per episode. With ElevenLabs, you get broadcast-quality voice in any accent or tone for $1 per episode and 8 m…",
-   "date": "Nov 30, 2026"
   }
  ]
 }

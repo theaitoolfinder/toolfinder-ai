@@ -1,22 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-08-11",
-      "slot": "morning",
-      "slug": "tired-of-letting-your-calendar-get-hijacked-by-back-to-back",
-      "title": "Tired of letting your calendar get hijacked by back-to-back calls with zero time left for the work that actually pays? Here's the Reclaim AI Fix Solopreneurs and Freelancers Are Using in 2026",
-      "type": "problem_solution",
-      "source": "devto",
-      "hero": "https://images.unsplash.com/photo-1435527173128-983b87201f4d?w=800&q=85&auto=format&fit=crop",
-      "topic": "tired letting calendar hijacked",
-      "pair": "",
-      "tool": "Reclaim AI",
-      "words": 2429,
-      "partners": [
-        "Reclaim AI"
-      ]
-    },
-    {
       "date": "2026-08-12",
       "slot": "morning",
       "slug": "the-free-plan-stack-how-far-can-you-get-with-0-in-ai-tools-in",
@@ -1086,10 +1070,27 @@
         "NeuronWriter",
         "OpusClip"
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "slot": "morning",
+      "slug": "how-freelance-designers-and-marketers-are-getting-back-hours",
+      "title": "How Freelance Designers and Marketers Are Getting Back hours juggling four different apps With Simplified",
+      "type": "problem_solution",
+      "source": "venturebeat",
+      "hero": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=85&auto=format&fit=crop",
+      "topic": "freelance designers marketers getting",
+      "pair": "",
+      "tool": "Simplified",
+      "words": 1702,
+      "partners": [
+        "OpusClip",
+        "Predis.ai",
+        "Simplified"
+      ]
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1663813251302-e5d2c7199e86?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1769413085127-8381b222ae30?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1775440299329-8ccd74053052?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1756908992154-c8a89f5e517f?w=800&q=85&auto=format&fit=crop",
@@ -1288,6 +1289,7 @@
     "https://images.unsplash.com/photo-1639754390580-2e7437267698?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1762340916350-ad5a3d620c16?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1617048530929-0edab8608369?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1639916909400-40d53a2edd72?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1639916909400-40d53a2edd72?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=85&auto=format&fit=crop"
   ]
 }
