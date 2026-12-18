@@ -1,28 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-08-12",
-      "slot": "morning",
-      "slug": "the-free-plan-stack-how-far-can-you-get-with-0-in-ai-tools-in",
-      "title": "The Free-Plan Stack: How Far Can You Get With $0 in AI Tools in 2026?",
-      "type": "playbook",
-      "source": "venturebeat",
-      "hero": "https://images.unsplash.com/photo-1516409590654-e8d51fc2d25c?w=800&q=85&auto=format&fit=crop",
-      "topic": "freeplan stack tools 2026",
-      "pair": "",
-      "tool": "",
-      "words": 2269,
-      "partners": [
-        "Beehiiv",
-        "ElevenLabs",
-        "Fireflies.ai",
-        "Make.com",
-        "NeuronWriter",
-        "OpusClip",
-        "Predis.ai"
-      ]
-    },
-    {
       "date": "2026-08-13",
       "slot": "morning",
       "slug": "ai-tools-for-marketing-managers-the-exact-stack-to-build-phase",
@@ -1088,10 +1066,28 @@
         "Predis.ai",
         "Simplified"
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "slot": "exclusive",
+      "slug": "tired-of-manually-copying-the-same-data-between-five-different-2026-12-18",
+      "title": "Tired of manually copying the same data between five different apps every single day? Here's the Make.com Fix Agencies and Ops Teams Are Using in 2026",
+      "type": "problem_solution",
+      "source": "techcrunch",
+      "hero": "https://images.unsplash.com/photo-1645776104983-0611bc32aeaa?w=800&q=85&auto=format&fit=crop",
+      "topic": "tired manually copying same",
+      "pair": "",
+      "tool": "Make.com",
+      "words": 2042,
+      "partners": [
+        "Beehiiv",
+        "Fireflies.ai",
+        "Make.com",
+        "Simplified"
+      ]
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1769413085127-8381b222ae30?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1775440299329-8ccd74053052?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1756908992154-c8a89f5e517f?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1709281847802-9aef10b6d4bf?w=800&q=85&auto=format&fit=crop",
@@ -1290,6 +1286,7 @@
     "https://images.unsplash.com/photo-1762340916350-ad5a3d620c16?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1617048530929-0edab8608369?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1639916909400-40d53a2edd72?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1645776104983-0611bc32aeaa?w=800&q=85&auto=format&fit=crop"
   ]
 }
