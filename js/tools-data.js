@@ -783,5 +783,6 @@ window.MYAI_AFF_MAP = {
   "mcp app store": "https://mcpappstore.com",
   "typefully": "https://typefully.com",
   "supademo": "https://supademo.com",
-  "cline": "https://cline.bot"
+  "cline": "https://cline.bot",
+  "dify": "https://dify.ai"
 };
