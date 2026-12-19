@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T08:47:59.864690+00:00",
+ "generated_at": "2026-12-19T08:36:19.355968+00:00",
  "ok": true,
  "failed": 0,
  "checks": [
@@ -39,17 +39,17 @@
    "detail": "3 articles"
   },
   {
+   "name": "Sign-up helpers on the-best-traceforce-alternatives-in-2026-5-options-worth-trying.html",
+   "ok": true,
+   "detail": "HTTP 200"
+  },
+  {
    "name": "Sign-up helpers on how-freelance-designers-and-marketers-are-getting-back-hours.html",
    "ok": true,
    "detail": "HTTP 200"
   },
   {
    "name": "Sign-up helpers on from-zero-to-paid-newsletter-the-beehiiv-ai-playbook-working-in-2026-12-16.html",
-   "ok": true,
-   "detail": "HTTP 200"
-  },
-  {
-   "name": "Sign-up helpers on ai-tools-for-solopreneurs-the-exact-stack-to-build-phase-by-phase.html",
    "ok": true,
    "detail": "HTTP 200"
   },
