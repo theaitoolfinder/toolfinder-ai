@@ -227,7 +227,7 @@
  "invideo-ai": {
   "url": "https://invideo.ai",
   "banner": "https://pro-static-assets.invideo.io/images/large/Pasted_16_10_2026_at_19_54_50_8d5fd22857.png",
-  "checked_at": "2026-12-19T06:40:11.800216+00:00"
+  "checked_at": "2026-12-19T11:17:09.119586+00:00"
  },
  "pictory": {
   "url": "https://pictory.ai",
@@ -2818,5 +2818,10 @@
   "url": "https://cline.bot",
   "banner": "https://cline.bot/cline_og_img.png",
   "checked_at": "2026-12-12T21:21:37.430169+00:00"
+ },
+ "dify": {
+  "url": "https://dify.ai",
+  "banner": "https://dify.ai/assets/og/default.png",
+  "checked_at": "2026-12-19T11:17:09.119586+00:00"
  }
 }
