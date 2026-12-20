@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T07:49:45.742918+00:00",
+ "generated_at": "2026-12-20T07:59:37.596698+00:00",
  "repo": "theaitoolfinder/toolfinder-ai",
  "popularity": {
   "ok": true,
@@ -7,9 +7,9 @@
   "forks": 0,
   "watchers": 0,
   "open_issues": 0,
-  "size_kb": 31919,
+  "size_kb": 32164,
   "created": "2026-05-10T12:20:23Z",
-  "pushed": "2026-12-19T06:40:14Z",
+  "pushed": "2026-12-20T06:48:38Z",
   "private": false,
   "traffic_available": false
  },
@@ -17,10 +17,6 @@
   "ok": true,
   "total_30d": 100,
   "per_day": [
-   {
-    "d": "2026-12-06",
-    "n": 9
-   },
    {
     "d": "2026-12-07",
     "n": 4
@@ -71,6 +67,10 @@
    },
    {
     "d": "2026-12-19",
+    "n": 6
+   },
+   {
+    "d": "2026-12-20",
     "n": 2
    }
   ],
@@ -117,7 +117,7 @@
    {
     "name": "Announce New Pages (IndexNow)",
     "last": "success",
-    "last_at": "2026-12-19T06:38:59Z",
+    "last_at": "2026-12-20T06:47:22Z",
     "runs_7d": 3,
     "fail_7d": 0,
     "no_start": false
@@ -125,7 +125,7 @@
    {
     "name": "Article Generator",
     "last": "success",
-    "last_at": "2026-12-19T07:00:19Z",
+    "last_at": "2026-12-20T07:00:19Z",
     "runs_7d": 71,
     "fail_7d": 0,
     "no_start": false
@@ -133,7 +133,7 @@
    {
     "name": "Generate Tool Pages",
     "last": "success",
-    "last_at": "2026-12-19T06:39:59Z",
+    "last_at": "2026-12-20T06:48:20Z",
     "runs_7d": 4,
     "fail_7d": 0,
     "no_start": false
@@ -141,7 +141,7 @@
    {
     "name": "Sign-up Funnel Check",
     "last": "success",
-    "last_at": "2026-12-18T08:47:46Z",
+    "last_at": "2026-12-19T08:36:07Z",
     "runs_7d": 2,
     "fail_7d": 0,
     "no_start": false
@@ -149,7 +149,7 @@
    {
     "name": "Sync Audience Analytics",
     "last": "success",
-    "last_at": "2026-12-18T08:07:30Z",
+    "last_at": "2026-12-19T07:49:28Z",
     "runs_7d": 2,
     "fail_7d": 0,
     "no_start": false
@@ -157,7 +157,7 @@
    {
     "name": "Tool Discovery",
     "last": "success",
-    "last_at": "2026-12-16T16:37:07Z",
+    "last_at": "2026-12-19T11:16:06Z",
     "runs_7d": 1,
     "fail_7d": 0,
     "no_start": false
@@ -165,7 +165,7 @@
    {
     "name": "Update RSS Feed",
     "last": "success",
-    "last_at": "2026-12-19T03:43:00Z",
+    "last_at": "2026-12-20T03:29:10Z",
     "runs_7d": 3,
     "fail_7d": 0,
     "no_start": false
@@ -173,18 +173,13 @@
    {
     "name": "pages build and deployment",
     "last": "success",
-    "last_at": "2026-12-19T06:40:15Z",
+    "last_at": "2026-12-20T06:48:39Z",
     "runs_7d": 12,
     "fail_7d": 0,
     "no_start": false
    }
   ],
   "daily": [
-   {
-    "d": "2026-12-06",
-    "ok": 0,
-    "fail": 0
-   },
    {
     "d": "2026-12-07",
     "ok": 0,
@@ -232,12 +227,12 @@
    },
    {
     "d": "2026-12-16",
-    "ok": 13,
+    "ok": 0,
     "fail": 0
    },
    {
     "d": "2026-12-17",
-    "ok": 35,
+    "ok": 10,
     "fail": 0
    },
    {
@@ -247,13 +242,18 @@
    },
    {
     "d": "2026-12-19",
+    "ok": 38,
+    "fail": 0
+   },
+   {
+    "d": "2026-12-20",
     "ok": 14,
     "fail": 0
    }
   ]
  },
  "scan": {
-  "pages": 1007,
+  "pages": 1009,
   "secrets": [],
   "obfuscated": [],
   "conflicts": [],
@@ -265,42 +265,42 @@
    "name": "Home page",
    "url": "https://myaitoolsfinder.com/",
    "code": 200,
-   "ms": 113,
+   "ms": 103,
    "ok": true
   },
   {
    "name": "Articles",
    "url": "https://myaitoolsfinder.com/articles.html",
    "code": 200,
-   "ms": 124,
+   "ms": 73,
    "ok": true
   },
   {
    "name": "Prompts",
    "url": "https://myaitoolsfinder.com/prompts.html",
    "code": 200,
-   "ms": 105,
+   "ms": 99,
    "ok": true
   },
   {
    "name": "Sitemap",
    "url": "https://myaitoolsfinder.com/sitemap.xml",
    "code": 200,
-   "ms": 96,
+   "ms": 104,
    "ok": true
   },
   {
    "name": "Admin page",
    "url": "https://myaitoolsfinder.com/admin.html",
    "code": 200,
-   "ms": 125,
+   "ms": 78,
    "ok": true
   },
   {
    "name": "Private subscriber service",
    "url": "https://admin-auth.info-myaitoolbox.workers.dev/",
    "code": 200,
-   "ms": 121,
+   "ms": 92,
    "ok": true
   }
  ],
