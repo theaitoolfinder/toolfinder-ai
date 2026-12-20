@@ -1,22 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-08-14",
-      "slot": "exclusive",
-      "slug": "tired-of-not-being-able-to-use-the-music-you-want-in-your-videos",
-      "title": "Tired of not being able to use the music you want in your videos without risking a copyright strike? Here's the Soundraw Fix Video Creators and Musicians Are Using in 2026",
-      "type": "problem_solution",
-      "source": "devto",
-      "hero": "https://images.unsplash.com/photo-1713947503867-3b27964f042b?w=800&q=85&auto=format&fit=crop",
-      "topic": "tired being able music",
-      "pair": "",
-      "tool": "Soundraw",
-      "words": 2284,
-      "partners": [
-        "Soundraw"
-      ]
-    },
-    {
       "date": "2026-08-15",
       "slot": "morning",
       "slug": "still-spending-days-digging-through-academic-papers-just-to-find",
@@ -1077,10 +1061,32 @@
       "tool": "Traceforce",
       "words": 1441,
       "partners": []
+    },
+    {
+      "date": "2026-12-20",
+      "slot": "morning",
+      "slug": "the-40-month-ai-stack-that-replaces-a-3-000-marketing-agency-2026-12-20",
+      "title": "The $40/Month AI Stack That Replaces a $3,000 Marketing Agency",
+      "type": "playbook",
+      "source": "devto",
+      "hero": "https://images.unsplash.com/photo-1796029651404-dd496c663503?w=800&q=85&auto=format&fit=crop",
+      "topic": "40month stack replaces 3000",
+      "pair": "",
+      "tool": "",
+      "words": 2374,
+      "partners": [
+        "Beehiiv",
+        "ElevenLabs",
+        "Fireflies.ai",
+        "Keyword Insights",
+        "Make.com",
+        "NeuronWriter",
+        "OpusClip",
+        "Predis.ai"
+      ]
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1756908992154-c8a89f5e517f?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1709281847802-9aef10b6d4bf?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1594193880547-65f4ba1b00fa?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1697577418970-95d99b5a55cf?w=800&q=85&auto=format&fit=crop",
@@ -1279,6 +1285,7 @@
     "https://images.unsplash.com/photo-1639916909400-40d53a2edd72?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1645776104983-0611bc32aeaa?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1787039491699-e16e5ef6ab1e?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1787039491699-e16e5ef6ab1e?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1796029651404-dd496c663503?w=800&q=85&auto=format&fit=crop"
   ]
 }
