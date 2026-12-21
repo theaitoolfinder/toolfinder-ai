@@ -1,22 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-08-15",
-      "slot": "morning",
-      "slug": "still-spending-days-digging-through-academic-papers-just-to-find",
-      "title": "Still spending days digging through academic papers just to find the handful that actually matter? SciSpace Just Solved Your Biggest Time-Waster",
-      "type": "problem_solution",
-      "source": "hackernews",
-      "hero": "https://images.unsplash.com/photo-1630244028360-cb5246b2c31c?w=800&q=85&auto=format&fit=crop",
-      "topic": "still spending days digging",
-      "pair": "",
-      "tool": "SciSpace",
-      "words": 2407,
-      "partners": [
-        "SciSpace"
-      ]
-    },
-    {
       "date": "2026-08-16",
       "slot": "morning",
       "slug": "wanting-to-start-a-newsletter-but-losing-momentum-fighting",
@@ -1084,10 +1068,23 @@
         "OpusClip",
         "Predis.ai"
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "slot": "morning",
+      "slug": "best-ai-tools-for-founders-in-2026-7-picks-worth-your-time",
+      "title": "Best AI Tools for Founders in 2026: 7 Picks Worth Your Time",
+      "type": "search",
+      "source": "techcrunch",
+      "hero": "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=800&q=85&auto=format&fit=crop",
+      "topic": "tools founders 2026 picks",
+      "pair": "",
+      "tool": "",
+      "words": 1483,
+      "partners": []
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1709281847802-9aef10b6d4bf?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1594193880547-65f4ba1b00fa?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1697577418970-95d99b5a55cf?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1502209524164-acea936639a2?w=800&q=85&auto=format&fit=crop",
@@ -1286,6 +1283,7 @@
     "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1645776104983-0611bc32aeaa?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1787039491699-e16e5ef6ab1e?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1796029651404-dd496c663503?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1796029651404-dd496c663503?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=800&q=85&auto=format&fit=crop"
   ]
 }
