@@ -1,22 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-08-16",
-      "slot": "morning",
-      "slug": "wanting-to-start-a-newsletter-but-losing-momentum-fighting",
-      "title": "Wanting to start a newsletter but losing momentum fighting clunky software just to send one email? Beehiiv Is the Fastest Fix in 2026",
-      "type": "problem_solution",
-      "source": "techcrunch",
-      "hero": "https://images.unsplash.com/photo-1626245550585-0b8d640da77f?w=800&q=85&auto=format&fit=crop",
-      "topic": "wanting start newsletter losing",
-      "pair": "",
-      "tool": "Beehiiv",
-      "words": 1924,
-      "partners": [
-        "Beehiiv"
-      ]
-    },
-    {
       "date": "2026-08-17",
       "slot": "morning",
       "slug": "the-keyword-insights-trick-that-saves-seo-teams-and-bloggers-2026-08-17",
@@ -1082,10 +1066,26 @@
       "tool": "",
       "words": 1483,
       "partners": []
+    },
+    {
+      "date": "2026-12-22",
+      "slot": "morning",
+      "slug": "tired-of-knowing-you-need-to-post-on-social-media-daily-but-not",
+      "title": "Tired of knowing you need to post on social media daily but not having hours to spend writing captions and designing graphics? Here's the Predis.ai Fix Small Business Owners Are Using in 2026",
+      "type": "problem_solution",
+      "source": "venturebeat",
+      "hero": "https://images.unsplash.com/photo-1758520144795-299f212ccba0?w=800&q=85&auto=format&fit=crop",
+      "topic": "tired knowing need post",
+      "pair": "",
+      "tool": "Predis.ai",
+      "words": 1789,
+      "partners": [
+        "OpusClip",
+        "Predis.ai"
+      ]
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1594193880547-65f4ba1b00fa?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1697577418970-95d99b5a55cf?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1502209524164-acea936639a2?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1631700023489-2ab7f47f1e75?w=800&q=85&auto=format&fit=crop",
@@ -1284,6 +1284,7 @@
     "https://images.unsplash.com/photo-1645776104983-0611bc32aeaa?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1787039491699-e16e5ef6ab1e?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1796029651404-dd496c663503?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1758520144795-299f212ccba0?w=800&q=85&auto=format&fit=crop"
   ]
 }

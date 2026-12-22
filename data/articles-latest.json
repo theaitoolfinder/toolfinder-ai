@@ -1,6 +1,14 @@
 {
  "articles": [
   {
+   "href": "articles/tired-of-knowing-you-need-to-post-on-social-media-daily-but-not.html",
+   "img": "https://images.unsplash.com/photo-1758520144795-299f212ccba0?w=800&q=85&auto=format&fit=crop",
+   "cat": "Problem → Solution",
+   "title": "Tired of knowing you need to post on social media daily but not having hours to spend writing captions and designing graphics? Here's the Predis.ai Fix Small Business Owners Are Using in 2026",
+   "excerpt": "Dana runs a three-chair hair studio, and every Sunday night she sat on her couch with a half-finished caption, three blurry photos, and a promise to herself tha…",
+   "date": "Dec 22, 2026"
+  },
+  {
    "href": "articles/best-ai-tools-for-founders-in-2026-7-picks-worth-your-time.html",
    "img": "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=800&q=85&auto=format&fit=crop",
    "cat": "Buyer's Guide",
@@ -87,14 +95,6 @@
    "title": "Is Monday.com AI Worth It in 2026? Who Should Use It and Who Should Skip It",
    "excerpt": "Most people believe an AI work platform pays for itself the moment you switch it on. They're wrong, and it's costing them. Monday.com AI is worth it for teams t…",
    "date": "Dec 09, 2026"
-  },
-  {
-   "href": "articles/how-students-and-researchers-are-getting-back-weeks-on-every.html",
-   "img": "https://images.unsplash.com/photo-1631128869897-68e78bf4fb7e?w=800&q=85&auto=format&fit=crop",
-   "cat": "Problem → Solution",
-   "title": "How Students and Researchers Are Getting Back weeks on every literature review With SciSpace",
-   "excerpt": "Six months ago, a literature review for a thesis chapter took one grad student I know about three weeks: 14 browser tabs per day, a spreadsheet of 200 half-read…",
-   "date": "Dec 08, 2026"
   }
  ]
 }
