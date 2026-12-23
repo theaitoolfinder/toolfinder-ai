@@ -784,5 +784,10 @@ window.MYAI_AFF_MAP = {
   "typefully": "https://typefully.com",
   "supademo": "https://supademo.com",
   "cline": "https://cline.bot",
-  "dify": "https://dify.ai"
+  "dify": "https://dify.ai",
+  "amp": "https://ampcode.com",
+  "browser use": "https://browser-use.com",
+  "attio": "https://attio.com",
+  "brisk teaching": "https://www.briskteaching.com",
+  "castmagic": "https://www.castmagic.io"
 };
