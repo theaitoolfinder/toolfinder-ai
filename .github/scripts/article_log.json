@@ -1,23 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-08-17",
-      "slot": "morning",
-      "slug": "the-keyword-insights-trick-that-saves-seo-teams-and-bloggers-2026-08-17",
-      "title": "The Keyword Insights Trick That Saves SEO Teams and Bloggers months writing content that never ranks, Starting Today",
-      "type": "problem_solution",
-      "source": "venturebeat",
-      "hero": "https://images.unsplash.com/photo-1527600478564-488952effedb?w=800&q=85&auto=format&fit=crop",
-      "topic": "keyword insights trick saves",
-      "pair": "",
-      "tool": "Keyword Insights",
-      "words": 2700,
-      "partners": [
-        "Keyword Insights",
-        "NeuronWriter"
-      ]
-    },
-    {
       "date": "2026-08-18",
       "slot": "morning",
       "slug": "the-ai-stack-behind-a-6-figure-solopreneur-every-tool-every-cost",
@@ -1083,10 +1066,30 @@
         "OpusClip",
         "Predis.ai"
       ]
+    },
+    {
+      "date": "2026-12-23",
+      "slot": "morning",
+      "slug": "the-taskade-ai-setup-that-replaced-my-project-manager-notes-app",
+      "title": "The Taskade AI Setup That Replaced My Project Manager, Notes App, and To-Do List",
+      "type": "playbook",
+      "source": "venturebeat",
+      "hero": "https://images.unsplash.com/photo-1630201129622-a8e8ef3f7245?w=800&q=85&auto=format&fit=crop",
+      "topic": "taskade setup replaced project",
+      "pair": "",
+      "tool": "",
+      "words": 1911,
+      "partners": [
+        "Beehiiv",
+        "Fireflies.ai",
+        "Make.com",
+        "OpusClip",
+        "Reclaim AI",
+        "Taskade AI"
+      ]
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1697577418970-95d99b5a55cf?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1502209524164-acea936639a2?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1631700023489-2ab7f47f1e75?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1601850494422-3cf14624b0b3?w=800&q=85&auto=format&fit=crop",
@@ -1285,6 +1288,7 @@
     "https://images.unsplash.com/photo-1787039491699-e16e5ef6ab1e?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1796029651404-dd496c663503?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1758520144795-299f212ccba0?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1758520144795-299f212ccba0?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1630201129622-a8e8ef3f7245?w=800&q=85&auto=format&fit=crop"
   ]
 }

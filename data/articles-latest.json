@@ -1,6 +1,14 @@
 {
  "articles": [
   {
+   "href": "articles/the-taskade-ai-setup-that-replaced-my-project-manager-notes-app.html",
+   "img": "https://images.unsplash.com/photo-1630201129622-a8e8ef3f7245?w=800&q=85&auto=format&fit=crop",
+   "cat": "Insider Playbook",
+   "title": "The Taskade AI Setup That Replaced My Project Manager, Notes App, and To-Do List",
+   "excerpt": "Six months ago, running my week took four hours of admin every Monday: reopening a bloated project management app, hunting through three different notes apps fo…",
+   "date": "Dec 23, 2026"
+  },
+  {
    "href": "articles/tired-of-knowing-you-need-to-post-on-social-media-daily-but-not.html",
    "img": "https://images.unsplash.com/photo-1758520144795-299f212ccba0?w=800&q=85&auto=format&fit=crop",
    "cat": "Problem → Solution",
@@ -87,14 +95,6 @@
    "title": "7 Hidden Features in Popular AI Tools That Power Users Won't Shut Up About (2026)",
    "excerpt": "Before: a freelance newsletter writer spent roughly 11 hours every week transcribing calls, rewriting the same ideas for different channels, and manually copy-p…",
    "date": "Dec 10, 2026"
-  },
-  {
-   "href": "articles/is-monday-com-ai-worth-it-in-2026-who-should-use-it-and-who.html",
-   "img": "https://images.unsplash.com/photo-1691097097192-03866b391c97?w=800&q=85&auto=format&fit=crop",
-   "cat": "Buyer's Guide",
-   "title": "Is Monday.com AI Worth It in 2026? Who Should Use It and Who Should Skip It",
-   "excerpt": "Most people believe an AI work platform pays for itself the moment you switch it on. They're wrong, and it's costing them. Monday.com AI is worth it for teams t…",
-   "date": "Dec 09, 2026"
   }
  ]
 }
