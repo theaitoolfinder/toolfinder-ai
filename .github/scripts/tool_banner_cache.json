@@ -227,7 +227,7 @@
  "invideo-ai": {
   "url": "https://invideo.ai",
   "banner": "https://pro-static-assets.invideo.io/images/large/Pasted_16_10_2026_at_19_54_50_8d5fd22857.png",
-  "checked_at": "2026-12-23T07:33:53.110885+00:00"
+  "checked_at": "2026-12-23T12:59:46.981119+00:00"
  },
  "pictory": {
   "url": "https://pictory.ai",
@@ -2823,5 +2823,30 @@
   "url": "https://dify.ai",
   "banner": "https://dify.ai/assets/og/default.png",
   "checked_at": "2026-12-19T11:17:09.119586+00:00"
+ },
+ "amp": {
+  "url": "https://ampcode.com",
+  "banner": "https://ampcode.com/og-home-luminous-orb.jpg",
+  "checked_at": "2026-12-23T12:59:46.981119+00:00"
+ },
+ "browser-use": {
+  "url": "https://browser-use.com",
+  "banner": "https://browser-use.com/og/card?title=Stealth+browser+infrastructure+for+AI+agents.&amp;quiet=97.6%25+through+bot+walls+on+Stealth+Bench+V2+%28Dec+8%2C+2026%29.&amp;p=browsers%2Cagents%2Charness&amp;v=s3",
+  "checked_at": "2026-12-23T12:59:46.981119+00:00"
+ },
+ "attio": {
+  "url": "https://attio.com",
+  "banner": "https://a.storyblok.com/f/234930/2b22c9dfb2/attio-og-default.png",
+  "checked_at": "2026-12-23T12:59:46.981119+00:00"
+ },
+ "brisk-teaching": {
+  "url": "https://www.briskteaching.com",
+  "banner": "https://www.briskteaching.com/migrated-assets/8c8263bdeb7ae69a5a5a6cd22e62e63d0861d85cdc9cbbb8f8373d28bc70da5d.png",
+  "checked_at": "2026-12-23T12:59:46.981119+00:00"
+ },
+ "castmagic": {
+  "url": "https://www.castmagic.io",
+  "banner": "https://www.castmagic.io/meta/og-default.png",
+  "checked_at": "2026-12-23T12:59:46.981119+00:00"
  }
 }
