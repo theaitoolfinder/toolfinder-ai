@@ -1,29 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-08-18",
-      "slot": "morning",
-      "slug": "the-ai-stack-behind-a-6-figure-solopreneur-every-tool-every-cost",
-      "title": "The AI Stack Behind a 6-Figure Solopreneur: Every Tool, Every Cost",
-      "type": "playbook",
-      "source": "techcrunch",
-      "hero": "https://images.unsplash.com/photo-1669023414162-8b0573b9c6b2?w=800&q=85&auto=format&fit=crop",
-      "topic": "stack behind 6figure solopreneur",
-      "pair": "",
-      "tool": "",
-      "words": 2386,
-      "partners": [
-        "Beehiiv",
-        "ElevenLabs",
-        "Fireflies.ai",
-        "Keyword Insights",
-        "Make.com",
-        "NeuronWriter",
-        "OpusClip",
-        "Predis.ai"
-      ]
-    },
-    {
       "date": "2026-08-19",
       "slot": "morning",
       "slug": "the-virtual-assistant-s-ai-tools-roadmap-for-2026-start-here",
@@ -1087,10 +1064,23 @@
         "Reclaim AI",
         "Taskade AI"
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "slot": "morning",
+      "slug": "best-ai-tools-for-students-in-2026-7-picks-worth-your-time",
+      "title": "Best AI Tools for Students in 2026: 7 Picks Worth Your Time",
+      "type": "search",
+      "source": "hackernews",
+      "hero": "https://images.unsplash.com/photo-1540103711724-ebf833bde8d1?w=800&q=85&auto=format&fit=crop",
+      "topic": "tools students 2026 picks",
+      "pair": "",
+      "tool": "",
+      "words": 1531,
+      "partners": []
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1502209524164-acea936639a2?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1631700023489-2ab7f47f1e75?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1601850494422-3cf14624b0b3?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1512758017271-d7b84c2113f1?w=800&q=85&auto=format&fit=crop",
@@ -1289,6 +1279,7 @@
     "https://images.unsplash.com/photo-1796029651404-dd496c663503?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1758520144795-299f212ccba0?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1630201129622-a8e8ef3f7245?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1630201129622-a8e8ef3f7245?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1540103711724-ebf833bde8d1?w=800&q=85&auto=format&fit=crop"
   ]
 }
