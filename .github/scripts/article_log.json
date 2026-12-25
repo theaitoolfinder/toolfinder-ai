@@ -1,27 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-08-19",
-      "slot": "morning",
-      "slug": "the-virtual-assistant-s-ai-tools-roadmap-for-2026-start-here",
-      "title": "The Virtual Assistant's AI Tools Roadmap for 2026: Start Here",
-      "type": "roadmap",
-      "source": "devto",
-      "hero": "https://images.unsplash.com/photo-1763718432504-7716caff6e99?w=800&q=85&auto=format&fit=crop",
-      "topic": "virtual assistants tools roadmap",
-      "pair": "",
-      "tool": "",
-      "words": 2333,
-      "partners": [
-        "Beehiiv",
-        "Fireflies.ai",
-        "Make.com",
-        "OpusClip",
-        "Predis.ai",
-        "Reclaim AI"
-      ]
-    },
-    {
       "date": "2026-08-20",
       "slot": "morning",
       "slug": "how-consultants-and-founders-are-getting-back-hours-of-note",
@@ -1078,10 +1057,31 @@
       "tool": "",
       "words": 1531,
       "partners": []
+    },
+    {
+      "date": "2026-12-25",
+      "slot": "exclusive",
+      "slug": "the-online-coach-or-course-creator-ai-roadmap-which-tools-to-add",
+      "title": "The Online Coach or Course Creator AI Roadmap: Which Tools to Add First (and Why)",
+      "type": "roadmap",
+      "source": "devto",
+      "hero": "https://images.unsplash.com/photo-1758875568932-0eefd3e60090?w=800&q=85&auto=format&fit=crop",
+      "topic": "online coach course creator",
+      "pair": "",
+      "tool": "",
+      "words": 2253,
+      "partners": [
+        "Beehiiv",
+        "ElevenLabs",
+        "Fireflies.ai",
+        "Keyword Insights",
+        "Make.com",
+        "NeuronWriter",
+        "OpusClip"
+      ]
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1631700023489-2ab7f47f1e75?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1601850494422-3cf14624b0b3?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1512758017271-d7b84c2113f1?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1764601841403-5c43713923c7?w=800&q=85&auto=format&fit=crop",
@@ -1280,6 +1280,7 @@
     "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1758520144795-299f212ccba0?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1630201129622-a8e8ef3f7245?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1540103711724-ebf833bde8d1?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1540103711724-ebf833bde8d1?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1758875568932-0eefd3e60090?w=800&q=85&auto=format&fit=crop"
   ]
 }
