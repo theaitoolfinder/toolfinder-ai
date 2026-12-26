@@ -227,7 +227,7 @@
  "invideo-ai": {
   "url": "https://invideo.ai",
   "banner": "https://pro-static-assets.invideo.io/images/large/Pasted_16_10_2026_at_19_54_50_8d5fd22857.png",
-  "checked_at": "2026-12-26T07:33:28.512027+00:00"
+  "checked_at": "2026-12-26T12:11:45.659863+00:00"
  },
  "pictory": {
   "url": "https://pictory.ai",
@@ -2848,5 +2848,15 @@
   "url": "https://www.castmagic.io",
   "banner": "https://www.castmagic.io/meta/og-default.png",
   "checked_at": "2026-12-23T12:59:46.981119+00:00"
+ },
+ "kilo-code": {
+  "url": "https://kilocode.ai",
+  "banner": "https://kilo.ai/kilocode-social.png",
+  "checked_at": "2026-12-26T12:11:45.659863+00:00"
+ },
+ "superwhisper": {
+  "url": "https://superwhisper.com",
+  "banner": "https://superwhisper.com/api/og?v=2",
+  "checked_at": "2026-12-26T12:11:45.659863+00:00"
  }
 }
