@@ -789,5 +789,7 @@ window.MYAI_AFF_MAP = {
   "browser use": "https://browser-use.com",
   "attio": "https://attio.com",
   "brisk teaching": "https://www.briskteaching.com",
-  "castmagic": "https://www.castmagic.io"
+  "castmagic": "https://www.castmagic.io",
+  "kilo code": "https://kilocode.ai",
+  "superwhisper": "https://superwhisper.com"
 };
