@@ -5,7 +5,7 @@
     <link>https://myaitoolsfinder.com</link>
     <description>Honest AI tools reviews, comparisons and workflow guides for solopreneurs, freelancers and creators.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 00:00:46 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 00:00:41 GMT</lastBuildDate>
     <atom:link href="https://myaitoolsfinder.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://myaitoolsfinder.com/og-image.png</url>
@@ -13,6 +13,14 @@
       <link>https://myaitoolsfinder.com</link>
     </image>
 
+  <item>
+    <title>The AI Stack Behind a 6-Figure Solopreneur: Every Tool, Every Cost</title>
+    <link>https://myaitoolsfinder.com/articles/the-ai-stack-behind-a-6-figure-solopreneur-every-tool-every-cost-2026-12-27.html</link>
+    <guid isPermaLink="true">https://myaitoolsfinder.com/articles/the-ai-stack-behind-a-6-figure-solopreneur-every-tool-every-cost-2026-12-27.html</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:41 GMT</pubDate>
+    <description>Six months ago, Dana Reyes spent roughly 22 hours a week on work that wasn't client work: writing her newsletter, repurposing it into social posts, cutt…</description>
+    <enclosure url="https://images.unsplash.com/photo-1659993295327-5c6d7545e909?w=800&amp;q=85&amp;auto=format&amp;fit=crop" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>The Best Fetcher AI Alternatives in 2026: 5 Options Worth Trying</title>
     <link>https://myaitoolsfinder.com/articles/the-best-fetcher-ai-alternatives-in-2026-5-options-worth-trying.html</link>
@@ -404,14 +412,6 @@
     <pubDate>Thu, 08 Oct 2026 00:00:36 GMT</pubDate>
     <description>You opened your to-do list app this morning to check what's due today.</description>
     <enclosure url="https://images.unsplash.com/photo-1521866337281-e7207a7159c9?w=800&amp;q=85&amp;auto=format&amp;fit=crop" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>The Musician or Audio Producer's AI Tools Roadmap for 2026: Start Here</title>
-    <link>https://myaitoolsfinder.com/articles/the-musician-or-audio-producer-s-ai-tools-roadmap-for-2026-start.html</link>
-    <guid isPermaLink="true">https://myaitoolsfinder.com/articles/the-musician-or-audio-producer-s-ai-tools-roadmap-for-2026-start.html</guid>
-    <pubDate>Wed, 07 Oct 2026 08:00:36 GMT</pubDate>
-    <description>Musicians and audio producers waste an average of 14 hours per week on tasks that have nothing to do with making music: transcribing session notes, clea…</description>
-    <enclosure url="https://images.unsplash.com/photo-1598653222000-6b7b7a552625?w=800&amp;q=85&amp;auto=format&amp;fit=crop" type="image/jpeg" length="0"/>
   </item>
   </channel>
 </rss>

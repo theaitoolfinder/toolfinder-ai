@@ -1,6 +1,14 @@
 {
  "articles": [
   {
+   "href": "articles/the-ai-stack-behind-a-6-figure-solopreneur-every-tool-every-cost-2026-12-27.html",
+   "img": "https://images.unsplash.com/photo-1659993295327-5c6d7545e909?w=800&q=85&auto=format&fit=crop",
+   "cat": "Insider Playbook",
+   "title": "The AI Stack Behind a 6-Figure Solopreneur: Every Tool, Every Cost",
+   "excerpt": "Six months ago, Dana Reyes spent roughly 22 hours a week on work that wasn't client work: writing her newsletter, repurposing it into social posts, cutting vide…",
+   "date": "Dec 27, 2026"
+  },
+  {
    "href": "articles/the-best-fetcher-ai-alternatives-in-2026-5-options-worth-trying.html",
    "img": "https://images.unsplash.com/photo-1695720247431-2790feab65c0?w=800&q=85&auto=format&fit=crop",
    "cat": "Buyer's Guide",
@@ -87,14 +95,6 @@
    "title": "The Best Seamless.ai Alternatives in 2026: 5 Options Worth Trying",
    "excerpt": "A freelance recruiter I'll call Dana burned through her Seamless.ai credits on a Tuesday morning and still had half a prospect list with blank phone fields. Her…",
    "date": "Dec 14, 2026"
-  },
-  {
-   "href": "articles/the-underrated-ai-tools-quietly-outperforming-the-big-names-2026-12-13.html",
-   "img": "https://images.unsplash.com/photo-1639754390580-2e7437267698?w=800&q=85&auto=format&fit=crop",
-   "cat": "Insider Playbook",
-   "title": "The Underrated AI Tools Quietly Outperforming the Big Names",
-   "excerpt": "You run a one-person newsletter about local restaurant openings, and you're spending eleven hours a week on a content machine that should take three. You record…",
-   "date": "Dec 13, 2026"
   }
  ]
 }

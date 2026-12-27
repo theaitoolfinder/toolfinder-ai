@@ -1,22 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-08-21",
-      "slot": "exclusive",
-      "slug": "how-small-business-owners-are-getting-back-hours-every-week-on",
-      "title": "How Small Business Owners Are Getting Back hours every week on captions and graphics With Predis.ai",
-      "type": "problem_solution",
-      "source": "venturebeat",
-      "hero": "https://images.unsplash.com/photo-1575663620136-5ebbfcc2c597?w=800&q=85&auto=format&fit=crop",
-      "topic": "small business owners getting",
-      "pair": "",
-      "tool": "Predis.ai",
-      "words": 2606,
-      "partners": [
-        "Predis.ai"
-      ]
-    },
-    {
       "date": "2026-08-22",
       "slot": "morning",
       "slug": "consultants-and-founders-are-quietly-switching-to-fireflies-ai",
@@ -1081,10 +1065,32 @@
         "ElevenLabs",
         "Fireflies.ai"
       ]
+    },
+    {
+      "date": "2026-12-27",
+      "slot": "morning",
+      "slug": "the-ai-stack-behind-a-6-figure-solopreneur-every-tool-every-cost-2026-12-27",
+      "title": "The AI Stack Behind a 6-Figure Solopreneur: Every Tool, Every Cost",
+      "type": "playbook",
+      "source": "venturebeat",
+      "hero": "https://images.unsplash.com/photo-1659993295327-5c6d7545e909?w=800&q=85&auto=format&fit=crop",
+      "topic": "stack behind 6figure solopreneur",
+      "pair": "",
+      "tool": "",
+      "words": 1910,
+      "partners": [
+        "Beehiiv",
+        "ElevenLabs",
+        "Fireflies.ai",
+        "Keyword Insights",
+        "Make.com",
+        "NeuronWriter",
+        "OpusClip",
+        "Predis.ai"
+      ]
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1512758017271-d7b84c2113f1?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1764601841403-5c43713923c7?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1656711111035-e9a5d6fb3c29?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1618401479427-c8ef9465fbe1?w=800&q=85&auto=format&fit=crop",
@@ -1283,6 +1289,7 @@
     "https://images.unsplash.com/photo-1630201129622-a8e8ef3f7245?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1540103711724-ebf833bde8d1?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1758875568932-0eefd3e60090?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1695720247431-2790feab65c0?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1695720247431-2790feab65c0?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1659993295327-5c6d7545e909?w=800&q=85&auto=format&fit=crop"
   ]
 }
