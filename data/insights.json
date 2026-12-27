@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T08:35:40.968254+00:00",
+ "generated_at": "2026-12-27T08:44:01.530106+00:00",
  "subscribers": [
   {
    "date": "2026-08-27",
@@ -271,7 +271,7 @@
   }
  ],
  "articles": {
-  "total_published": 361,
+  "total_published": 362,
   "per_week": [
    {
     "week": "2026-10-05",
@@ -319,15 +319,15 @@
    },
    {
     "week": "2026-12-21",
-    "count": 6
+    "count": 7
    }
   ],
-  "last_date": "2026-12-26",
+  "last_date": "2026-12-27",
   "days_since_last": 0
  },
  "spend": {
-  "total_usd": 7.3327,
-  "last_30d_usd": 1.8429,
+  "total_usd": 7.4311,
+  "last_30d_usd": 1.836,
   "per_article_usd": 0.0621,
   "per_week": [
    {
@@ -376,19 +376,19 @@
    },
    {
     "week": "2026-12-21",
-    "usd": 0.3752
+    "usd": 0.4737
    }
   ],
   "by_worker": {
-   "generate_article": 6.2131,
-   "discover_tools": 0.9524,
-   "generate_tool_pages": 0.1185,
+   "generate_article": 6.2671,
+   "discover_tools": 0.9917,
+   "generate_tool_pages": 0.1236,
    "social_drafts": 0.0487
   },
-  "last_call": "2026-12-26T00:01:09.779300+00:00"
+  "last_call": "2026-12-27T00:01:54.368113+00:00"
  },
  "inventory": {
-  "tool_pages": 570,
+  "tool_pages": 572,
   "tutorials": 26,
   "affiliate_tools": 16
  }
