@@ -1,22 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-08-22",
-      "slot": "morning",
-      "slug": "consultants-and-founders-are-quietly-switching-to-fireflies-ai",
-      "title": "Consultants and Founders Are Quietly Switching to Fireflies.ai to Stop losing the important details from every client call because no one has time to take notes during the meeting",
-      "type": "problem_solution",
-      "source": "techcrunch",
-      "hero": "https://images.unsplash.com/photo-1568658173325-c7b8a11d5666?w=800&q=85&auto=format&fit=crop",
-      "topic": "consultants founders quietly switching",
-      "pair": "",
-      "tool": "Fireflies.ai",
-      "words": 2464,
-      "partners": [
-        "Fireflies.ai"
-      ]
-    },
-    {
       "date": "2026-08-23",
       "slot": "morning",
       "slug": "manually-copying-the-same-data-between-five-different-apps-every",
@@ -1088,10 +1072,23 @@
         "OpusClip",
         "Predis.ai"
       ]
+    },
+    {
+      "date": "2026-12-28",
+      "slot": "morning",
+      "slug": "best-ai-tools-for-researchers-in-2026-7-picks-worth-your-time",
+      "title": "Best AI Tools for Researchers in 2026: 7 Picks Worth Your Time",
+      "type": "search",
+      "source": "devto",
+      "hero": "https://images.unsplash.com/photo-1623927576966-9fbc0d3cdda6?w=800&q=85&auto=format&fit=crop",
+      "topic": "tools researchers 2026 picks",
+      "pair": "",
+      "tool": "",
+      "words": 1165,
+      "partners": []
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1764601841403-5c43713923c7?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1656711111035-e9a5d6fb3c29?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1618401479427-c8ef9465fbe1?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1758626052247-79003b45f802?w=800&q=85&auto=format&fit=crop",
@@ -1290,6 +1287,7 @@
     "https://images.unsplash.com/photo-1540103711724-ebf833bde8d1?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1758875568932-0eefd3e60090?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1695720247431-2790feab65c0?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1659993295327-5c6d7545e909?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1659993295327-5c6d7545e909?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1623927576966-9fbc0d3cdda6?w=800&q=85&auto=format&fit=crop"
   ]
 }

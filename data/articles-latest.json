@@ -1,6 +1,14 @@
 {
  "articles": [
   {
+   "href": "articles/best-ai-tools-for-researchers-in-2026-7-picks-worth-your-time.html",
+   "img": "https://images.unsplash.com/photo-1623927576966-9fbc0d3cdda6?w=800&q=85&auto=format&fit=crop",
+   "cat": "Buyer's Guide",
+   "title": "Best AI Tools for Researchers in 2026: 7 Picks Worth Your Time",
+   "excerpt": "A researcher who spends two hours a day hunting for sources, skimming PDFs and re-reading notes burns roughly 500 hours a year on retrieval alone, before any ac…",
+   "date": "Dec 28, 2026"
+  },
+  {
    "href": "articles/the-ai-stack-behind-a-6-figure-solopreneur-every-tool-every-cost-2026-12-27.html",
    "img": "https://images.unsplash.com/photo-1659993295327-5c6d7545e909?w=800&q=85&auto=format&fit=crop",
    "cat": "Insider Playbook",
@@ -87,14 +95,6 @@
    "title": "AI Tools for Solopreneurs: The Exact Stack to Build, Phase by Phase",
    "excerpt": "You're a one-person business, maybe a freelance brand designer, a newsletter operator, or a consultant selling a productized service. Your Sunday night routine …",
    "date": "Dec 15, 2026"
-  },
-  {
-   "href": "articles/the-best-seamless-ai-alternatives-in-2026-5-options-worth-trying.html",
-   "img": "https://images.unsplash.com/photo-1762340916350-ad5a3d620c16?w=800&q=85&auto=format&fit=crop",
-   "cat": "Buyer's Guide",
-   "title": "The Best Seamless.ai Alternatives in 2026: 5 Options Worth Trying",
-   "excerpt": "A freelance recruiter I'll call Dana burned through her Seamless.ai credits on a Tuesday morning and still had half a prospect list with blank phone fields. Her…",
-   "date": "Dec 14, 2026"
   }
  ]
 }
