@@ -1,6 +1,14 @@
 {
  "articles": [
   {
+   "href": "articles/the-fireflies-ai-trick-that-saves-consultants-and-founders-hours-2026-12-29.html",
+   "img": "https://images.unsplash.com/photo-1763953239955-ff27e74e7e84?w=800&q=85&auto=format&fit=crop",
+   "cat": "Problem → Solution",
+   "title": "The Fireflies.ai Trick That Saves Consultants and Founders hours of note-taking and re-explaining, Starting Today",
+   "excerpt": "Six months ago, a client call meant 60 minutes of talking, 25 minutes of scribbling half-sentences I couldn't read later, and another 90 minutes that evening re…",
+   "date": "Dec 29, 2026"
+  },
+  {
    "href": "articles/best-ai-tools-for-researchers-in-2026-7-picks-worth-your-time.html",
    "img": "https://images.unsplash.com/photo-1623927576966-9fbc0d3cdda6?w=800&q=85&auto=format&fit=crop",
    "cat": "Buyer's Guide",
@@ -87,14 +95,6 @@
    "title": "From Zero to Paid Newsletter: The Beehiiv + AI Playbook Working in 2026",
    "excerpt": "Priya spent $1,340 over six months on a newsletter that earned her exactly $0. She paid for a design freelancer, a subscription to a research tool she opened tw…",
    "date": "Dec 16, 2026"
-  },
-  {
-   "href": "articles/ai-tools-for-solopreneurs-the-exact-stack-to-build-phase-by-phase.html",
-   "img": "https://images.unsplash.com/photo-1617048530929-0edab8608369?w=800&q=85&auto=format&fit=crop",
-   "cat": "AI Roadmap",
-   "title": "AI Tools for Solopreneurs: The Exact Stack to Build, Phase by Phase",
-   "excerpt": "You're a one-person business, maybe a freelance brand designer, a newsletter operator, or a consultant selling a productized service. Your Sunday night routine …",
-   "date": "Dec 15, 2026"
   }
  ]
 }

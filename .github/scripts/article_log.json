@@ -1,22 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-08-23",
-      "slot": "morning",
-      "slug": "manually-copying-the-same-data-between-five-different-apps-every",
-      "title": "Manually copying the same data between five different apps every single day? Make.com Is the Fastest Fix in 2026",
-      "type": "problem_solution",
-      "source": "techcrunch",
-      "hero": "https://images.unsplash.com/photo-1529078155058-5d716f45d604?w=800&q=85&auto=format&fit=crop",
-      "topic": "manually copying same data",
-      "pair": "",
-      "tool": "Make.com",
-      "words": 2443,
-      "partners": [
-        "Make.com"
-      ]
-    },
-    {
       "date": "2026-08-24",
       "slot": "morning",
       "slug": "5-ai-workflows-so-good-they-feel-like-cheating-all-beginner",
@@ -1086,10 +1070,25 @@
       "tool": "",
       "words": 1165,
       "partners": []
+    },
+    {
+      "date": "2026-12-29",
+      "slot": "morning",
+      "slug": "the-fireflies-ai-trick-that-saves-consultants-and-founders-hours-2026-12-29",
+      "title": "The Fireflies.ai Trick That Saves Consultants and Founders hours of note-taking and re-explaining, Starting Today",
+      "type": "problem_solution",
+      "source": "hackernews",
+      "hero": "https://images.unsplash.com/photo-1763953239955-ff27e74e7e84?w=800&q=85&auto=format&fit=crop",
+      "topic": "firefliesai trick saves consultants",
+      "pair": "",
+      "tool": "Fireflies.ai",
+      "words": 1834,
+      "partners": [
+        "Fireflies.ai"
+      ]
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1656711111035-e9a5d6fb3c29?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1618401479427-c8ef9465fbe1?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1758626052247-79003b45f802?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1644088379091-d574269d422f?w=800&q=85&auto=format&fit=crop",
@@ -1288,6 +1287,7 @@
     "https://images.unsplash.com/photo-1758875568932-0eefd3e60090?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1695720247431-2790feab65c0?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1659993295327-5c6d7545e909?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1623927576966-9fbc0d3cdda6?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1623927576966-9fbc0d3cdda6?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1763953239955-ff27e74e7e84?w=800&q=85&auto=format&fit=crop"
   ]
 }
