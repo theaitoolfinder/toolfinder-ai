@@ -1,6 +1,14 @@
 {
  "articles": [
   {
+   "href": "articles/the-complete-software-developer-ai-toolkit-from-day-1-to-full.html",
+   "img": "https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?w=800&q=85&auto=format&fit=crop",
+   "cat": "AI Roadmap",
+   "title": "The Complete Software Developer AI Toolkit — From Day 1 to Full Automation",
+   "excerpt": "The thing that surprised me most when I actually tested these tools was how little the code generation mattered. I expected the big win to be an AI that writes …",
+   "date": "Dec 30, 2026"
+  },
+  {
    "href": "articles/the-fireflies-ai-trick-that-saves-consultants-and-founders-hours-2026-12-29.html",
    "img": "https://images.unsplash.com/photo-1763953239955-ff27e74e7e84?w=800&q=85&auto=format&fit=crop",
    "cat": "Problem → Solution",
@@ -87,14 +95,6 @@
    "title": "How Freelance Designers and Marketers Are Getting Back hours juggling four different apps With Simplified",
    "excerpt": "If your week involves writing copy in one app, designing in another, resizing in a third, and scheduling in a fourth, you are paying a tax of several hours ever…",
    "date": "Dec 17, 2026"
-  },
-  {
-   "href": "articles/from-zero-to-paid-newsletter-the-beehiiv-ai-playbook-working-in-2026-12-16.html",
-   "img": "https://images.unsplash.com/photo-1639916909400-40d53a2edd72?w=800&q=85&auto=format&fit=crop",
-   "cat": "Insider Playbook",
-   "title": "From Zero to Paid Newsletter: The Beehiiv + AI Playbook Working in 2026",
-   "excerpt": "Priya spent $1,340 over six months on a newsletter that earned her exactly $0. She paid for a design freelancer, a subscription to a research tool she opened tw…",
-   "date": "Dec 16, 2026"
   }
  ]
 }
