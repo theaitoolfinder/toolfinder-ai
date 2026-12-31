@@ -1,6 +1,14 @@
 {
  "articles": [
   {
+   "href": "articles/is-versine-worth-it-in-2026-who-should-use-it-and-who-should.html",
+   "img": "https://images.unsplash.com/photo-1775994121020-86426451f8bf?w=800&q=85&auto=format&fit=crop",
+   "cat": "Buyer's Guide",
+   "title": "Is Versine Worth It in 2026? Who Should Use It and Who Should Skip It",
+   "excerpt": "An agency charges $3,000 for this. With the right AI tools it costs $15 and 40 minutes. That is the kind of math people hope Versine will deliver on payments, s…",
+   "date": "Dec 31, 2026"
+  },
+  {
    "href": "articles/the-complete-software-developer-ai-toolkit-from-day-1-to-full.html",
    "img": "https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?w=800&q=85&auto=format&fit=crop",
    "cat": "AI Roadmap",
@@ -87,14 +95,6 @@
    "title": "The Best Traceforce Alternatives in 2026: 5 Options Worth Trying",
    "excerpt": "You're a DevOps engineer or startup founder who just realized your team's AI agents are touching customer data, and you can't say with confidence which ones, wh…",
    "date": "Dec 19, 2026"
-  },
-  {
-   "href": "articles/how-freelance-designers-and-marketers-are-getting-back-hours.html",
-   "img": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=85&auto=format&fit=crop",
-   "cat": "Problem → Solution",
-   "title": "How Freelance Designers and Marketers Are Getting Back hours juggling four different apps With Simplified",
-   "excerpt": "If your week involves writing copy in one app, designing in another, resizing in a third, and scheduling in a fourth, you are paying a tax of several hours ever…",
-   "date": "Dec 17, 2026"
   }
  ]
 }
