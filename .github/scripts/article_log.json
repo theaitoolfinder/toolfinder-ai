@@ -1,22 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-08-29",
-      "slot": "morning",
-      "slug": "the-elevenlabs-trick-that-saves-podcasters-and-youtubers-200-per",
-      "title": "The ElevenLabs Trick That Saves Podcasters and YouTubers $200+ per episode, Starting Today",
-      "type": "problem_solution",
-      "source": "venturebeat",
-      "hero": "https://images.unsplash.com/photo-1770368787729-6a42187b668c?w=800&q=85&auto=format&fit=crop",
-      "topic": "elevenlabs trick saves podcasters",
-      "pair": "",
-      "tool": "ElevenLabs",
-      "words": 2155,
-      "partners": [
-        "ElevenLabs"
-      ]
-    },
-    {
       "date": "2026-08-30",
       "slot": "morning",
       "slug": "the-real-reason-small-business-owners-waste-hours-every-week-on",
@@ -1076,10 +1060,27 @@
       "tool": "Versine",
       "words": 1245,
       "partners": []
+    },
+    {
+      "date": "2027-01-01",
+      "slot": "exclusive",
+      "slug": "solopreneurs-and-small-teams-are-quietly-switching-to-taskade-ai",
+      "title": "Solopreneurs and Small Teams Are Quietly Switching to Taskade AI to Stop running your to-do list, notes, and project plans across three apps that don't talk to each other",
+      "type": "problem_solution",
+      "source": "venturebeat",
+      "hero": "https://images.unsplash.com/photo-1642132652859-3ef5a1048fd1?w=800&q=85&auto=format&fit=crop",
+      "topic": "solopreneurs small teams quietly",
+      "pair": "",
+      "tool": "Taskade AI",
+      "words": 2020,
+      "partners": [
+        "Fireflies.ai",
+        "Make.com",
+        "Taskade AI"
+      ]
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1644088379091-d574269d422f?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1618609377864-68609b857e90?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1573164713712-03790a178651?w=800&q=85&auto=format&fit=crop",
@@ -1278,6 +1279,7 @@
     "https://images.unsplash.com/photo-1623927576966-9fbc0d3cdda6?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1763953239955-ff27e74e7e84?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1775994121020-86426451f8bf?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1775994121020-86426451f8bf?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1642132652859-3ef5a1048fd1?w=800&q=85&auto=format&fit=crop"
   ]
 }

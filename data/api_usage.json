@@ -1367,6 +1367,15 @@
    "output_tokens": 2850,
    "requests": 1,
    "cost_usd": 0.04029
+  },
+  {
+   "worker": "generate_article",
+   "model": "claude-sonnet-5-5",
+   "date": "2027-01-01T00:01:27.952808+00:00",
+   "input_tokens": 4898,
+   "output_tokens": 4172,
+   "requests": 1,
+   "cost_usd": 0.051516
   }
  ],
  "totals": {
@@ -1397,10 +1406,10 @@
   "generate_article::claude-sonnet-5-5": {
    "worker": "generate_article",
    "model": "claude-sonnet-5-5",
-   "input_tokens": 135929,
-   "output_tokens": 106579,
-   "requests": 27,
-   "cost_usd": 1.337648
+   "input_tokens": 140827,
+   "output_tokens": 110751,
+   "requests": 28,
+   "cost_usd": 1.389164
   },
   "discover_tools::claude-opus-5-5": {
    "worker": "discover_tools",
@@ -1419,5 +1428,5 @@
    "cost_usd": 0.065822
   }
  },
- "updated_at": "2026-12-31T00:01:05.612001+00:00"
+ "updated_at": "2027-01-01T00:01:27.952830+00:00"
 }
