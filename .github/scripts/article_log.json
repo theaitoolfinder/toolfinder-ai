@@ -1,24 +1,6 @@
 {
   "generated": [
     {
-      "date": "2026-08-30",
-      "slot": "morning",
-      "slug": "the-real-reason-small-business-owners-waste-hours-every-week-on",
-      "title": "The Real Reason Small Business Owners Waste hours every week on captions and graphics (And the Predis.ai Fix for It)",
-      "type": "problem_solution",
-      "source": "techcrunch",
-      "hero": "https://images.unsplash.com/photo-1599965534164-2e964738e9a9?w=800&q=85&auto=format&fit=crop",
-      "topic": "reason small business owners",
-      "pair": "",
-      "tool": "Predis.ai",
-      "words": 2325,
-      "partners": [
-        "Make.com",
-        "OpusClip",
-        "Predis.ai"
-      ]
-    },
-    {
       "date": "2026-08-31",
       "slot": "morning",
       "slug": "knowing-you-need-to-post-on-social-media-daily-but-not-having",
@@ -1078,10 +1060,23 @@
         "Make.com",
         "Taskade AI"
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "slot": "morning",
+      "slug": "best-ai-tools-for-founders-in-2027-7-picks-worth-your-time",
+      "title": "Best AI Tools for Founders in 2027: 7 Picks Worth Your Time",
+      "type": "search",
+      "source": "devto",
+      "hero": "https://images.unsplash.com/photo-1725916631418-7c000895345f?w=800&q=85&auto=format&fit=crop",
+      "topic": "tools founders 2027 picks",
+      "pair": "",
+      "tool": "",
+      "words": 1467,
+      "partners": []
     }
   ],
   "hero_history": [
-    "https://images.unsplash.com/photo-1618609377864-68609b857e90?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1573164713712-03790a178651?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1556375767-65b200d9d3dc?w=800&q=85&auto=format&fit=crop",
@@ -1280,6 +1275,7 @@
     "https://images.unsplash.com/photo-1763953239955-ff27e74e7e84?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?w=800&q=85&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1775994121020-86426451f8bf?w=800&q=85&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1642132652859-3ef5a1048fd1?w=800&q=85&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1642132652859-3ef5a1048fd1?w=800&q=85&auto=format&fit=crop",
+    "https://images.unsplash.com/photo-1725916631418-7c000895345f?w=800&q=85&auto=format&fit=crop"
   ]
 }
