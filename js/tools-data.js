@@ -791,5 +791,10 @@ window.MYAI_AFF_MAP = {
   "brisk teaching": "https://www.briskteaching.com",
   "castmagic": "https://www.castmagic.io",
   "kilo code": "https://kilocode.ai",
-  "superwhisper": "https://superwhisper.com"
+  "superwhisper": "https://superwhisper.com",
+  "chatbase": "https://www.chatbase.co",
+  "bannerbear": "https://www.bannerbear.com",
+  "airops": "https://www.airops.com",
+  "bito": "https://bito.ai",
+  "aragon ai": "https://www.aragon.ai"
 };

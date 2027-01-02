@@ -298,6 +298,17 @@
         "Superwhisper"
       ],
       "count": 2
+    },
+    {
+      "date": "2027-01-02",
+      "tools": [
+        "Chatbase",
+        "Bannerbear",
+        "AirOps",
+        "Bito",
+        "Aragon AI"
+      ],
+      "count": 5
     }
   ]
 }
