@@ -227,7 +227,7 @@
  "invideo-ai": {
   "url": "https://invideo.ai",
   "banner": "https://pro-static-assets.invideo.io/images/large/Pasted_16_10_2026_at_19_54_50_8d5fd22857.png",
-  "checked_at": "2027-01-02T08:01:44.835025+00:00"
+  "checked_at": "2027-01-02T12:51:24.245146+00:00"
  },
  "pictory": {
   "url": "https://pictory.ai",
@@ -2858,5 +2858,30 @@
   "url": "https://superwhisper.com",
   "banner": "https://superwhisper.com/api/og?v=2",
   "checked_at": "2026-12-26T12:11:45.659863+00:00"
+ },
+ "chatbase": {
+  "url": "https://www.chatbase.co",
+  "banner": "https://www.chatbase.com/og-home.jpg",
+  "checked_at": "2027-01-02T12:51:24.245146+00:00"
+ },
+ "bannerbear": {
+  "url": "https://www.bannerbear.com",
+  "banner": "https://v5-iu.bannerbear.com/Lpnk0y12EKyJ6wOVDv/image.jpg?modifications=eyJvYmplY3RzIjpbeyJuYW1lIjoidGl0bGUiLCJ0ZXh0IjoiQVBJIGZvciBBdXRvbWF0ZWQgSW1hZ2UgYW5kIFZpZGVvIEdlbmVyYXRpb24ifV19&s=b6bac33283a4e13f11ed639d39f324ae3da9978f6c3b6ffc0128ecd10f737461",
+  "checked_at": "2027-01-02T12:51:24.245146+00:00"
+ },
+ "airops": {
+  "url": "https://www.airops.com",
+  "banner": "https://www.airops.com/media/6a97f4dae695237d28787607_Homepage-OG-1200x630.jpg",
+  "checked_at": "2027-01-02T12:51:24.245146+00:00"
+ },
+ "bito": {
+  "url": "https://bito.ai",
+  "banner": "https://bito.ai/wp-content/uploads/2026/10/Option-A-1-2-1-1.webp",
+  "checked_at": "2027-01-02T12:51:24.245146+00:00"
+ },
+ "aragon-ai": {
+  "url": "https://www.aragon.ai",
+  "banner": "https://www.aragon.ai/og-images/cards/home.jpg?v=831f6bd5",
+  "checked_at": "2027-01-02T12:51:24.245146+00:00"
  }
 }
